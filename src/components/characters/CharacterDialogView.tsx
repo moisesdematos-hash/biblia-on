@@ -5,7 +5,7 @@ import {
   Copy, Check, ShieldCheck, Search, Filter, RefreshCw, UserCheck, 
   Info, ChevronRight, X, HeartHandshake, Compass, Flame, Crown, Scale, Tent, Anchor,
   Sliders, Mic, MicOff, Zap, Play, Pause, Tv, FastForward, ChevronLeft, Grid, Star, Users, Bot, Cpu, Settings2, Key, CheckCircle2,
-  Trash2, Eye, EyeOff, Share2, Download, ExternalLink, Printer, UserPlus, Layers, Headphones, Music
+  Trash2, Eye, EyeOff, Share2, Download, ExternalLink, Printer, UserPlus, Layers, Headphones, Music, ScrollText
 } from 'lucide-react';
 import { SAMPLE_VERSES } from '../../data/bibleVerses';
 import { 
@@ -27,6 +27,12 @@ import {
   SOUNDSCAPE_PRESETS,
   type ContemplativeState
 } from '../../services/contemplativeAudioService';
+import {
+  PARCHMENT_THEMES,
+  renderSacredParchmentDataUrl,
+  dataUrlToPngFile,
+  type ParchmentThemeId
+} from '../../services/parchmentGeneratorService';
 import { personaAIService } from '../../services/personaAIService';
 import { aiModelLifecycleService, type ModelUpgradeEvent } from '../../services/aiModelLifecycleService';
 import { 
@@ -237,6 +243,90 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
     () => SOUNDSCAPE_PRESETS.find(s => s.id === contemplative.presetId) || SOUNDSCAPE_PRESETS[0],
     [contemplative.presetId]
   );
+
+  // Capacidade Revolucionária 3: 📜 Gerador de Pergaminhos Sagrados (Arte Digital Antiga)
+  const [parchmentTarget, setParchmentTarget] = useState<{
+    text: string;
+    scriptures?: string[];
+    personaName: string;
+    personaTitle: string;
+    avatarSymbol: string;
+  } | null>(null);
+  const [parchmentThemeId, setParchmentThemeId] = useState<ParchmentThemeId>('pergaminho_classico');
+  const [parchmentIncludeQuestion, setParchmentIncludeQuestion] = useState<boolean>(false);
+
+  const parchmentPreviewUrl = useMemo(() => {
+    if (!parchmentTarget) return '';
+    return renderSacredParchmentDataUrl({
+      personaName: parchmentTarget.personaName,
+      personaTitle: parchmentTarget.personaTitle,
+      avatarSymbol: parchmentTarget.avatarSymbol,
+      rawText: parchmentTarget.text,
+      scriptures: parchmentTarget.scriptures,
+      themeId: parchmentThemeId,
+      includeModernQuestion: parchmentIncludeQuestion
+    });
+  }, [parchmentTarget, parchmentThemeId, parchmentIncludeQuestion]);
+
+  const handleOpenParchment = (msg: DialogMessage) => {
+    const speaker = msg.personaId ? resolveBiblicalPersona(msg.personaId) : selectedPersona;
+    setParchmentTarget({
+      text: msg.text,
+      scriptures: msg.scriptures,
+      personaName: msg.personaName || speaker.name,
+      personaTitle: speaker.title,
+      avatarSymbol: msg.avatarSymbol || speaker.avatarSymbol
+    });
+  };
+
+  const handleDownloadParchment = () => {
+    if (!parchmentPreviewUrl || !parchmentTarget) return;
+    const slug = parchmentTarget.personaName
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-');
+    const link = document.createElement('a');
+    link.href = parchmentPreviewUrl;
+    link.download = `pergaminho-${slug}-${Date.now()}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setFavoriteToast('Pergaminho sagrado descarregado em PNG!');
+    setTimeout(() => setFavoriteToast(null), 2600);
+  };
+
+  const handleShareParchment = async () => {
+    if (!parchmentPreviewUrl || !parchmentTarget) return;
+    const slug = parchmentTarget.personaName
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-');
+    const file = await dataUrlToPngFile(parchmentPreviewUrl, `pergaminho-${slug}.png`);
+
+    if (
+      file &&
+      typeof navigator !== 'undefined' &&
+      'share' in navigator &&
+      typeof navigator.canShare === 'function' &&
+      navigator.canShare({ files: [file] })
+    ) {
+      try {
+        await navigator.share({
+          title: `Pergaminho Sagrado — ${parchmentTarget.personaName}`,
+          text: `Palavra bíblica de ${parchmentTarget.personaName} na BIBLIA ON`,
+          files: [file]
+        });
+        return;
+      } catch {
+        // Utilizador cancelou ou dispositivo recusou partilha nativa; segue para fallback
+      }
+    }
+
+    handleDownloadParchment();
+    handleShareWhatsApp(parchmentTarget.text, parchmentTarget.scriptures);
+  };
 
   const toggleRoundtableMode = () => {
     setIsRoundtableActive(prev => {
@@ -2278,7 +2368,17 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
                           )}
                         </button>
 
-                        {/* 2. Capacidade 3: Partilhar no WhatsApp */}
+                        {/* 2. Capacidade Revolucionária 3: Gerador de Pergaminhos Sagrados */}
+                        <button
+                          onClick={() => handleOpenParchment(msg)}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-[#D4AF37] hover:bg-amber-500/15 transition-colors flex items-center space-x-1 cursor-pointer"
+                          title="Gerar Pergaminho Sagrado em imagem para WhatsApp ou download"
+                        >
+                          <ScrollText className="w-4 h-4 text-[#D4AF37]" />
+                          <span className="text-[10px] font-mono hidden sm:inline text-[#D4AF37]">Pergaminho</span>
+                        </button>
+
+                        {/* 3. Capacidade 3: Partilhar no WhatsApp */}
                         <button
                           onClick={() => handleShareWhatsApp(msg.text, msg.scriptures)}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors cursor-pointer"
@@ -2810,6 +2910,113 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
               >
                 Confirmar Mesa Redonda
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal do Gerador de Pergaminhos Sagrados (Capacidade Revolucionária 3) */}
+      {parchmentTarget && (
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in">
+          <div className="max-w-3xl w-full max-h-[92vh] bg-white dark:bg-[#0B192C] border-2 border-[#D4AF37]/70 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col animate-in zoom-in-95 space-y-4">
+            {/* Cabeçalho */}
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+              <div className="flex items-center space-x-2.5">
+                <span className="text-2xl p-1.5 rounded-xl bg-amber-500/15 border border-[#D4AF37]/40">📜</span>
+                <div>
+                  <h3 className="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    Gerador de Pergaminhos Sagrados
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Cartão em arte antiga de <strong>{parchmentTarget.personaName}</strong> pronto para descarregar ou partilhar no WhatsApp.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setParchmentTarget(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                aria-label="Fechar gerador de pergaminho"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Corpo: Pré-visualização + Opções */}
+            <div className="overflow-y-auto flex-1 grid grid-cols-1 md:grid-cols-5 gap-4 pr-1 scrollbar-thin">
+              {/* Pré-visualização do Pergaminho */}
+              <div className="md:col-span-3 flex items-center justify-center bg-slate-100 dark:bg-slate-950/70 rounded-2xl p-3 border border-slate-200 dark:border-slate-800">
+                {parchmentPreviewUrl && (
+                  <img
+                    src={parchmentPreviewUrl}
+                    alt={`Pergaminho Sagrado de ${parchmentTarget.personaName}`}
+                    className="max-h-[54vh] w-auto rounded-xl shadow-2xl border border-[#D4AF37]/40 object-contain"
+                  />
+                )}
+              </div>
+
+              {/* Controlos de Estilo */}
+              <div className="md:col-span-2 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] block mb-2">
+                      Estilo do Pergaminho
+                    </label>
+                    <div className="space-y-2">
+                      {PARCHMENT_THEMES.map((theme) => {
+                        const isSelected = parchmentThemeId === theme.id;
+                        return (
+                          <button
+                            key={theme.id}
+                            type="button"
+                            onClick={() => setParchmentThemeId(theme.id)}
+                            className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center space-x-2.5 cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#1E3E62] border-[#D4AF37] text-white shadow-md'
+                                : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#D4AF37]/50'
+                            }`}
+                          >
+                            <span className="text-lg">{theme.icon}</span>
+                            <span className="text-xs font-bold flex-1">{theme.name}</span>
+                            {isSelected && <Check className="w-4 h-4 text-[#D4AF37]" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <label className="flex items-start space-x-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={parchmentIncludeQuestion}
+                      onChange={(e) => setParchmentIncludeQuestion(e.target.checked)}
+                      className="mt-0.5 rounded text-[#D4AF37] focus:ring-[#D4AF37]"
+                    />
+                    <span className="text-xs text-slate-600 dark:text-slate-300 leading-snug">
+                      Incluir a pergunta reflexiva final no pergaminho
+                    </span>
+                  </label>
+                </div>
+
+                <div className="space-y-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleDownloadParchment}
+                    className="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-400 text-slate-950 font-extrabold text-xs hover:opacity-95 transition-all shadow-md flex items-center justify-center space-x-2 cursor-pointer"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Descarregar Imagem (.png)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleShareParchment}
+                    className="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all shadow-md flex items-center justify-center space-x-2 cursor-pointer"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span>Partilhar no WhatsApp</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
