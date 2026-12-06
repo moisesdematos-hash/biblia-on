@@ -21,7 +21,12 @@ import {
   Palette
 } from 'lucide-react';
 import { BIBLE_BOOKS, BIBLE_DIVISIONS } from '../../data/bibleBooks';
-import { getChapterVerses, applyTranslationToVerses } from '../../services/bibleTextService';
+import {
+  getChapterVerses,
+  applyTranslationToVerses,
+  ensureFullBibleLoaded,
+  isFullBibleLoaded
+} from '../../services/bibleTextService';
 import type { BibleBook, BibleVerse, UserNote, UserBookmark, UserHighlight, HighlightColor } from '../../types';
 import { db, addReadingHistory } from '../../db/bibliaOnDb';
 import { speechService } from '../../services/speechService';
@@ -73,6 +78,15 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
   const [isReadingAloud, setIsReadingAloud] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<number>(1.0);
   const [activeTranslation, setActiveTranslation] = useState<'TNM' | 'NBV'>('TNM');
+  const [isBibleLoaded, setIsBibleLoaded] = useState<boolean>(() => isFullBibleLoaded());
+
+  useEffect(() => {
+    if (!isBibleLoaded) {
+      ensureFullBibleLoaded().then((loaded) => {
+        if (loaded) setIsBibleLoaded(true);
+      });
+    }
+  }, [isBibleLoaded]);
 
   // Carregar dados locais e salvar histórico
   useEffect(() => {

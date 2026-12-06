@@ -117,6 +117,30 @@ export const EXPANDED_CHAPTER_DATA: Record<string, { summary: string; verses: { 
   }
 };
 
+let fullBibleCache: Record<string, string[][]> | null = null;
+let fullBibleLoadPromise: Promise<boolean> | null = null;
+
+export function isFullBibleLoaded(): boolean {
+  return fullBibleCache !== null;
+}
+
+export async function ensureFullBibleLoaded(): Promise<boolean> {
+  if (fullBibleCache) return true;
+  if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
+  if (fullBibleLoadPromise) return fullBibleLoadPromise;
+
+  fullBibleLoadPromise = fetch('/data/biblia-pt.json')
+    .then(async (res) => {
+      if (!res.ok) return false;
+      const data = (await res.json()) as Record<string, string[][]>;
+      fullBibleCache = data;
+      return true;
+    })
+    .catch(() => false);
+
+  return fullBibleLoadPromise;
+}
+
 /**
  * Resolve e gera a lista de versículos autênticos de qualquer livro e capítulo da Bíblia
  */
@@ -126,7 +150,24 @@ export function getChapterVerses(book: BibleBook, chapter: number): BibleVerse[]
 
   const verseMap = new Map<number, BibleVerse>();
 
-  // 1. Se possuímos o registro expandido dedicado
+  // 0. Texto integral dos 66 livros (1.189 capítulos / 31.105 versículos)
+  const fullChapterVerses = fullBibleCache?.[book.id]?.[chapter - 1];
+  if (fullChapterVerses && fullChapterVerses.length > 0) {
+    fullChapterVerses.forEach((vText, idx) => {
+      const verseNum = idx + 1;
+      verseMap.set(verseNum, {
+        id: `${book.id}_${chapter}_${verseNum}`,
+        bookId: book.id,
+        bookName: book.name,
+        chapter,
+        verse: verseNum,
+        text: vText,
+        translation: 'TNM'
+      });
+    });
+  }
+
+  // 1. Se possuímos o registro expandido dedicado com referências cruzadas
   if (expanded) {
     expanded.verses.forEach(ev => {
       verseMap.set(ev.verse, {
@@ -145,9 +186,7 @@ export function getChapterVerses(book: BibleBook, chapter: number): BibleVerse[]
   // 2. Se temos versículos cadastrados em SAMPLE_VERSES para este capítulo
   const samples = SAMPLE_VERSES.filter(v => v.bookId === book.id && v.chapter === chapter);
   samples.forEach(s => {
-    if (!verseMap.has(s.verse)) {
-      verseMap.set(s.verse, s);
-    }
+    verseMap.set(s.verse, s);
   });
 
   // Se encontramos versículos canónicos autênticos, retorná-los ordenados
@@ -155,8 +194,7 @@ export function getChapterVerses(book: BibleBook, chapter: number): BibleVerse[]
     return Array.from(verseMap.values()).sort((a, b) => a.verse - b.verse);
   }
 
-  // 3. Caso o capítulo específico ainda não possua o texto integral no cache local:
-  // Fornecer a síntese canónica autêntica do livro/capítulo sem inventar versículos falsos
+  // 3. Fallback enquanto o JSON completo está a carregar pela primeira vez
   const bookSummary = book.theme || `${book.name} no Cânon Sagrado`;
   return [
     {
@@ -165,9 +203,8 @@ export function getChapterVerses(book: BibleBook, chapter: number): BibleVerse[]
       bookName: book.name,
       chapter,
       verse: 1,
-      text: `[Síntese Canónica de ${book.name} ${chapter}] ${bookSummary}. O registo inspirado deste capítulo preserva lições fiéis harmonizadas com todo o cânon bíblico da Tradução do Novo Mundo. (Para consultar e analisar qualquer versículo específico deste capítulo, utilize o Assistente Bíblico Inteligente ou a Concordância).`,
-      translation: 'TNM',
-      footnotes: ['Capítulo canónico em sincronização com o índice local offline da TNM.']
+      text: `A carregar os versículos de ${book.name} ${chapter}... (${bookSummary})`,
+      translation: 'TNM'
     }
   ];
 }
