@@ -5,12 +5,14 @@ import {
   Copy, Check, ShieldCheck, Search, Filter, RefreshCw, UserCheck, 
   Info, ChevronRight, X, HeartHandshake, Compass, Flame, Crown, Scale, Tent, Anchor,
   Sliders, Mic, MicOff, Zap, Play, Pause, Tv, FastForward, ChevronLeft, Grid, Star, Users, Bot, Cpu, Settings2, Key, CheckCircle2,
-  Trash2, Eye, EyeOff, Share2, Download, ExternalLink, Printer, UserPlus, Layers, Headphones, Music, ScrollText, MapPin
+  Trash2, Eye, EyeOff, Share2, Download, ExternalLink, Printer, UserPlus, Layers, Headphones, Music, ScrollText, MapPin, Film, Clock
 } from 'lucide-react';
 import { SAMPLE_VERSES } from '../../data/bibleVerses';
 import type { ExtendedBiblicalPlace } from '../../data/placesData';
 import { BiblicalMap } from '../atlas/BiblicalMap';
 import { getPlacesForPersona } from '../../services/personaLocationService';
+import { BIBLICAL_THEATER_SCENES, type BiblicalTheaterScene } from '../../data/biblicalTheaterScenes';
+import { getContemporariesForPersona } from '../../services/contemporariesService';
 import { 
   BIBLICAL_PERSONAS, 
   MOST_REQUESTED_PERSONA_IDS,
@@ -329,6 +331,89 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
     setShowTwoVoicesModal(false);
     setTwoVoicesCustomQuestion('');
     handleSendMessage(q, members);
+  };
+
+  // Diferencial Impensável 1: 🎬 Teatro Bíblico Ao Vivo ("Estar Lá Dentro da Cena")
+  const [showTheaterModal, setShowTheaterModal] = useState<boolean>(false);
+  const [theaterWithAudio, setTheaterWithAudio] = useState<boolean>(true);
+  const [activeTheaterScene, setActiveTheaterScene] = useState<BiblicalTheaterScene | null>(null);
+
+  const handleStartTheaterScene = async (scene: BiblicalTheaterScene) => {
+    const cast = scene.castIds.map(id => resolveBiblicalPersona(id)).filter(Boolean);
+    if (cast.length === 0) return;
+
+    speechService.stop();
+    setIsSpeakingId(null);
+    setShowTheaterModal(false);
+    setActiveTheaterScene(scene);
+    setRoundtableMembers(cast);
+    setIsRoundtableActive(true);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('biblia_on_roundtable_active', 'true');
+    }
+
+    if (theaterWithAudio) {
+      contemplativeAudioService.start(scene.soundscapeId);
+    }
+
+    const introMsg: DialogMessage = {
+      id: `theater_intro_${Date.now()}`,
+      sender: 'persona',
+      text: `🎬 **CENA AO VIVO: ${scene.title.toUpperCase()}**\n📍 *${scene.location}* (${scene.scriptureRef})\n\n${scene.summary}\n\n*(Está agora dentro da cena. Pode ouvir cada testemunha ou enviar qualquer pergunta no chat abaixo!)*`,
+      scriptures: [scene.scriptureRef],
+      timestamp: Date.now(),
+      personaName: 'Narrador Bíblico',
+      avatarSymbol: scene.icon
+    };
+
+    setMessages([introMsg]);
+    setSuggestedReplies(scene.observerPrompts);
+
+    for (let i = 0; i < scene.openingLines.length; i++) {
+      await new Promise(r => setTimeout(r, 450));
+      const line = scene.openingLines[i];
+      const speaker = resolveBiblicalPersona(line.personaId);
+      const lineMsg: DialogMessage = {
+        id: `theater_line_${scene.id}_${i}_${Date.now()}`,
+        sender: 'persona',
+        text: line.text,
+        scriptures: line.scriptures,
+        timestamp: Date.now() + i * 20,
+        personaId: speaker.id,
+        personaName: speaker.name,
+        avatarSymbol: speaker.avatarSymbol
+      };
+      setMessages(prev => [...prev, lineMsg]);
+    }
+  };
+
+  // Diferencial Impensável 3: 🕰️ Contemporâneos Vivos ("Quem Estava Vivo ao Mesmo Tempo?")
+  const [showContemporariesModal, setShowContemporariesModal] = useState<boolean>(false);
+  const contemporaries = useMemo(
+    () => getContemporariesForPersona(selectedPersona),
+    [selectedPersona]
+  );
+
+  const handlePairContemporary = (other: BiblicalPersona) => {
+    const pair = [selectedPersona, other];
+    setRoundtableMembers(pair);
+    setIsRoundtableActive(true);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('biblia_on_roundtable_active', 'true');
+    }
+    setShowContemporariesModal(false);
+
+    const joinMsg: DialogMessage = {
+      id: `contemp_join_${Date.now()}`,
+      sender: 'persona',
+      text: `🕰️ **Encontro de Contemporâneos (${selectedPersona.eraLabel}):**\n**${selectedPersona.name}** e **${other.name}** estão agora reunidos na mesma conversa! Faça uma pergunta para ouvir os dois lados da mesma época bíblica.`,
+      scriptures: other.scriptureSources.slice(0, 2),
+      timestamp: Date.now(),
+      personaId: other.id,
+      personaName: other.name,
+      avatarSymbol: other.avatarSymbol
+    };
+    setMessages(prev => [...prev, joinMsg]);
   };
 
   const parchmentPreviewUrl = useMemo(() => {
@@ -1616,6 +1701,30 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 </button>
               </div>
+
+              {/* Botão Teatro Bíblico Ao Vivo */}
+              <button
+                onClick={() => setShowTheaterModal(true)}
+                className={`px-2 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 border transition-all cursor-pointer ${
+                  activeTheaterScene
+                    ? 'bg-amber-500/20 text-[#D4AF37] border-[#D4AF37]/60'
+                    : 'border-transparent text-slate-400 hover:text-[#D4AF37] hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+                title="Teatro Bíblico Ao Vivo: Entre dentro de uma cena bíblica com as personagens"
+              >
+                <Film className="w-4 h-4 text-[#D4AF37]" />
+                <span className="text-[10px] font-mono hidden xl:inline">Teatro</span>
+              </button>
+
+              {/* Botão Contemporâneos Vivos */}
+              <button
+                onClick={() => setShowContemporariesModal(true)}
+                className="px-2 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 border border-transparent text-slate-400 hover:text-[#D4AF37] hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                title={`Quem estava vivo na mesma época que ${selectedPersona.name}?`}
+              >
+                <Clock className="w-4 h-4 text-[#D4AF37]" />
+                <span className="text-[10px] font-mono hidden xl:inline">Época</span>
+              </button>
 
               {/* Botão Resolução a Duas Vozes (Dúvidas Difíceis) */}
               <button
@@ -3345,6 +3454,151 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Teatro Bíblico Ao Vivo (Diferencial 1) */}
+      {showTheaterModal && (
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in">
+          <div className="max-w-3xl w-full max-h-[90vh] bg-white dark:bg-[#0B192C] border-2 border-[#D4AF37]/70 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col animate-in zoom-in-95 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+              <div className="flex items-center space-x-2.5">
+                <span className="text-2xl p-1.5 rounded-xl bg-amber-500/15 border border-[#D4AF37]/40">🎬</span>
+                <div>
+                  <h3 className="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    Teatro Bíblico Ao Vivo
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Escolha um momento histórico da Bíblia para entrar na cena e conversar com quem estava lá.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowTheaterModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                aria-label="Fechar teatro bíblico"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <label className="flex items-center space-x-2.5 p-3 rounded-xl bg-amber-500/10 border border-[#D4AF37]/30 cursor-pointer shrink-0">
+              <input
+                type="checkbox"
+                checked={theaterWithAudio}
+                onChange={(e) => setTheaterWithAudio(e.target.checked)}
+                className="rounded text-[#D4AF37] focus:ring-[#D4AF37]"
+              />
+              <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
+                Ligar automaticamente o som ambiente da cena (ondas, harpa ou brisa noturna)
+              </span>
+            </label>
+
+            <div className="overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1 scrollbar-thin">
+              {BIBLICAL_THEATER_SCENES.map((scene) => (
+                <button
+                  key={scene.id}
+                  type="button"
+                  onClick={() => handleStartTheaterScene(scene)}
+                  className="text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-[#1E3E62]/70 border border-slate-200 dark:border-slate-700 hover:border-[#D4AF37] transition-all cursor-pointer flex flex-col justify-between space-y-3 group"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-2xl">{scene.icon}</span>
+                      <span className="text-[10px] font-mono text-[#D4AF37] bg-amber-500/10 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+                        {scene.scriptureRef}
+                      </span>
+                    </div>
+                    <h4 className="font-title font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#D4AF37] transition-colors">
+                      {scene.title}
+                    </h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-300 leading-relaxed">
+                      {scene.summary}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200 dark:border-slate-700/60 flex items-center justify-between text-[11px]">
+                    <span className="text-slate-400 truncate">📍 {scene.location}</span>
+                    <span className="font-bold text-[#D4AF37] shrink-0">Entrar →</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Contemporâneos Vivos (Diferencial 3) */}
+      {showContemporariesModal && (
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in">
+          <div className="max-w-2xl w-full max-h-[88vh] bg-white dark:bg-[#0B192C] border-2 border-[#D4AF37]/70 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col animate-in zoom-in-95 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+              <div className="flex items-center space-x-2.5">
+                <span className="text-2xl p-1.5 rounded-xl bg-amber-500/15 border border-[#D4AF37]/40">🕰️</span>
+                <div>
+                  <h3 className="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    Quem Estava Vivo na Época de {selectedPersona.name}?
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Contemporâneos bíblicos que viveram durante {selectedPersona.historicalPeriod}.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowContemporariesModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                aria-label="Fechar contemporâneos"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto flex-1 space-y-2.5 pr-1 scrollbar-thin">
+              {contemporaries.map((item) => (
+                <div
+                  key={item.persona.id}
+                  className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex items-start space-x-3 min-w-0">
+                    <span className="text-2xl p-1.5 rounded-xl bg-amber-500/15 border border-[#D4AF37]/30 shrink-0">
+                      {item.persona.avatarSymbol}
+                    </span>
+                    <div className="min-w-0">
+                      <h4 className="font-title font-bold text-sm text-slate-900 dark:text-white">
+                        {item.persona.name}
+                      </h4>
+                      <p className="text-[11px] text-[#D4AF37] font-mono">
+                        {item.persona.historicalPeriod}
+                      </p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                        {item.overlapReason}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowContemporariesModal(false);
+                        handleSelectPersona(item.persona);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-semibold cursor-pointer"
+                    >
+                      Conversar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handlePairContemporary(item.persona)}
+                      className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-400 text-slate-950 text-xs font-bold cursor-pointer shadow-xs"
+                    >
+                      Unir os Dois
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
