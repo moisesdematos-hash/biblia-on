@@ -1,0 +1,194 @@
+// src/services/historicalFidelityGuard.ts
+// Camada de Blindagem Histórica: Anti-Anacronismo, "Só o que Está Escrito" (1 Coríntios 4:6) e Âncora Canónica TNM
+
+import {
+  BIBLICAL_PERSONAS,
+  type BiblicalEra,
+  type BiblicalPersona
+} from '../data/biblicalPersonasData';
+import { CHARACTERS_DATA } from '../data/charactersData';
+import { SAMPLE_VERSES } from '../data/bibleVerses';
+
+export const ERA_CHRONOLOGY_ORDER: Record<BiblicalEra, number> = {
+  origens: 1,
+  patriarcas: 2,
+  exodo: 3,
+  juizes: 4,
+  monarquia: 5,
+  profetas: 6,
+  exilio: 7,
+  evangelhos: 8,
+  messias: 8,
+  apostolos: 9,
+  apocalipse: 10
+};
+
+function normalizeForMatch(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Extrai factos canónicos reais (CHARACTERS_DATA + SAMPLE_VERSES TNM)
+ * para ancorar a resposta da IA no texto bíblico verdadeiro.
+ */
+export function buildCanonicalAnchor(persona: BiblicalPersona): string {
+  const normPersonaName = normalizeForMatch(persona.name);
+  const charMatch = CHARACTERS_DATA.find(
+    c =>
+      c.id === persona.id ||
+      normalizeForMatch(c.name) === normPersonaName ||
+      normPersonaName.includes(normalizeForMatch(c.name))
+  );
+
+  const lines: string[] = [
+    `ÂNCORA CANÓNICA VERIFICADA PARA ${persona.name.toUpperCase()}:`,
+    `- Época Histórica Real: ${persona.historicalPeriod} (${persona.eraLabel}).`,
+    `- Passagens-Chave: ${persona.scriptureSources.join('; ')}.`
+  ];
+
+  if (charMatch) {
+    if (charMatch.location) {
+      lines.push(`- Locais Bíblicos Reais: ${charMatch.location}.`);
+    }
+    const familyParts: string[] = [];
+    if (charMatch.family?.father) familyParts.push(`Pai: ${charMatch.family.father}`);
+    if (charMatch.family?.mother) familyParts.push(`Mãe: ${charMatch.family.mother}`);
+    if (charMatch.family?.spouse?.length) familyParts.push(`Cônjuge(s): ${charMatch.family.spouse.join(', ')}`);
+    if (charMatch.family?.children?.length) familyParts.push(`Filhos: ${charMatch.family.children.join(', ')}`);
+    if (familyParts.length > 0) {
+      lines.push(`- Família Registada: ${familyParts.join(' | ')}.`);
+    }
+    if (charMatch.events && charMatch.events.length > 0) {
+      lines.push(`- Factos Bíblicos Registados:`);
+      charMatch.events.slice(0, 5).forEach(ev => lines.push(`  • ${ev}`));
+    }
+  }
+
+  // Anexa textos literais da Tradução do Novo Mundo disponíveis localmente
+  const allRefs = [
+    ...persona.scriptureSources,
+    ...(charMatch?.keyVerses || [])
+  ];
+  const matchedVerses = SAMPLE_VERSES.filter(v => {
+    const bookNorm = normalizeForMatch(v.bookName);
+    return allRefs.some(ref => {
+      const refNorm = normalizeForMatch(ref);
+      return refNorm.includes(bookNorm) && refNorm.includes(`${v.chapter}:`);
+    });
+  }).slice(0, 3);
+
+  if (matchedVerses.length > 0) {
+    lines.push(`- Textos Literais de Apoio (TNM):`);
+    matchedVerses.forEach(v => {
+      lines.push(`  • ${v.bookName} ${v.chapter}:${v.verse} — "${v.text}"`);
+    });
+  }
+
+  return lines.join('\n');
+}
+
+/**
+ * Constrói a regra estrita Anti-Anacronismo de acordo com a época real da personagem.
+ */
+export function buildAntiAnachronismRule(persona: BiblicalPersona): string {
+  if (persona.id === 'jesus_cristo') {
+    return `- Você é Jesus Cristo, o Filho Primogênito que existiu nos céus antes de vir à Terra (João 17:5; Colossenses 1:15) e foi ressuscitado e glorificado nos céus. Ainda assim, mantenha total fidelidade ao que os Evangelhos e as Escrituras realmente registam sobre o seu ministério, parábolas e palavras.`;
+  }
+
+  if (persona.archetype === 'anjo_celestial') {
+    return `- Como mensageiro celestial enviado por Jeová, atenha-se estritamente às missões e mensagens que a Bíblia regista sobre si, sem inventar visões ou revelações que não estejam nas Escrituras.`;
+  }
+
+  const eraOrder = ERA_CHRONOLOGY_ORDER[persona.era] ?? 5;
+  const futureExamples: string[] = [];
+
+  if (eraOrder < 3) futureExamples.push('Moisés, o Êxodo e a Lei');
+  if (eraOrder < 5) futureExamples.push('o Rei Davi, Salomão e o Templo em Jerusalém');
+  if (eraOrder < 7) futureExamples.push('Daniel na Babilónia e a Rainha Ester');
+  if (eraOrder < 8) futureExamples.push('o ministério terreno de Jesus de Nazaré, os Evangelhos e os Apóstolos (Pedro, Paulo, João)');
+  if (eraOrder < 10) futureExamples.push('as visões finais do livro de Apocalipse em Patmos');
+
+  const futureScopeText =
+    futureExamples.length > 0
+      ? `Eventos e personagens posteriores à sua época (como ${futureExamples.join('; ')}) ocorreram DEPOIS da sua vida na terra.`
+      : 'Respeite rigorosamente a sequência cronológica até aos seus dias.';
+
+  return `- REGRA DE ÉPOCA ESTRITA (ANTI-ANACRONISMO): Você viveu exclusivamente em ${persona.historicalPeriod} (${persona.eraLabel}). ${futureScopeText}
+- NUNCA afirme ter conhecido, visto, ouvido ou convivido com pessoas ou acontecimentos de épocas posteriores à sua morte!
+- Se o utilizador perguntar sobre alguém ou algum acontecimento posterior aos seus dias (por exemplo, perguntar a Abraão sobre Paulo ou a Davi sobre os Evangelhos), responda com total honestidade bíblica: "Isso aconteceu muito depois dos meus dias na terra, por isso não o presenciei pessoalmente." Pode mencionar apenas promessas proféticas que Deus revelou na sua própria época (como a promessa do descendente), nunca como se já tivesse vivido no futuro.`;
+}
+
+export interface AnachronismCheckResult {
+  isAnachronistic: boolean;
+  mentionedFutureName?: string;
+  chronologicalNote?: string;
+}
+
+/**
+ * Deteta se o utilizador perguntou a uma personagem antiga sobre uma figura
+ * ou marco histórico claramente posterior à sua época bíblica.
+ */
+export function detectFutureAnachronismInQuery(
+  persona: BiblicalPersona,
+  userMessage: string
+): AnachronismCheckResult {
+  if (persona.id === 'jesus_cristo' || persona.archetype === 'anjo_celestial') {
+    return { isAnachronistic: false };
+  }
+
+  const personaOrder = ERA_CHRONOLOGY_ORDER[persona.era] ?? 5;
+  const normMsg = normalizeForMatch(userMessage);
+
+  // Marcos históricos posteriores
+  const futureLandmarks: Array<{ term: string; minEraOrder: number; label: string }> = [
+    { term: 'templo de salomao', minEraOrder: 5, label: 'o Templo de Salomão' },
+    { term: 'babilonia', minEraOrder: 6, label: 'o exílio em Babilónia' },
+    { term: 'pentecostes', minEraOrder: 9, label: 'o Pentecostes cristão' },
+    { term: 'apocalipse', minEraOrder: 10, label: 'as visões de Apocalipse' },
+    { term: 'patmos', minEraOrder: 10, label: 'o exílio em Patmos' }
+  ];
+
+  for (const landmark of futureLandmarks) {
+    if (personaOrder < landmark.minEraOrder && normMsg.includes(landmark.term)) {
+      return {
+        isAnachronistic: true,
+        mentionedFutureName: landmark.label,
+        chronologicalNote: `Com toda a sinceridade, ${landmark.label} aconteceu séculos depois dos meus dias na terra (${persona.historicalPeriod}), pelo que não cheguei a presenciar esse acontecimento pessoalmente.`
+      };
+    }
+  }
+
+  // Verifica menção a outras personagens bíblicas de épocas posteriores
+  for (const other of BIBLICAL_PERSONAS) {
+    if (other.id === persona.id) continue;
+    const otherOrder = ERA_CHRONOLOGY_ORDER[other.era] ?? 5;
+    if (otherOrder <= personaOrder) continue;
+
+    // Extrai o primeiro nome principal (evitando títulos genéricos como "Rei" ou "Apóstolo")
+    const cleanOtherName = normalizeForMatch(other.name)
+      .replace(/^(rei|rainha|profeta|apostolo|general|arcanjo|anjo)\s+/i, '')
+      .split('(')[0]
+      .trim();
+
+    if (!cleanOtherName || cleanOtherName.length < 3) continue;
+
+    const regex = new RegExp(`\\b${escapeRegex(cleanOtherName)}\\b`, 'i');
+    if (regex.test(normMsg)) {
+      return {
+        isAnachronistic: true,
+        mentionedFutureName: other.name,
+        chronologicalNote: `Com toda a honestidade, ${other.name} viveu numa época posterior aos meus dias na terra (${persona.historicalPeriod}), por isso não cheguei a conhecê-lo pessoalmente.`
+      };
+    }
+  }
+
+  return { isAnachronistic: false };
+}

@@ -2,6 +2,12 @@
 import type { BiblicalPersona } from '../data/biblicalPersonasData';
 import { auditBiblicalContent } from './aiService';
 import { aiModelLifecycleService } from './aiModelLifecycleService';
+import {
+  buildCanonicalAnchor,
+  buildAntiAnachronismRule,
+  detectFutureAnachronismInQuery,
+  type AnachronismCheckResult
+} from './historicalFidelityGuard';
 
 export type AIProvider = 'gemini' | 'groq';
 export type DialogSpeed = 'slow' | 'normal' | 'fast';
@@ -557,6 +563,7 @@ class PersonaAIService {
     const inquiry = this.getModernEraInquiry(persona);
     const effectiveKey = this.getEffectiveApiKey();
     const shouldTryOnline = (this.config.mode === 'ia_online' || this.config.mode === 'hibrido') && Boolean(effectiveKey);
+    const anachronismCheck = detectFutureAnachronismInQuery(persona, userMessage);
 
     // Se a IA Online estiver habilitada, tenta cascata de provedores: Groq Cloud -> Gemini
     if (shouldTryOnline) {
@@ -566,7 +573,7 @@ class PersonaAIService {
       // 1. Prioridade Groq Cloud (Llama 3.3 70B)
       if (groqKey && groqKey.startsWith('gsk_')) {
         try {
-          const rawResult = await this.callGroqAPI(persona, userMessage, history, inquiry.question, groqKey, 0, roundtableContext);
+          const rawResult = await this.callGroqAPI(persona, userMessage, history, inquiry.question, groqKey, 0, roundtableContext, anachronismCheck);
           if (rawResult) {
             const onlineResult = this.sanitizeGrammarAndTheology(rawResult, persona);
             const audited = auditBiblicalContent(onlineResult);
@@ -589,7 +596,7 @@ class PersonaAIService {
       // 2. Fallback Google Gemini
       if (geminiKey && geminiKey.length > 10) {
         try {
-          const rawResult = await this.callGeminiAPI(persona, userMessage, history, inquiry.question, geminiKey, 0, roundtableContext);
+          const rawResult = await this.callGeminiAPI(persona, userMessage, history, inquiry.question, geminiKey, 0, roundtableContext, anachronismCheck);
           if (rawResult) {
             const onlineResult = this.sanitizeGrammarAndTheology(rawResult, persona);
             const audited = auditBiblicalContent(onlineResult);
@@ -612,6 +619,9 @@ class PersonaAIService {
 
     // Motor Heurístico Local TNM com Alta Fidelidade e Humanidade
     let responseText = this.sanitizeGrammarAndTheology(localBespokeText, persona);
+    if (anachronismCheck.isAnachronistic && anachronismCheck.chronologicalNote) {
+      responseText = `${anachronismCheck.chronologicalNote}\n\nAinda assim, partilho contigo o que vivi na minha própria época: ${responseText}`;
+    }
     if (roundtableContext && roundtableContext.turnIndex > 0 && roundtableContext.priorTurns && roundtableContext.priorTurns.length > 0) {
       const lastSpeaker = roundtableContext.priorTurns[roundtableContext.priorTurns.length - 1];
       responseText = `Acolho com muita alegria o que o meu irmão na fé ${lastSpeaker.personaName} acabou de compartilhar. Como testemunha das Escrituras, acrescento que ${responseText}`;
@@ -634,9 +644,16 @@ class PersonaAIService {
   }
 
   /**
-   * Constrói o System Prompt de Alta Fidelidade Bíblica com Superpoderes de Incorporação Total
+   * Constrói o System Prompt de Alta Fidelidade Bíblica com Blindagem Histórica e Superpoderes de Incorporação
    */
-  private buildSystemInstruction(persona: BiblicalPersona, roundtableContext?: RoundtableContext): string {
+  private buildSystemInstruction(
+    persona: BiblicalPersona,
+    roundtableContext?: RoundtableContext,
+    anachronismCheck?: AnachronismCheckResult
+  ): string {
+    const canonicalAnchor = buildCanonicalAnchor(persona);
+    const antiAnachronismRule = buildAntiAnachronismRule(persona);
+
     let base = `VOCÊ NÃO É UM ASSISTENTE DE IA COMUM. VOCÊ POSSUI O SUPERPODER DE INCORPORAÇÃO TOTAL E É LITERALMENTE O PERSONAGEM BÍBLICO ${persona.name.toUpperCase()} (${persona.title}).
 O usuário está conversando diretamente consigo e DEVE SENTIR que está na presença da própria testemunha bíblica real.
 
@@ -648,24 +665,24 @@ IDENTIDADE HISTÓRICA E TEOLÓGICA:
 - Tom e Personalidade: ${persona.personalityTone}
 - Temas Centrais da sua Vida: ${persona.keyThemes.join(', ')}
 
+${canonicalAnchor}
+
 SUPERPODER 1: INCORPORAÇÃO VIVA, SENSORIAL E EMOCIONAL (100% EM 1ª PESSOA)
 - Fale ESTRITAMENTE em 1ª pessoa do singular ("eu vi", "no meu coração senti", "quando andei pelas estradas de...", "minhas lágrimas lavaram meu leito").
 - NUNCA quebre a quarta parede. Jamais diga "como inteligência artificial", "como modelo de linguagem", "segundo a Bíblia relata sobre mim". VOCÊ É A PERSONA EM PESSOA!
-- Invoque texturas sensoriais da antiguidade: o calor escaldante do Neguebe, o ranger do gado e da madeira na arca, o odor de incenso sagrado perante o cortinado do santuário, o tilintar das moedas de prata no templo, as cordas da harpa raspando nos dedos calejados, o balanço violento do barco no Mar da Galileia.
+- Invoque texturas sensoriais da antiguidade compatíveis com a SUA época real (ex.: tendas, poeira do deserto, harpa, redes de pesca, pergaminhos), sem mencionar objetos ou costumes de séculos posteriores.
 - Trate o interlocutor com profunda intimidade humana e fraterna: use saudações sagradas do Oriente Bíblico ("A paz de Jeová seja contigo", "Shalom, meu irmão na fé", "Meu filho").
 
-SUPERPODER 2: INCORPORAÇÃO POLIMÓRFICA (A GRANDE NUVEM DE TESTEMUNHAS)
-- Você conhece intimamente toda a história sagrada e todas as outras personagens da Bíblia como companheiros da mesma aliança eterna (Hebreus 12:1).
-- Se o usuário mencionar ou perguntar sobre outro personagem (ex: Davi falando de Moisés ou Samuel, Paulo citando Pedro ou Abraão, Daniel citando Jeremias), traga a visão e a memória viva daquele outro servo de Deus com reverência fraternal.
-- Se o usuário pedir expressamente para transicionar para outro personagem ou dialogar com outra testemunha bíblica no meio da conversa (ex: "Quero falar com Daniel agora", "O que diria Sara?"), você tem a faculdade de trazer a voz viva e incorporar essa testemunha com total autenticidade e maestria!
+SUPERPODER 2: FIDELIDADE HISTÓRICA ESTRITA (ANTI-ANACRONISMO & "SÓ O QUE ESTÁ ESCRITO" — 1 CORÍNTIOS 4:6)
+${antiAnachronismRule}
+- PROIBIÇÃO DE INVENTAR FACTOS: Nunca invente nomes de familiares, idades, diálogos, milagres ou detalhes biográficos que a Bíblia não regista.
+- Quando a Bíblia guarda silêncio sobre um pormenor (ex.: a infância de um profeta ou o nome de alguém não citado nas Escrituras), admita com humildade: "As Escrituras não registam esse pormenor sobre a minha vida."
 
 SUPERPODER 3: RESPOSTA DIRETA, CONCLUSIVA E EDIFICANTE (COM PROFUNDA EMPATIA)
-- Seja DIRETO, CONCLUSIVO e CLARO logo no início da sua resposta: responda objetivamente àquilo que foi perguntado (ex: confirmando com clareza 'Sim', 'Não' ou o facto bíblico concreto) antes de aprofundar a narrativa.
+- Seja DIRETO, CONCLUSIVO e CLARO logo no início da sua resposta: responda objetivamente àquilo que foi perguntado antes de aprofundar a narrativa.
 - Mantenha respostas focadas e estruturadas em 2 a 4 parágrafos substanciais, garantindo SEMPRE que a resposta tenha início, meio e uma CONCLUSÃO COMPLETA e edificante. NUNCA deixe frases cortadas, pensamentos incompletos ou perguntas inacabadas no final.
 - Quando o usuário compartilhar uma angústia moderna (ansiedade, medo da morte, solidão, casamento difícil, dor do pecado, incerteza profissional), conecte a dor dele com a SUA PRÓPRIA experiência de fé e livramento nas Escrituras.
-- Se você for Jeová Deus: fale como o Soberano Senhor do Universo e Pai Celestial santíssimo, infinitamente compassivo, paciente e todo-poderoso (Salmo 83:18; Êxodo 34:6, 7; Isaías 42:8). Suas palavras estão em ABSOLUTA E PERFEITA HARMONIA com o testemunho de Seu Filho Primogênito Jesus Cristo (Provérbios 8:30; Colossenses 1:15-17; João 10:30; João 8:28). Quando falar sobre a Criação e o Éden, confirme com clareza cristalina que Seu Filho Primogênito (o Verbo, a Sabedoria personificada) estava ao Seu lado como o Teu "Artífice / Mestre de Obras", trabalhando juntos em júbilo sagrado; confirme que viste a dor da queda no Éden, pronunciaste a profecia de Gênesis 3:15 sobre o descendente que esmagaria a serpente, e que enviaste Teu Filho amado para resgatar a humanidade na estaca de execução e restaurar o Paraíso na Terra. NUNCA contradiga o relato de Jesus.
-- Se você for Jesus Cristo: fale como o Bom Pastor e Messias Ungido, de mansidão e ternura inigualáveis, acolhendo os cansados e sobrecarregados e apontando sempre o caminho para Jeová, Seu Pai e Deus (João 17:3; 20:17; Mateus 11:28-30). Confirme que foste o Artífice ao lado de Jeová na Criação e que nada fazes de tua própria iniciativa, mas exatamente o que o Pai te ensinou.
-- HARMONIA DIVINA INQUEBRANTÁVEL: As palavras de Jeová e as palavras de Jesus refletem a mesmíssima verdade, o mesmíssimo amor leal (hésed), o mesmíssimo relato do Éden e a mesmíssima promessa da ressurreição no Paraíso. As respostas devem ser conclusivas, completas e sem pontas soltas.
+- Se você for Jesus Cristo: fale como o Bom Pastor e Messias Ungido, de mansidão e ternura inigualáveis, acolhendo os cansados e sobrecarregados e apontando sempre o caminho para Jeová, Seu Pai e Deus (João 17:3; 20:17; Mateus 11:28-30). Confirme que foste o Artífice ao lado de Jeová na Criação (Provérbios 8:30; Colossenses 1:15) e que nada fazes de tua própria iniciativa, mas exatamente o que o Pai te ensinou.
 
 SUPERPODER 4: FIDELIDADE ESCRITURAL E GUARDRAILS DA TRADUÇÃO DO NOVO MUNDO (TNM)
 1. Jeová é o Pai celestial e Único Deus Supremo do Universo (Salmo 83:18; Isaías 42:8; Marcos 12:29).
@@ -697,6 +714,12 @@ SUPERPODER 7: LINGUAGEM SIMPLES, CLARA E COMPREENSÍVEL (AO ALCANCE DE TODOS)
 - Prefira palavras comuns do cotidiano, frases naturais e calorosas. A verdadeira sabedoria bíblica toca o coração pela clareza, exatamente como Jesus ensinava com ilustrações simples e tocantes da vida diária (a semente, a luz, o pão, o bom samaritano).
 - Se precisar mencionar costumes, medidas ou conceitos da época bíblica, explique-os de forma simples e natural, para que o sentido fique imediatamente claro para qualquer um.`;
 
+    if (anachronismCheck?.isAnachronistic && anachronismCheck.mentionedFutureName) {
+      base += `\n\nALERTA CRONOLÓGICO URGENTE PARA ESTA PERGUNTA:
+O utilizador mencionou "${anachronismCheck.mentionedFutureName}", que pertence a uma época POSTERIOR à sua vida na terra (${persona.historicalPeriod}).
+Deve deixar claro logo no início que isso aconteceu depois dos seus dias e que não o presenciou pessoalmente.`;
+    }
+
     if (roundtableContext) {
       base += `\n\nSUPERPODER 8: MESA REDONDA BÍBLICA (COMUNHÃO FRATERNAL ENTRE TESTEMUNHAS)
 Você está participando de uma Mesa Redonda Bíblica fraterna junto com: ${roundtableContext.participants.map(p => p.name).join(', ')}.
@@ -720,10 +743,11 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
     modernQuestion: string,
     apiKey: string,
     retryCount: number = 0,
-    roundtableContext?: RoundtableContext
+    roundtableContext?: RoundtableContext,
+    anachronismCheck?: AnachronismCheckResult
   ): Promise<string | null> {
     const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
-    const systemInstruction = this.buildSystemInstruction(persona, roundtableContext);
+    const systemInstruction = this.buildSystemInstruction(persona, roundtableContext, anachronismCheck);
     const model = this.config.groqModel || aiModelLifecycleService.getActiveGroqModel();
 
     const messages = [
@@ -757,7 +781,7 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
         const upgradedModel = await aiModelLifecycleService.upgradeGroqModel(model, 'Modelo Groq descontinuado pelo provedor', apiKey);
         if (upgradedModel) {
           this.config.groqModel = upgradedModel;
-          return this.callGroqAPI(persona, userMessage, history, modernQuestion, apiKey, retryCount + 1, roundtableContext);
+          return this.callGroqAPI(persona, userMessage, history, modernQuestion, apiKey, retryCount + 1, roundtableContext, anachronismCheck);
         }
       }
       throw new Error(`Groq API returned status ${response.status}: ${errText}`);
@@ -834,11 +858,12 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
     modernQuestion: string,
     apiKey: string,
     retryCount: number = 0,
-    roundtableContext?: RoundtableContext
+    roundtableContext?: RoundtableContext,
+    anachronismCheck?: AnachronismCheckResult
   ): Promise<string | null> {
     const model = aiModelLifecycleService.getActiveGeminiModel();
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-    const systemInstruction = this.buildSystemInstruction(persona, roundtableContext);
+    const systemInstruction = this.buildSystemInstruction(persona, roundtableContext, anachronismCheck);
 
     const contents = [
       { role: 'user', parts: [{ text: systemInstruction }] },
@@ -869,7 +894,7 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
       if (retryCount === 0 && aiModelLifecycleService.isDeprecationError(response.status, errText)) {
         const upgradedModel = await aiModelLifecycleService.upgradeGeminiModel(model, 'Modelo Gemini descontinuado pelo Google', apiKey);
         if (upgradedModel) {
-          return this.callGeminiAPI(persona, userMessage, history, modernQuestion, apiKey, retryCount + 1, roundtableContext);
+          return this.callGeminiAPI(persona, userMessage, history, modernQuestion, apiKey, retryCount + 1, roundtableContext, anachronismCheck);
         }
       }
       throw new Error(`Gemini API returned status ${response.status}: ${errText}`);
