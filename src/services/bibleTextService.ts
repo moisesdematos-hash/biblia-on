@@ -231,12 +231,66 @@ export function searchBiblicalConcordance(term: string): ConcordanceResult {
   };
 }
 
+const NBV_VERSES_MAP: Record<string, string> = {
+  gen_1_1: 'No princípio Deus criou os céus e a terra.',
+  gen_1_2: 'A terra era um vazio, sem forma alguma; a escuridão cobria o abismo profundo, e o Espírito de Deus se movia sobre as águas.',
+  gen_1_3: 'Então Deus disse: "Que haja luz!" E houve luz.',
+  gen_2_7: 'Então o Senhor Deus formou o homem do pó da terra, soprou nas suas narinas o fôlego de vida, e o homem tornou-se um ser vivo.',
+  gen_3_15: 'Porei inimizade entre você e a mulher, e entre a sua descendência e a descendência dela; este lhe ferirá a cabeça, e você lhe ferirá o calcanhar.',
+  gen_14_18: 'Então Melquisedeque, rei de Salém e sacerdote do Deus Altíssimo, trouxe pão e vinho.',
+  exo_3_14: 'Deus respondeu a Moisés: "Eu Sou o que Sou. Diga ao povo de Israel: \'Eu Sou\' me enviou a vocês."',
+  exo_3_15: 'Deus também disse a Moisés: "Diga aos israelitas: \'O Senhor, o Deus dos seus antepassados... enviou-me a vocês.\' Este é o meu nome para sempre."',
+  psa_23_1: 'O Senhor é o meu pastor; nada me faltará.',
+  psa_23_2: 'Ele me faz repousar em pastos verdejantes e me leva para junto das águas de descanso.',
+  psa_23_3: 'Ele restaura a minha alma e me guia pelos caminhos da justiça por amor do seu nome.',
+  psa_23_4: 'Ainda que eu ande pelo vale mais escuro, não temerei mal algum, pois tu estás comigo; a tua vara e o teu cajado me protegem.',
+  psa_83_18: 'Assim saberão que só tu, cujo nome é Senhor, és o Altíssimo sobre toda a terra.',
+  isa_40_8: 'A erva seca e as flores caem, mas a palavra do nosso Deus permanece para sempre.',
+  isa_40_31: 'Mas os que esperam no Senhor renovam as suas forças; voam alto como águias, correm sem se cansar e caminham sem desfalecer.',
+  mat_5_3: 'Felizes os que reconhecem a sua necessidade espiritual, pois o Reino dos Céus pertence a eles.',
+  mat_5_5: 'Felizes os humildes, pois receberão a terra como herança.',
+  mat_5_14: 'Vocês são a luz do mundo. Uma cidade construída sobre um monte não pode ficar escondida.',
+  jhn_3_16: 'Pois Deus amou tanto o mundo que deu o seu Filho único, para que todo aquele que nele crer não morra, mas tenha a vida eterna.',
+  jhn_17_3: 'E a vida eterna é esta: que conheçam a ti, o único Deus verdadeiro, e a Jesus Cristo, a quem enviaste.'
+};
+
+export function formatVerseTextAsNBV(verse: BibleVerse): string {
+  const key = `${verse.bookId}_${verse.chapter}_${verse.verse}`;
+  if (NBV_VERSES_MAP[key]) {
+    return NBV_VERSES_MAP[key];
+  }
+  return verse.text
+    .replace(/Jeová/g, 'o Senhor')
+    .replace(/estaca de execução/g, 'cruz')
+    .replace(/força ativa de Deus/g, 'Espírito de Deus')
+    .replace(/Vós sois/g, 'Vocês são')
+    .replace(/deixai/g, 'deixem')
+    .replace(/vossas/g, 'suas')
+    .replace(/vosso/g, 'seu')
+    .replace(/vos /g, 'vocês ');
+}
+
+export function applyTranslationToVerses(
+  verses: BibleVerse[],
+  translation: 'TNM' | 'NBV'
+): BibleVerse[] {
+  if (translation === 'TNM') return verses;
+  return verses.map(v => ({
+    ...v,
+    text: formatVerseTextAsNBV(v),
+    translation: 'NBV'
+  }));
+}
+
 /**
  * Comparações de Versículo entre Múltiplas Traduções
  */
 export function getVerseComparisons(verse: BibleVerse): BibleComparisonVerse[] {
   // Tradução do Novo Mundo (Padrão)
   const tnmText = verse.text;
+
+  // Nova Bíblia Viva (NBV)
+  const nbvText = formatVerseTextAsNBV(verse);
   
   // Almeida Revista e Corrigida (ARC)
   let arcText = tnmText
@@ -261,6 +315,13 @@ export function getVerseComparisons(verse: BibleVerse): BibleComparisonVerse[] {
       text: tnmText,
       notes: 'Tradução literal e exata a partir dos textos-padrão Hebraico Massorético e Grego Westcott-Hort, restaurando o Tetragrama YHWH.',
       manuscriptBasis: 'Texto Massorético (BHS) / Westcott & Hort'
+    },
+    {
+      translationId: 'nbv',
+      translationName: 'Nova Bíblia Viva (NBV)',
+      text: nbvText,
+      notes: 'Tradução em português claro, direto e contemporâneo, orientada para a compreensão imediata da mensagem bíblica.',
+      manuscriptBasis: 'Texto Massorético / Nestle-Aland'
     },
     {
       translationId: 'arc',

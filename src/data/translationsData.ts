@@ -24,6 +24,11 @@ export const COMPARISON_DATA: VerseComparison[] = [
         notes: 'Preserva com exatidão o Tetragrama sagrado YHWH (יהוה) presente no manuscrito massorético.'
       },
       {
+        edition: 'Nova Bíblia Viva (NBV)',
+        text: 'Assim, eles saberão que só o Senhor, cujo nome é o Senhor, é o Altíssimo sobre toda a terra.',
+        notes: 'Tradução em linguagem clara e contemporânea do português, mantendo a ênfase na soberania única de Deus.'
+      },
+      {
         edition: 'Almeida Revista e Atualizada (ARA)',
         text: 'Para que saibam que tu, cujo nome é SENHOR, és o Altíssimo sobre toda a terra.',
         notes: 'Substitui o nome próprio divino pelo título "SENHOR" em caixa alta, seguindo a tradição judaica posterior.'
@@ -47,6 +52,11 @@ export const COMPARISON_DATA: VerseComparison[] = [
         notes: 'O predicativo theós na oração 1c não tem o artigo definidor (anartro), indicando qualidade de natureza divina e não identidade numérica com ton theón (o Pai).'
       },
       {
+        edition: 'Nova Bíblia Viva (NBV)',
+        text: 'No princípio aquele que é a Palavra já existia. Ele estava com Deus e era Deus.',
+        notes: 'Expressa em português atual e direto a preexistência e a natureza divina da Palavra (o Lógos).'
+      },
+      {
         edition: 'Almeida Revista e Corrigida (ARC)',
         text: 'No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.',
         notes: 'Usa a palavra maiúscula indistinta para as duas ocorrências gregas, obscurecendo a distinção gramatical grega entre theón com artigo e theós sem artigo.'
@@ -68,6 +78,11 @@ export const COMPARISON_DATA: VerseComparison[] = [
         edition: 'Tradução do Novo Mundo (TNM de Estudo)',
         text: 'Então Jesus disse aos seus discípulos: "Se alguém quiser vir após mim, negue-se a si mesmo, apanhe a sua estaca de execução e siga-me continuamente."',
         notes: 'Traduz staurón de acordo com o significado clássico e bíblico de viga ereta ou madeiro vertical.'
+      },
+      {
+        edition: 'Nova Bíblia Viva (NBV)',
+        text: 'Então Jesus disse aos seus discípulos: "Se alguém quer ser meu seguidor, esqueça os seus próprios interesses, tome a sua cruz e siga-me."',
+        notes: 'Tradução contemporânea de leitura fluente que destaca a renúncia pessoal e o discipulado.'
       },
       {
         edition: 'Almeida Revista e Atualizada (ARA)',

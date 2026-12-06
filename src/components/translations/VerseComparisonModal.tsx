@@ -34,7 +34,7 @@ export const VerseComparisonModal: React.FC<VerseComparisonModalProps> = ({
                 Comparador Paralelo de Traduções
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Comparando {verse.bookName} {verse.chapter}:{verse.verse} em 4 vertentes textuais
+                Comparando {verse.bookName} {verse.chapter}:{verse.verse} em 5 vertentes textuais (incl. NBV)
               </p>
             </div>
           </div>

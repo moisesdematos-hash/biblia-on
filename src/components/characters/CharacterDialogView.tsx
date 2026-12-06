@@ -269,6 +269,68 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
     }
   }, [personaPlaces]);
 
+  // Capacidade Revolucionária 5: 🤝 Resolução de Dúvidas Difíceis a Duas Vozes (Harmonia Bíblica)
+  const [showTwoVoicesModal, setShowTwoVoicesModal] = useState<boolean>(false);
+  const [twoVoicesCustomQuestion, setTwoVoicesCustomQuestion] = useState<string>('');
+  const [twoVoicesPair, setTwoVoicesPair] = useState<[string, string]>(['paulo', 'tiago_irmao_jesus']);
+
+  const twoVoicesTopics = useMemo(
+    () => [
+      {
+        id: 'fe_obras',
+        title: 'Fé ou Obras: Como Somos Salvos?',
+        refs: 'Romanos 3:28 • Tiago 2:24',
+        pair: ['paulo', 'tiago_irmao_jesus'] as [string, string],
+        question: 'Paulo escreveu que somos justificados pela fé sem obras da lei, mas Tiago diz que a fé sem obras é morta. Como vocês harmonizam esses dois ensinamentos?'
+      },
+      {
+        id: 'ver_deus',
+        title: 'Alguém Já Viu Deus ou Ninguém Pode Vê-lo?',
+        refs: 'Êxodo 33:20 • João 1:18',
+        pair: ['moises', 'joao_apostolo'] as [string, string],
+        question: 'Em Êxodo diz que Jeová falava face a face com Moisés, mas João escreveu que nenhum homem jamais viu a Deus. Como harmonizar essas passagens?'
+      },
+      {
+        id: 'harmonia_evangelhos',
+        title: 'Harmonia dos Evangelhos nos Detalhes',
+        refs: 'Mateus 20:30 • Lucas 18:35',
+        pair: ['mateus_apostolo', 'lucas_evangelista'] as [string, string],
+        question: 'Por que alguns relatos dos Evangelhos trazem pormenores diferentes sobre os mesmos milagres e acontecimentos de Jesus?'
+      },
+      {
+        id: 'ceu_terra',
+        title: 'Vida no Céu ou Paraíso na Terra?',
+        refs: 'Salmo 37:29 • Apocalipse 14:1-3',
+        pair: ['davi', 'joao_apostolo'] as [string, string],
+        question: 'Davi escreveu que os justos herdarão a terra para sempre, e o Apocalipse fala dos 144.000 no céu. Como se harmonizam essas duas esperanças?'
+      },
+      {
+        id: 'justica_misericordia',
+        title: 'Deus de Justiça ou Deus de Misericórdia?',
+        refs: 'Ezequiel 18:23 • 2 Pedro 3:9',
+        pair: ['ezequiel', 'pedro'] as [string, string],
+        question: 'Como harmonizar os juízos rigorosos do Antigo Testamento com a grande paciência e misericórdia de Deus ensinada aos cristãos?'
+      }
+    ],
+    []
+  );
+
+  const handleLaunchTwoVoices = (pairIds: [string, string], questionText: string) => {
+    const q = questionText.trim();
+    if (!q) return;
+    const members = pairIds.map(id => resolveBiblicalPersona(id)).filter(Boolean);
+    if (members.length < 2) return;
+
+    setRoundtableMembers(members);
+    setIsRoundtableActive(true);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('biblia_on_roundtable_active', 'true');
+    }
+    setShowTwoVoicesModal(false);
+    setTwoVoicesCustomQuestion('');
+    handleSendMessage(q, members);
+  };
+
   const parchmentPreviewUrl = useMemo(() => {
     if (!parchmentTarget) return '';
     return renderSacredParchmentDataUrl({
@@ -776,7 +838,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
     ]);
   };
 
-  const handleSendMessage = (textToSend?: string) => {
+  const handleSendMessage = (textToSend?: string, overrideMembers?: BiblicalPersona[]) => {
     const q = (textToSend || inputQuery).trim();
     if (!q) return;
 
@@ -792,11 +854,12 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
     setSuggestedReplies([]);
     setIsGeneratingAI(true);
 
-    // Mesa Redonda Bíblica: Diálogo Simultâneo e Fraternal entre 2 a 3 Testemunhas
-    if (isRoundtableActive) {
+    // Mesa Redonda Bíblica ou Resolução a Duas Vozes
+    if (isRoundtableActive || (overrideMembers && overrideMembers.length > 0)) {
       setTimeout(async () => {
         try {
-          const activeMembers = roundtableMembers.length > 0 ? roundtableMembers : [selectedPersona];
+          const sourceMembers = overrideMembers && overrideMembers.length > 0 ? overrideMembers : roundtableMembers;
+          const activeMembers = sourceMembers.length > 0 ? sourceMembers : [selectedPersona];
           const priorTurns: { personaName: string; text: string }[] = [];
 
           for (let i = 0; i < activeMembers.length; i++) {
@@ -1553,6 +1616,16 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 </button>
               </div>
+
+              {/* Botão Resolução a Duas Vozes (Dúvidas Difíceis) */}
+              <button
+                onClick={() => setShowTwoVoicesModal(true)}
+                className="px-2 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 border border-transparent text-slate-400 hover:text-[#D4AF37] hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                title="Resolução de Dúvidas Difíceis a Duas Vozes (Harmonia Bíblica)"
+              >
+                <HeartHandshake className="w-4 h-4 text-[#D4AF37]" />
+                <span className="text-[10px] font-mono hidden xl:inline">2 Vozes</span>
+              </button>
 
               {/* Botão Teletransporte ao Local Bíblico (Onde esta personagem pisou) */}
               <button
@@ -3160,6 +3233,117 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
                     </div>
                   </div>
                 )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Resolução de Dúvidas Difíceis a Duas Vozes (Capacidade Revolucionária 5) */}
+      {showTwoVoicesModal && (
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in">
+          <div className="max-w-2xl w-full max-h-[90vh] bg-white dark:bg-[#0B192C] border-2 border-[#D4AF37]/70 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col animate-in zoom-in-95 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+              <div className="flex items-center space-x-2.5">
+                <span className="text-2xl p-1.5 rounded-xl bg-amber-500/15 border border-[#D4AF37]/40">🤝</span>
+                <div>
+                  <h3 className="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    Resolução de Dúvidas Difíceis a Duas Vozes
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Duas testemunhas bíblicas respondem juntas para harmonizar passagens aparentemente difíceis.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowTwoVoicesModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                aria-label="Fechar janela a duas vozes"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto flex-1 space-y-4 pr-1 scrollbar-thin">
+              {/* Temas Prontos de Harmonia Bíblica */}
+              <div className="space-y-2.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] block">
+                  Temas Prontos em 1 Toque
+                </span>
+                {twoVoicesTopics.map((topic) => {
+                  const p1 = resolveBiblicalPersona(topic.pair[0]);
+                  const p2 = resolveBiblicalPersona(topic.pair[1]);
+                  return (
+                    <button
+                      key={topic.id}
+                      type="button"
+                      onClick={() => handleLaunchTwoVoices(topic.pair, topic.question)}
+                      className="w-full text-left p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-[#1E3E62]/60 border border-slate-200 dark:border-slate-700 hover:border-[#D4AF37] transition-all cursor-pointer space-y-1.5 group"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-title font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover:text-[#D4AF37] transition-colors">
+                          {topic.title}
+                        </span>
+                        <span className="text-[10px] font-mono text-[#D4AF37] shrink-0">
+                          {topic.refs}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {topic.question}
+                      </p>
+                      <div className="flex items-center space-x-2 pt-1 text-[11px] text-amber-300 font-semibold">
+                        <span>{p1.avatarSymbol} {p1.name}</span>
+                        <span className="text-slate-500">+</span>
+                        <span>{p2.avatarSymbol} {p2.name}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Pergunta Personalizada a Duas Vozes */}
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] block">
+                  Ou Faça a Sua Própria Pergunta Difícil
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <select
+                    value={twoVoicesPair[0]}
+                    onChange={(e) => setTwoVoicesPair([e.target.value, twoVoicesPair[1]])}
+                    className="bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#D4AF37]"
+                  >
+                    {BIBLICAL_PERSONAS.map(p => (
+                      <option key={p.id} value={p.id}>{p.avatarSymbol} {p.name}</option>
+                    ))}
+                  </select>
+                  <select
+                    value={twoVoicesPair[1]}
+                    onChange={(e) => setTwoVoicesPair([twoVoicesPair[0], e.target.value])}
+                    className="bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#D4AF37]"
+                  >
+                    {BIBLICAL_PERSONAS.map(p => (
+                      <option key={p.id} value={p.id}>{p.avatarSymbol} {p.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={twoVoicesCustomQuestion}
+                    onChange={(e) => setTwoVoicesCustomQuestion(e.target.value)}
+                    placeholder="Escreva a dúvida difícil para as duas testemunhas responderem..."
+                    className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#D4AF37]"
+                  />
+                  <button
+                    type="button"
+                    disabled={!twoVoicesCustomQuestion.trim()}
+                    onClick={() => handleLaunchTwoVoices(twoVoicesPair, twoVoicesCustomQuestion)}
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-400 text-slate-950 font-bold text-xs disabled:opacity-40 cursor-pointer shrink-0"
+                  >
+                    Perguntar
+                  </button>
+                </div>
               </div>
             </div>
           </div>
