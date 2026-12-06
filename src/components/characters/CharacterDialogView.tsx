@@ -5,7 +5,7 @@ import {
   Copy, Check, ShieldCheck, Search, Filter, RefreshCw, UserCheck, 
   Info, ChevronRight, X, HeartHandshake, Compass, Flame, Crown, Scale, Tent, Anchor,
   Sliders, Mic, MicOff, Zap, Play, Pause, Tv, FastForward, ChevronLeft, Grid, Star, Users, Bot, Cpu, Settings2, Key, CheckCircle2,
-  Trash2, Eye, EyeOff, Share2, Download, ExternalLink, Printer, UserPlus, Layers
+  Trash2, Eye, EyeOff, Share2, Download, ExternalLink, Printer, UserPlus, Layers, Headphones, Music
 } from 'lucide-react';
 import { SAMPLE_VERSES } from '../../data/bibleVerses';
 import { 
@@ -22,6 +22,11 @@ import {
   type PersonaArchetype
 } from '../../data/biblicalPersonasData';
 import { speechService } from '../../services/speechService';
+import {
+  contemplativeAudioService,
+  SOUNDSCAPE_PRESETS,
+  type ContemplativeState
+} from '../../services/contemplativeAudioService';
 import { personaAIService } from '../../services/personaAIService';
 import { aiModelLifecycleService, type ModelUpgradeEvent } from '../../services/aiModelLifecycleService';
 import { 
@@ -216,6 +221,22 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
   });
   const [showRoundtableModal, setShowRoundtableModal] = useState<boolean>(false);
   const [roundtableSearchTerm, setRoundtableSearchTerm] = useState<string>('');
+
+  // Capacidade Revolucionária 2: 🎧 Modo Contemplativo (Harpa Antiga de Davi & Sons Bíblicos)
+  const [contemplative, setContemplative] = useState<ContemplativeState>(() =>
+    contemplativeAudioService.getState()
+  );
+  const [showContemplativePanel, setShowContemplativePanel] = useState<boolean>(false);
+
+  useEffect(() => {
+    const unsubscribe = contemplativeAudioService.subscribe(setContemplative);
+    return unsubscribe;
+  }, []);
+
+  const activeSoundscape = useMemo(
+    () => SOUNDSCAPE_PRESETS.find(s => s.id === contemplative.presetId) || SOUNDSCAPE_PRESETS[0],
+    [contemplative.presetId]
+  );
 
   const toggleRoundtableMode = () => {
     setIsRoundtableActive(prev => {
@@ -1363,8 +1384,15 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
           </div>
         </div>
 
-        {/* Painel Central: Chat e Diálogo com o Mentor/Profeta/Rei/Juiz/Deus */}
-        <div ref={chatPanelRef} className="lg:col-span-3 bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-6 shadow-sm flex flex-col h-[750px] justify-between relative">
+        {/* Painel Central: Chat e Diálogo com Jesus Cristo e Figuras Bíblicas */}
+        <div
+          ref={chatPanelRef}
+          className={`lg:col-span-3 bg-white dark:bg-[#0B192C] rounded-2xl p-3.5 sm:p-6 flex flex-col h-[750px] justify-between relative transition-all duration-500 ${
+            contemplative.isPlaying && contemplative.isSereneVisual
+              ? 'border-2 border-[#D4AF37]/80 shadow-[0_0_35px_rgba(212,175,55,0.18)] ring-1 ring-[#D4AF37]/30'
+              : 'border border-slate-200 dark:border-slate-800 shadow-sm'
+          }`}
+        >
           {/* Cabeçalho Limpo & Minimalista da Personagem */}
           <div className="border-b border-slate-200 dark:border-slate-800 pb-2.5 mb-2.5 flex items-center justify-between gap-3">
             {/* Identidade da Personagem */}
@@ -1421,6 +1449,27 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 </button>
               </div>
+
+              {/* Botão Modo Contemplativo (Harpa de Davi & Sons Bíblicos) */}
+              <button
+                onClick={() => setShowContemplativePanel(prev => !prev)}
+                className={`px-2 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 border transition-all cursor-pointer relative ${
+                  contemplative.isPlaying
+                    ? 'bg-amber-500/20 text-[#D4AF37] border-[#D4AF37] shadow-sm ring-1 ring-[#D4AF37]/40'
+                    : showContemplativePanel
+                      ? 'bg-[#1E3E62] text-[#D4AF37] border-[#D4AF37]/50'
+                      : 'bg-transparent text-slate-400 border-transparent hover:text-[#D4AF37] hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+                title="Modo Contemplativo: Harpa de Davi e sons suaves de ambiente bíblico"
+              >
+                <Headphones className={`w-4 h-4 ${contemplative.isPlaying ? 'text-[#D4AF37] animate-pulse' : ''}`} />
+                <span className="text-[10px] font-mono hidden xl:inline">
+                  {contemplative.isPlaying ? 'Harpa' : 'Ambiente'}
+                </span>
+                {contemplative.isPlaying && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping absolute -top-0.5 -right-0.5" />
+                )}
+              </button>
 
               {/* Botão de Estado da IA */}
               <button
@@ -1502,6 +1551,152 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
               </button>
             </div>
           </div>
+
+          {/* BARRA COMPACTA ATIVA DO MODO CONTEMPLATIVO (QUANDO O PAINEL ESTÁ FECHADO) */}
+          {contemplative.isPlaying && !showContemplativePanel && (
+            <div className="mb-2.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-[#1E3E62]/50 to-amber-500/10 border border-[#D4AF37]/40 flex items-center justify-between gap-2 text-xs animate-in fade-in">
+              <div className="flex items-center space-x-2 min-w-0">
+                <span className="text-base shrink-0">{activeSoundscape.icon}</span>
+                <span className="font-semibold text-[#D4AF37] truncate">{activeSoundscape.name}</span>
+                <span className="text-[10px] text-slate-400 hidden sm:inline font-mono">
+                  {contemplative.isDucked ? '• Atenuada durante a voz' : `• ${activeSoundscape.scriptureRef}`}
+                </span>
+              </div>
+              <div className="flex items-center space-x-1.5 shrink-0">
+                <button
+                  onClick={() => contemplativeAudioService.toggle()}
+                  className="px-2 py-0.5 rounded-lg bg-[#0B192C] hover:bg-slate-800 text-amber-300 border border-[#D4AF37]/30 text-[11px] font-semibold flex items-center space-x-1 cursor-pointer"
+                  title="Pausar som contemplativo"
+                >
+                  <Pause className="w-3 h-3 fill-current" />
+                  <span>Pausar</span>
+                </button>
+                <button
+                  onClick={() => setShowContemplativePanel(true)}
+                  className="px-2 py-0.5 rounded-lg bg-[#1E3E62] hover:bg-[#274E78] text-white text-[11px] font-medium cursor-pointer"
+                  title="Trocar trilha ou ajustar volume"
+                >
+                  Ajustar
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* PAINEL COMPLETO DO MODO CONTEMPLATIVO (CAPACIDADE REVOLUCIONÁRIA 2) */}
+          {showContemplativePanel && (
+            <div className="mb-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#0B192C] via-[#172E4A] to-[#0B192C] border border-[#D4AF37]/60 shadow-xl space-y-3 animate-in fade-in">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center space-x-2">
+                  <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 flex items-center justify-center">
+                    <Music className="w-4 h-4 text-[#D4AF37]" />
+                  </div>
+                  <div>
+                    <h4 className="font-title text-xs sm:text-sm font-bold text-white flex items-center space-x-2">
+                      <span>Modo Contemplativo</span>
+                      {contemplative.isPlaying && (
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono">
+                          {contemplative.isDucked ? 'Voz ativa (atenuado)' : 'A tocar'}
+                        </span>
+                      )}
+                    </h4>
+                    <p className="text-[11px] text-slate-300">
+                      Trilha suave 100% offline que diminui automaticamente quando a personagem fala.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-1.5">
+                  <button
+                    onClick={() => contemplativeAudioService.toggle()}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all cursor-pointer shadow-md ${
+                      contemplative.isPlaying
+                        ? 'bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40'
+                        : 'bg-gradient-to-r from-[#D4AF37] to-amber-400 text-slate-950 hover:opacity-95'
+                    }`}
+                  >
+                    {contemplative.isPlaying ? (
+                      <>
+                        <Pause className="w-3.5 h-3.5 fill-current" />
+                        <span>Pausar</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        <span>Ouvir Agora</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    onClick={() => setShowContemplativePanel(false)}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                    title="Fechar painel"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* 4 Ambientes Bíblicos */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                {SOUNDSCAPE_PRESETS.map((preset) => {
+                  const isSelected = contemplative.presetId === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      onClick={() => contemplativeAudioService.selectPreset(preset.id)}
+                      className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer space-y-1 ${
+                        isSelected && contemplative.isPlaying
+                          ? 'bg-[#1E3E62] border-[#D4AF37] shadow-md ring-1 ring-[#D4AF37]/50'
+                          : isSelected
+                            ? 'bg-slate-900/90 border-[#D4AF37]/60'
+                            : 'bg-[#0B192C]/80 border-slate-700/70 hover:border-[#D4AF37]/50'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg">{preset.icon}</span>
+                        <span className="text-[9px] font-mono text-[#D4AF37]/90">{preset.scriptureRef}</span>
+                      </div>
+                      <div className="text-xs font-bold text-white truncate">{preset.name}</div>
+                      <p className="text-[10px] text-slate-400 leading-snug line-clamp-2">
+                        {preset.subtitle}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Volume & Ambiente Visual Sereno */}
+              <div className="pt-2 border-t border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center space-x-2.5 flex-1 max-w-xs">
+                  <Volume2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  <span className="text-[11px] text-slate-300 font-medium shrink-0">Volume:</span>
+                  <input
+                    type="range"
+                    min={0.05}
+                    max={0.9}
+                    step={0.05}
+                    value={contemplative.volume}
+                    onChange={(e) => contemplativeAudioService.setVolume(parseFloat(e.target.value))}
+                    className="w-full accent-[#D4AF37] cursor-pointer"
+                    aria-label="Volume do som contemplativo"
+                  />
+                  <span className="text-[10px] font-mono text-[#D4AF37] w-8 text-right">
+                    {Math.round(contemplative.volume * 100)}%
+                  </span>
+                </div>
+
+                <label className="inline-flex items-center space-x-2 text-[11px] text-slate-300 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={contemplative.isSereneVisual}
+                    onChange={(e) => contemplativeAudioService.setSereneVisual(e.target.checked)}
+                    className="rounded text-[#D4AF37] focus:ring-[#D4AF37] cursor-pointer"
+                  />
+                  <span>Luz dourada suave no chat durante a meditação</span>
+                </label>
+              </div>
+            </div>
+          )}
 
           {/* BARRA DA MESA REDONDA BÍBLICA (COMUNHÃO FRATERNAL ENTRE TESTEMUNHAS) */}
           {isRoundtableActive && (

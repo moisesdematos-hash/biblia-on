@@ -1,5 +1,6 @@
 // src/services/speechService.ts
 import type { BiblicalPersona, PersonaArchetype } from '../data/biblicalPersonasData';
+import { contemplativeAudioService } from './contemplativeAudioService';
 
 export interface PersonaVoiceOptions {
   archetype?: PersonaArchetype;
@@ -336,14 +337,17 @@ class SpeechService {
 
     this.utterance.onend = () => {
       this.isSpeaking = false;
+      contemplativeAudioService.setDucked(false);
       if (onEnd) onEnd();
     };
 
     this.utterance.onerror = (e) => {
       this.isSpeaking = false;
+      contemplativeAudioService.setDucked(false);
       if (onError) onError(e);
     };
 
+    contemplativeAudioService.setDucked(true);
     this.synth.speak(this.utterance);
     this.isSpeaking = true;
     return true;
@@ -372,6 +376,9 @@ class SpeechService {
     if (this.synth) {
       this.synth.cancel();
       this.isSpeaking = false;
+    }
+    if (!this.isListening) {
+      contemplativeAudioService.setDucked(false);
     }
   }
 
@@ -419,6 +426,7 @@ class SpeechService {
 
       rec.onstart = () => {
         this.isListening = true;
+        contemplativeAudioService.setDucked(true);
         if (callbacks.onStart) callbacks.onStart();
       };
 
@@ -442,6 +450,7 @@ class SpeechService {
 
       rec.onerror = (e: any) => {
         this.isListening = false;
+        if (!this.isSpeaking) contemplativeAudioService.setDucked(false);
         let msg = 'Erro no microfone.';
         if (e.error === 'not-allowed' || e.error === 'permission-denied') {
           msg = 'Permissão do microfone negada. Clique no ícone de cadeado na barra de endereços para permitir.';
@@ -455,6 +464,7 @@ class SpeechService {
 
       rec.onend = () => {
         this.isListening = false;
+        if (!this.isSpeaking) contemplativeAudioService.setDucked(false);
         if (callbacks.onEnd) callbacks.onEnd();
       };
 
@@ -463,6 +473,7 @@ class SpeechService {
       return true;
     } catch (err: any) {
       this.isListening = false;
+      if (!this.isSpeaking) contemplativeAudioService.setDucked(false);
       if (callbacks.onError) callbacks.onError(err.message || 'Falha ao acionar microfone');
       return false;
     }
@@ -476,6 +487,7 @@ class SpeechService {
       this.recognition = null;
     }
     this.isListening = false;
+    if (!this.isSpeaking) contemplativeAudioService.setDucked(false);
   }
 
   public getIsListening(): boolean {
