@@ -1,8 +1,6 @@
 // src/components/home/HomePage.tsx
 import React, { useState, useEffect } from 'react';
 import { 
-  Search, 
-  Mic, 
   Sparkles, 
   BookOpen, 
   Users, 
@@ -20,13 +18,10 @@ import {
   GraduationCap,
   TreePine,
   MapPin,
-  FileText,
-  Lock,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Bot,
-  Star,
   Smartphone,
   Eye
 } from 'lucide-react';
@@ -35,6 +30,7 @@ import { getLastRead, type ReadingHistoryItem } from '../../db/bibliaOnDb';
 import { readerCounterService, type ReaderStats } from '../../services/readerCounterService';
 import { pwaService, type PWAState } from '../../services/pwaService';
 import { LegalModal, type LegalTab } from '../legal/LegalModal';
+import { BIBLICAL_PERSONAS } from '../../data/biblicalPersonasData';
 
 interface HomePageProps {
   onNavigate: (tab: ActiveTab, context?: any) => void;
@@ -42,9 +38,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSearchSubmit }) => {
-  const [searchQuery, setSearchQuery] = useState('');
   const [lastRead, setLastRead] = useState<ReadingHistoryItem | null>(null);
-  const [isListening, setIsListening] = useState(false);
   const [readerStats, setReaderStats] = useState<ReaderStats>(() => readerCounterService.getStats());
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState<LegalTab>('termos');
@@ -88,57 +82,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSearchSubmit }
     setLegalModalOpen(true);
   };
 
-  const handleVoiceSearch = () => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      alert('O reconhecimento de voz não é suportado pelo seu navegador atual.');
-      return;
-    }
-
-    try {
-      const recognition = new SpeechRecognition();
-      recognition.lang = 'pt-PT';
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
-      setIsListening(true);
-      recognition.start();
-
-      recognition.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript;
-        setSearchQuery(transcript);
-        setIsListening(false);
-        onSearchSubmit(transcript);
-      };
-
-      recognition.onerror = () => {
-        setIsListening(false);
-      };
-
-      recognition.onend = () => {
-        setIsListening(false);
-      };
-    } catch {
-      setIsListening(false);
-    }
-  };
-
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      onSearchSubmit(searchQuery.trim());
-    }
-  };
-
-  const suggestedQuestions = [
-    'O que a Bíblia ensina sobre a morte?',
-    'Quem foi Melquisedeque?',
-    'Qual é a relação entre Daniel e Apocalipse?',
-    'Porque é que Jesus utilizava parábolas?',
-    'Que textos falam sobre a esperança da ressurreição?',
-    'Como posso melhorar o meu casamento segundo a Bíblia?'
-  ];
-
   // 3 Grandes Trilhas Integradas de Estudo (17 Módulos Especializados)
   const STUDY_TRACKS = [
     {
@@ -161,7 +104,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSearchSubmit }
       shortTitle: '🗺️ História & Geografia',
       tagline: 'Mapeamento geográfico interativo, cronologia universal e personagens das Escrituras',
       items: [
-        { id: 'personas' as ActiveTab, title: 'O Criador & Figuras Bíblicas', desc: 'Diálogo histórico e imersivo com 58 personagens sagrados com guardrails rigorosos', badge: 'Imersivo', icon: MessageSquare, color: 'text-[#D4AF37]', highlight: true },
+        { id: 'personas' as ActiveTab, title: 'O Criador & Figuras Bíblicas', desc: `Diálogo histórico e imersivo com ${BIBLICAL_PERSONAS.length} personagens sagrados com guardrails rigorosos`, badge: 'Imersivo', icon: MessageSquare, color: 'text-[#D4AF37]', highlight: true },
         { id: 'atlas' as ActiveTab, title: 'Atlas & Lugares Bíblicos', desc: 'Mapas vectoriais, rotas do Êxodo e viagens missionárias do apóstolo Paulo', badge: 'Mapas 3D', icon: MapPin, color: 'text-red-400' },
         { id: 'timeline' as ActiveTab, title: 'Linha do Tempo Mundial', desc: 'Cronologia histórica universal desde a criação até ao século I d.C.', badge: 'Cronologia', icon: Clock, color: 'text-yellow-400' },
         { id: 'genealogy' as ActiveTab, title: 'Genealogias Bíblicas', desc: 'Árvore genealógica de Adão a Jesus Cristo e as 12 Tribos de Israel', badge: 'Linhagem', icon: TreePine, color: 'text-emerald-500' },
@@ -215,12 +158,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSearchSubmit }
     <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-between w-full overflow-x-hidden">
       
       {/* ========================================================================= */}
-      {/* 1. SEÇÃO HERO PRINCIPAL */}
+      {/* 1. SEÇÃO HERO PRINCIPAL: DIÁLOGO HISTÓRICO COM FIGURAS BÍBLICAS */}
       {/* ========================================================================= */}
-      <section className="relative pt-8 sm:pt-12 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 text-center max-w-6xl mx-auto w-full">
+      <section className="relative pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 text-center max-w-6xl mx-auto w-full">
         
         {/* Emblemas Superiores: Missão & Contador de Leitores Ativos */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-5">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#1E3E62]/40 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-semibold uppercase tracking-wider backdrop-blur-sm shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Plataforma Mundial de Investigação Bíblica 👑</span>
@@ -239,77 +182,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSearchSubmit }
           </div>
         </div>
 
-        {/* Título Principal & Slogan */}
-        <h1 className="font-title text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4 leading-tight">
-          O Conhecimento Bíblico{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-[#D4AF37] to-amber-500 dark:from-[#D4AF37] dark:via-amber-200 dark:to-[#D4AF37]">
-            ao alcance de todos.
-          </span>
-        </h1>
-
-        <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-8 font-normal leading-relaxed">
-          Pesquisa canónica dos 66 livros sagrados, exegese linguística em hebraico e grego, códices interlineares e inteligência artificial doutrinariamente alinhada à Tradução do Novo Mundo.
-        </p>
-
-        {/* Caixa Central de Busca & Perguntas */}
-        <form onSubmit={handleFormSubmit} className="max-w-3xl mx-auto relative mb-6">
-          <div className="relative flex items-center shadow-2xl rounded-2xl bg-white dark:bg-[#1E3E62]/90 border-2 border-slate-200 dark:border-[#D4AF37]/50 focus-within:border-[#D4AF37] transition-all overflow-hidden p-1.5">
-            <div className="pl-3 sm:pl-4 text-slate-400 dark:text-slate-300">
-              <Search className="w-5 h-5 text-[#D4AF37]" />
-            </div>
-
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Pesquisa qualquer passagem, personagem ou pergunta bíblica..."
-              className="w-full px-2 sm:px-4 py-2.5 sm:py-3.5 bg-transparent text-slate-900 dark:text-white placeholder-slate-400 text-xs sm:text-base focus:outline-none"
-            />
-
-            {/* Botão de Voz */}
-            <button
-              type="button"
-              onClick={handleVoiceSearch}
-              className={`p-2 sm:p-2.5 rounded-xl mr-1 transition-colors shrink-0 cursor-pointer ${
-                isListening 
-                  ? 'bg-rose-500 text-white animate-pulse' 
-                  : 'text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/60'
-              }`}
-              title="Perguntar por voz (Microfone)"
-              aria-label="Pesquisar por voz"
-            >
-              <Mic className="w-4 h-4 sm:w-5 sm:h-5" />
-            </button>
-
-            {/* Botão Pesquisar */}
-            <button
-              type="submit"
-              className="px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#0B192C] to-[#1E3E62] dark:from-[#D4AF37] dark:to-amber-500 text-white dark:text-[#0B192C] font-semibold text-xs sm:text-sm hover:opacity-95 transition-all shadow-md flex items-center space-x-1 sm:space-x-1.5 shrink-0 cursor-pointer"
-            >
-              <span className="hidden xs:inline">Explorar</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </form>
-
-        {/* Sugestões Rápidas de Perguntas */}
-        <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-2 mb-10">
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Sugestões:</span>
-          {suggestedQuestions.map((q, idx) => (
-            <button
-              key={idx}
-              onClick={() => onSearchSubmit(q)}
-              className="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#D4AF37] dark:hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all cursor-pointer"
-            >
-              {q}
-            </button>
-          ))}
-        </div>
-
         {/* ========================================================================= */}
-        {/* ⭐ GRANDE DESTAQUE DE CURIOSIDADE: DIÁLOGO COM DEUS, JESUS E PERSONAGENS */}
+        {/* ⭐ GRANDE DESTAQUE PRINCIPAL: DIÁLOGO COM DEUS, JESUS E PERSONAGENS */}
         {/* ========================================================================= */}
-        <div className="relative my-8 sm:my-14 rounded-3xl bg-gradient-to-br from-[#0B192C] via-[#1E3E62] to-[#0B192C] border-2 border-[#D4AF37] p-6 sm:p-12 shadow-2xl overflow-hidden text-center group">
+        <div className="relative mt-2 mb-8 sm:mb-14 rounded-3xl bg-gradient-to-br from-[#0B192C] via-[#1E3E62] to-[#0B192C] border-2 border-[#D4AF37] p-6 sm:p-12 shadow-2xl overflow-hidden text-center group">
           {/* Brilhos decorativos de fundo */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -321,9 +197,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSearchSubmit }
             </div>
 
             {/* Título Nobre & Solene */}
-            <h2 className="font-title text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight sm:leading-snug drop-shadow-md">
+            <h1 className="font-title text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight sm:leading-snug drop-shadow-md">
               Diálogo Histórico com Figuras Bíblicas
-            </h2>
+            </h1>
 
             <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
               Questione, investigue e descubra respostas imediatas fundamentadas rigorosamente no texto sagrado da Tradução do Novo Mundo e no cânon dos 66 livros.
@@ -368,7 +244,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSearchSubmit }
                 className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#D4AF37] text-slate-950 font-extrabold text-sm sm:text-base hover:scale-105 active:scale-95 transition-all shadow-2xl flex items-center justify-center space-x-2 cursor-pointer border-2 border-white/40"
               >
                 <MessageSquare className="w-5 h-5 text-slate-950 fill-current" />
-                <span>Explorar Todos os 58 Personagens Bíblicos</span>
+                <span>Explorar Todos os {BIBLICAL_PERSONAS.length} Personagens Bíblicos</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </div>
