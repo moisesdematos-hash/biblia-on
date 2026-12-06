@@ -5,6 +5,7 @@ import { HomePage } from './components/home/HomePage';
 import { BottomNav } from './components/layout/BottomNav';
 import { Bot, Sparkles } from 'lucide-react';
 import type { LanguageCode } from './data/i18nData';
+import { ensureFullBibleLoaded } from './services/bibleTextService';
 
 // Carregamento Sob Demanda (Code-Splitting) para Inicialização Ultra-Rápida em Telemóveis
 const BibleExplorer = lazy(() => import('./components/explorer/BibleExplorer').then(m => ({ default: m.BibleExplorer })));
@@ -62,6 +63,11 @@ export const App: React.FC = () => {
   const [selectedPersonaTarget, setSelectedPersonaTarget] = useState<string | undefined>(undefined);
   const [isFloatingExpertOpen, setIsFloatingExpertOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Pré-carrega os 66 livros da Bíblia em segundo plano para leitura instantânea
+  useEffect(() => {
+    ensureFullBibleLoaded().catch(() => {});
+  }, []);
 
   // Sincroniza tema no elemento html
   useEffect(() => {

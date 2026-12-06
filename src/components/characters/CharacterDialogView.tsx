@@ -8,6 +8,7 @@ import {
   Trash2, Eye, EyeOff, Share2, Download, ExternalLink, Printer, UserPlus, Layers, Headphones, Music, ScrollText, MapPin, Film, Clock
 } from 'lucide-react';
 import { SAMPLE_VERSES } from '../../data/bibleVerses';
+import { ensureFullBibleLoaded, lookupVerseByReference } from '../../services/bibleTextService';
 import type { ExtendedBiblicalPlace } from '../../data/placesData';
 import { BiblicalMap } from '../atlas/BiblicalMap';
 import { getPlacesForPersona } from '../../services/personaLocationService';
@@ -562,7 +563,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
     chapter?: number;
   } | null>(null);
 
-  const handleOpenVerse = (refString: string) => {
+  const handleOpenVerse = async (refString: string) => {
     const clean = refString.trim();
     const matched = SAMPLE_VERSES.find(v => {
       const fullName = `${v.bookName} ${v.chapter}:${v.verse}`.toLowerCase();
@@ -576,18 +577,26 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
         bookId: matched.bookId,
         chapter: matched.chapter
       });
-    } else {
-      const parts = clean.split(' ');
-      const chapVer = parts[parts.length - 1] || '1';
-      const chapNum = parseInt(chapVer.split(':')[0] || '1', 10) || 1;
-
-      setActiveVersePreview({
-        reference: clean,
-        text: `Texto sagrado registrado nas Escrituras Sagradas segundo a Tradução do Novo Mundo (TNM). Clique abaixo para ler o relato completo no Explorador Bíblico.`,
-        bookId: 'gen',
-        chapter: chapNum
-      });
+      return;
     }
+
+    await ensureFullBibleLoaded();
+    const fullMatch = lookupVerseByReference(clean);
+    if (fullMatch) {
+      setActiveVersePreview(fullMatch);
+      return;
+    }
+
+    const parts = clean.split(' ');
+    const chapVer = parts[parts.length - 1] || '1';
+    const chapNum = parseInt(chapVer.split(':')[0] || '1', 10) || 1;
+
+    setActiveVersePreview({
+      reference: clean,
+      text: `Texto sagrado registado nas Escrituras Sagradas. Clique abaixo para abrir o capítulo completo no Explorador Bíblico.`,
+      bookId: 'gen',
+      chapter: chapNum
+    });
   };
 
   // Capacidade 3: Partilhar no WhatsApp com 1 Toque

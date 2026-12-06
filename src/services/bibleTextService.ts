@@ -131,14 +131,71 @@ export async function ensureFullBibleLoaded(): Promise<boolean> {
 
   fullBibleLoadPromise = fetch('/data/biblia-pt.json')
     .then(async (res) => {
-      if (!res.ok) return false;
+      if (!res.ok) {
+        fullBibleLoadPromise = null;
+        return false;
+      }
       const data = (await res.json()) as Record<string, string[][]>;
       fullBibleCache = data;
       return true;
     })
-    .catch(() => false);
+    .catch(() => {
+      fullBibleLoadPromise = null;
+      return false;
+    });
 
   return fullBibleLoadPromise;
+}
+
+/**
+ * Resolve qualquer referência textual (ex.: "Salmo 23:1", "1 Samuel 17:37", "João 3:16")
+ * usando os 66 livros completos em cache.
+ */
+export function lookupVerseByReference(refString: string): {
+  reference: string;
+  text: string;
+  bookId: string;
+  chapter: number;
+} | null {
+  if (!fullBibleCache) return null;
+
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+
+  const cleanRef = norm(refString).replace(/salmos?/g, 'salmos');
+  // Procura padrão "<livro> <cap>:<vers>"
+  const match = cleanRef.match(/^([1-3]?\s*[a-z\s]+?)\s+(\d+):(\d+)/);
+  if (!match) return null;
+
+  const rawBook = match[1].trim();
+  const chapter = parseInt(match[2], 10);
+  const verse = parseInt(match[3], 10);
+
+  const book = BIBLE_BOOKS.find(b => {
+    const bNorm = norm(b.name);
+    const abbrNorm = norm(b.abbreviation);
+    return (
+      bNorm === rawBook ||
+      abbrNorm === rawBook ||
+      bNorm.startsWith(rawBook) ||
+      (rawBook === 'salmo' && b.id === 'psa')
+    );
+  });
+
+  if (!book) return null;
+  const verseText = fullBibleCache[book.id]?.[chapter - 1]?.[verse - 1];
+  if (!verseText) return null;
+
+  return {
+    reference: `${book.name} ${chapter}:${verse}`,
+    text: verseText,
+    bookId: book.id,
+    chapter
+  };
 }
 
 /**
