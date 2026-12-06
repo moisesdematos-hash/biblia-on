@@ -330,7 +330,6 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
   // Capacidade 4: Troca Rápida de Ponto de Vista (Perguntar a Outra Personagem)
   const getCompanionPersonas = (personaId: string): BiblicalPersona[] => {
     const companionsMap: Record<string, string[]> = {
-      jeova_deus: ['jesus_cristo', 'abraao', 'moises'],
       jesus_cristo: ['pedro', 'joao_apostolo', 'paulo'],
       moises: ['josue', 'arao', 'elias'],
       davi: ['jonatas', 'salomao', 'samuel'],
@@ -490,9 +489,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
       } else {
         let greeting = `A paz seja contigo. Eu sou ${selectedPersona.name} (${selectedPersona.archetypeLabel}). Como testemunha dos propósitos sagrados de Deus durante ${selectedPersona.historicalPeriod}, estou pronto para conversar contigo. O que tens no coração para inquirir hoje?`;
         
-        if (selectedPersona.id === 'jeova_deus') {
-          greeting = `A paz seja contigo, meu filho. Eu sou Jeová, o Soberano Senhor do Universo e teu Pai Celestial. Como Criador que estendeu os céus e formou a Terra para ser habitada em paz eterna, estou pronto a ouvir a tua alma. O que gostarias de inquirir da minha Palavra sagrada hoje?`;
-        } else if (selectedPersona.id === 'jesus_cristo') {
+        if (selectedPersona.id === 'jesus_cristo') {
           greeting = `A paz esteja convosco. Eu sou Jesus Cristo, o Filho Primogênito de Deus e o Bom Pastor. Quem me segue nunca andará em escuridão, mas terá a luz da vida. O que gostarias de aprender comigo hoje?`;
         }
 
@@ -605,9 +602,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
     setSuggestedReplies(inquiry.replies);
 
     let greeting = `A paz seja contigo. Eu sou ${p.name}, ${p.title} (${p.historicalPeriod}). O que gostarias de me perguntar sobre a minha caminhada nas Escrituras?`;
-    if (p.id === 'jeova_deus') {
-      greeting = `A paz seja contigo, meu filho. Eu sou Jeová, o Soberano Senhor do Universo e teu Pai Celestial. O que gostarias de me perguntar hoje?`;
-    } else if (p.id === 'jesus_cristo') {
+    if (p.id === 'jesus_cristo') {
       greeting = `A paz esteja convosco. Eu sou Jesus Cristo, o Filho de Deus e o Bom Pastor. Em que posso edificar o teu coração com as palavras que ouvi de meu Pai?`;
     }
 
@@ -840,9 +835,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
 
   const handleTestVoice = () => {
     let testPhrase = `A paz seja contigo. Eu sou ${selectedPersona.name}, ${selectedPersona.title}. Esta é a minha voz personalizada nas Escrituras.`;
-    if (selectedPersona.id === 'jeova_deus') {
-      testPhrase = `Eu sou Jeová, o Deus Altíssimo sobre toda a terra, teu Criador e Pai. Ouve a minha voz na minha Palavra inspirada.`;
-    } else if (selectedPersona.id === 'jesus_cristo') {
+    if (selectedPersona.id === 'jesus_cristo') {
       testPhrase = `A paz esteja convosco. Eu sou Jesus Cristo, o Bom Pastor que dá a vida pelas ovelhas.`;
     }
     speechService.speakPersona(testPhrase, selectedPersona);
@@ -856,7 +849,6 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
 
   const archetypesList: Array<{ id: PersonaArchetype | 'all'; label: string; icon: string }> = [
     { id: 'all', label: 'Todos os Papéis', icon: '✨' },
-    { id: 'deus', label: 'Jeová Deus', icon: '☀️' },
     { id: 'filho_de_deus', label: 'Jesus Cristo', icon: '🕊️' },
     { id: 'anjo_celestial', label: 'Mensageiros Celestiais (Anjos)', icon: '✨' },
     { id: 'profeta', label: 'Profetas', icon: '🔥' },
@@ -870,7 +862,6 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
 
   const eras: Array<{ id: BiblicalEra | 'all'; label: string; icon: string }> = [
     { id: 'all', label: 'Todas as Eras', icon: '✨' },
-    { id: 'soberano', label: 'Jeová Deus', icon: '☀️' },
     { id: 'messias', label: 'Jesus Cristo', icon: '🕊️' },
     { id: 'origens', label: 'Origens & Éden', icon: '🌿' },
     { id: 'patriarcas', label: 'Patriarcas', icon: '⛺' },
@@ -903,10 +894,10 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
             <span>Diálogos Imersivos & Vozes Diferenciadas da Fé</span>
           </div>
           <h1 className="font-title text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-            O Criador, Seu Filho & Figuras Bíblicas
+            Jesus Cristo & Figuras Bíblicas
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-            Meditação bíblica interativa com rigor exegético: consulte os conselhos e promessas do Soberano Deus Jeová, os ensinamentos de Jesus Cristo e o exemplo de 56 servos fiéis das Escrituras Sagradas.
+            Meditação bíblica interativa com rigor exegético: converse com Jesus Cristo e com mais de {BIBLICAL_PERSONAS.length - 1} figuras e testemunhas das Escrituras Sagradas.
           </p>
         </div>
 
@@ -1224,11 +1215,9 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
           </span>
           <div className="min-w-0">
             <span className="text-[10px] text-slate-400 block font-mono uppercase">
-              {selectedPersona.id === 'jeova_deus'
-                ? '👑 O Criador em Foco:'
-                : selectedPersona.id === 'jesus_cristo'
-                  ? '✝️ O Filho de Deus em Foco:'
-                  : '📜 Servo Bíblico em Foco:'}
+              {selectedPersona.id === 'jesus_cristo'
+                ? '✝️ O Filho de Deus em Foco:'
+                : '📜 Figura Bíblica em Foco:'}
             </span>
             <h4 className="font-title text-sm font-bold text-slate-900 dark:text-white truncate">
               {selectedPersona.name} <span className="text-[11px] text-[#D4AF37] font-normal">({selectedPersona.archetypeLabel})</span>
@@ -1240,7 +1229,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
           className="px-3 py-1.5 rounded-xl bg-[#1E3E62] text-[#D4AF37] border border-[#D4AF37]/40 text-xs font-semibold flex items-center space-x-1.5 shrink-0 active:scale-95 transition-all shadow-xs cursor-pointer"
         >
           <Users className="w-3.5 h-3.5" />
-          <span>{isMobileGalleryOpen ? 'Fechar Lista' : 'Figuras (58)'}</span>
+          <span>{isMobileGalleryOpen ? 'Fechar Lista' : `Figuras (${BIBLICAL_PERSONAS.length})`}</span>
         </button>
       </div>
 
@@ -1254,7 +1243,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Pesquisar (ex: Jeová, Jesus, Davi, Noé, Ester)..."
+              placeholder="Pesquisar (ex: Jesus, Davi, Moisés, Noé, Ester)..."
               className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#D4AF37]"
             />
           </div>
@@ -1268,52 +1257,16 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
             </span>
           </div>
 
-          {/* Lista Estruturada com Distinção de Honra ao Criador */}
+          {/* Lista Estruturada com Destaque para Jesus Cristo e Testemunhas Bíblicas */}
           <div className="overflow-y-auto flex-1 space-y-3 pr-1 scrollbar-thin">
             {filteredPersonas.length > 0 ? (
               (() => {
-                const sovereignGod = filteredPersonas.find(p => p.id === 'jeova_deus');
                 const messianicSon = filteredPersonas.find(p => p.id === 'jesus_cristo');
-                const humanWitnesses = filteredPersonas.filter(p => p.id !== 'jeova_deus' && p.id !== 'jesus_cristo');
+                const humanWitnesses = filteredPersonas.filter(p => p.id !== 'jesus_cristo');
 
                 return (
                   <>
-                    {/* 1. SEÇÃO DE REVERÊNCIA MÁXIMA: O SOBERANO DEUS */}
-                    {sovereignGod && (
-                      <div className="space-y-1">
-                        <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] flex items-center space-x-1.5 bg-[#1E3E62]/40 rounded-lg border border-[#D4AF37]/40 shadow-xs">
-                          <Sparkles className="w-3 h-3 text-[#D4AF37]" />
-                          <span>O Soberano Senhor do Universo</span>
-                        </div>
-                        <button
-                          onClick={() => handleSelectPersona(sovereignGod)}
-                          className={`w-full text-left p-3 rounded-xl text-xs transition-all flex items-start space-x-3 cursor-pointer ${
-                            selectedPersona.id === sovereignGod.id
-                              ? 'bg-gradient-to-r from-[#1E3E62] via-[#0B192C] to-[#1E3E62] text-[#D4AF37] font-semibold border-2 border-[#D4AF37] shadow-md ring-1 ring-[#D4AF37]/50'
-                              : 'bg-amber-500/10 hover:bg-amber-500/20 text-slate-900 dark:text-white border border-[#D4AF37]/40 shadow-xs'
-                          }`}
-                        >
-                          <span className="text-2xl shrink-0 p-1.5 rounded-xl bg-amber-500/20 border border-[#D4AF37]/50 shadow-xs">
-                            {sovereignGod.avatarSymbol}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-1.5">
-                              <span className="font-bold text-sm text-[#D4AF37] shrink-0 font-title">
-                                {sovereignGod.name}
-                              </span>
-                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#1E3E62] text-[#D4AF37] font-mono font-semibold">
-                                Todo-Poderoso
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate mt-0.5">
-                              {sovereignGod.title}
-                            </p>
-                          </div>
-                        </button>
-                      </div>
-                    )}
-
-                    {/* 2. SEÇÃO MESSIÂNICA: O FILHO DE DEUS */}
+                    {/* 1. SEÇÃO MESSIÂNICA: JESUS CRISTO */}
                     {messianicSon && (
                       <div className="space-y-1">
                         <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center space-x-1.5 bg-[#0B192C] rounded-lg border border-slate-700 shadow-xs">
@@ -1595,24 +1548,6 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
                   </div>
                 ))}
               </div>
-            </div>
-          )}
-
-          {/* Tarja Discreta de Reverência para Jeová Deus */}
-          {selectedPersona.id === 'jeova_deus' && (
-            <div className="mb-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-[#D4AF37]/30 text-amber-200 text-xs flex items-center justify-between shadow-xs animate-in fade-in">
-              <div className="flex items-center space-x-2 truncate">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-                <span className="text-slate-300 text-[11px] truncate">
-                  <strong className="text-[#D4AF37]">Reverência Sagrada:</strong> Respostas fundamentadas exclusivamente no Cânon Bíblico (TNM).
-                </span>
-              </div>
-              <button 
-                onClick={() => setShowPersonaInfo(true)}
-                className="text-[10px] text-[#D4AF37] hover:underline shrink-0 ml-2 font-semibold cursor-pointer"
-              >
-                Saber mais
-              </button>
             </div>
           )}
 

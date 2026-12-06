@@ -34,14 +34,6 @@ export interface RoundtableContext {
 
 // Banco estruturado de indagações profundas sobre o século XXI (o nosso tempo)
 const MODERN_ERA_QUESTIONS: Record<string, { question: string; replies: string[] }> = {
-  jeova_deus: {
-    question: 'Diz-me, meu filho: no meio de tantas vozes, aparelhos luminosos e ruídos do teu século, tens encontrado tempo para te recolheres em silêncio perante mim e escutar a minha Palavra inspirada com reverência?',
-    replies: [
-      'Pai celestial, reconheço que as telas e a pressa da rotina muitas vezes me distraem, mas anseio por mais silêncio contigo.',
-      'Tenho me esforçado para orar todos os dias e ler a Bíblia antes que os afazeres comecem.',
-      'Como posso blindar a minha mente das dúvidas e do ceticismo que cercam a sociedade moderna?'
-    ]
-  },
   jesus_cristo: {
     question: 'Eu subia aos montes de madrugada para orar a meu Pai no silêncio da noite. No meio das notificações incessantes, pressões de trabalho e ansiedades da vossa era moderna, quando foi a última vez que estiveste a sós com Deus derramando o teu coração?',
     replies: [
@@ -814,10 +806,9 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
 
     // 2. Proteção teológica para Personas Humanas (Davi, Moisés, Paulo, etc.)
     // Personagens humanos nunca devem se colocar no lugar de Jeová convidando à oração a si mesmos
-    const isJehovah = persona.id === 'jeova_deus';
     const isJesus = persona.id === 'jesus_cristo';
     
-    if (!isJehovah && !isJesus) {
+    if (!isJesus) {
       sanitized = sanitized.replace(/\bbusca\s+a\s+minha\s+presen[çc]a\s+em\s+ora[çc][ãa]o\b/gi, 'busca a presença de Jeová em oração sincera');
       sanitized = sanitized.replace(/\bconfessa(-me| teus pecados a mim)\b/gi, 'confessa os teus pecados a Deus');
       sanitized = sanitized.replace(/\bpois\s+eu\s+sou\s+misericordioso\s+e\s+pronto\s+a\s+perdoar\b/gi, 'pois Jeová é misericordioso e pronto a perdoar');
@@ -825,13 +816,7 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
       sanitized = sanitized.replace(/\baos\s+meus\s+servos\s+fi[eé]is\b/gi, 'aos servos fiéis de Jeová');
     }
 
-    // 3. Se for Jeová Deus, garantir que os verbos de promessa fiquem na 1ª pessoa divina
-    if (isJehovah) {
-      sanitized = sanitized.replace(/\bque\s+prometes\b/gi, 'que prometi');
-      sanitized = sanitized.replace(/\bque\s+prometeis\b/gi, 'que prometi');
-    }
-
-    // 4. Erros recorrentes de concordância identificados em LLMs
+    // 3. Erros recorrentes de concordância identificados em LLMs
     sanitized = sanitized.replace(/\bhouveram\s+muitos\b/gi, 'houve muitos');
     sanitized = sanitized.replace(/\bhouveram\s+dias\b/gi, 'houve dias');
     sanitized = sanitized.replace(/\bfazem\s+(\d+)\s+anos\b/gi, 'faz $1 anos');
