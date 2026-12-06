@@ -1,7 +1,6 @@
 // src/App.tsx
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Navbar, type ActiveTab } from './components/layout/Navbar';
-import { InstitutionalBanner } from './components/layout/InstitutionalBanner';
 import { HomePage } from './components/home/HomePage';
 import { BottomNav } from './components/layout/BottomNav';
 import { Bot, Sparkles } from 'lucide-react';
@@ -115,9 +114,6 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B192C] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200 overflow-x-hidden w-full max-w-full">
-      {/* Banner Institucional Obrigatório de Gratuidade */}
-      <InstitutionalBanner onOpenDonations={() => handleNavigate('donations')} />
-
       {/* Barra de Navegação Superior */}
       <Navbar
         activeTab={activeTab}
