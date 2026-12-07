@@ -1,5 +1,135 @@
 // src/data/historiansData.ts
 
+export interface HistorianWorkDetail {
+  title: string;
+  year: string;
+  summary: string;
+  biblicalRelevance: string;
+}
+
+export const HISTORIAN_WORKS_INFO: Record<string, HistorianWorkDetail> = {
+  'Antiguidades Judaicas': {
+    title: 'Antiguidades Judaicas (20 Livros)',
+    year: 'c. 93–94 EC',
+    summary:
+      'Obra monumental em 20 livros escrita em grego para o público romano, narrando a história do povo judeu desde a Criação até às vésperas da revolta de 66 EC.',
+    biblicalRelevance:
+      'Contém referências extrabíblicas famosas a João Batista (18.5.2), Tiago irmão de Jesus (20.9.1), Pôncio Pilatos, os Herodes e o Testimonium Flavianum sobre Jesus (18.3.3).'
+  },
+  'A Guerra dos Judeus': {
+    title: 'A Guerra dos Judeus (7 Livros)',
+    year: 'c. 75–79 EC',
+    summary:
+      'Relato ocular detalhado da Primeira Guerra Judaico-Romana (66–73 EC), incluindo o cerco e destruição de Jerusalém e do Templo por Tito em 70 EC e a queda de Masada.',
+    biblicalRelevance:
+      'Confirma com impressionante exatidão histórica o cumprimento das palavras proféticas de Jesus sobre a paliçada de cerco, a fome e a destruição total do Templo de Jerusalém (Lucas 19:43-44; 21:20).'
+  },
+  'Contra Apião': {
+    title: 'Contra Apião (2 Livros)',
+    year: 'c. 97 EC',
+    summary:
+      'Defesa apologética da antiguidade e integridade moral da lei judaica contra os ataques do gramático alexandrino Apião e outros críticos pagãos.',
+    biblicalRelevance:
+      'Preserva uma das listas mais antigas do cânon fechado das Escrituras Hebraicas (22 livros agrupados, correspondendo aos atuais 39 livros do Antigo Testamento), distinguindo-o claramente dos livros apócrifos.'
+  },
+  'Vida': {
+    title: 'Vida de Flávio Josefo (Autobiografia)',
+    year: 'c. 99 EC',
+    summary:
+      'Relato autobiográfico em que Josefo defende a sua conduta como comandante na Galileia durante o início da revolta judaica contra acusações de Justo de Tiberíades.',
+    biblicalRelevance:
+      'Ilumina o contexto político e social da Galileia do século I, as fações judaicas (fariseus, saduceus, essénios) e a administração romana.'
+  },
+  'Histórias (em 9 Livros)': {
+    title: 'Histórias (9 Livros)',
+    year: 'c. 430 AEC',
+    summary:
+      'A primeira grande obra historiográfica do Ocidente, investigando as origens e o desenrolar das Guerras Greco-Persas, além de descrições do Egito, Babilónia e Pérsia.',
+    biblicalRelevance:
+      'Descreve a conquista de Babilónia por Ciro desviando o Eufrates (ecoando Isaías 44:27–45:1 e Daniel 5) e retrata o rei persa Xerxes (Assuero do livro de Ester).'
+  },
+  'Anais': {
+    title: 'Anais (Ab excessu divi Augusti)',
+    year: 'c. 116 EC',
+    summary:
+      'Crónica do Império Romano desde a morte de Augusto (14 EC) até ao fim do reinado de Nero (68 EC), cobrindo Tibério, Calígula e Cláudio.',
+    biblicalRelevance:
+      'Em Anais 15.44, confirma de forma independente que Cristo foi executado sob o procurador Pôncio Pilatos no reinado de Tibério e que os cristãos já formavam uma grande multidão em Roma em 64 EC.'
+  },
+  'Histórias': {
+    title: 'Histórias (de Tácito)',
+    year: 'c. 100–110 EC',
+    summary:
+      'Relato dos eventos do "Ano dos Quatro Imperadores" (69 EC) e da ascensão da dinastia Flaviana, incluindo o início do cerco de Jerusalém por Tito.',
+    biblicalRelevance:
+      'O Livro V oferece uma visão romana direta dos costumes judaicos e da campanha militar contra Jerusalém em 70 EC.'
+  },
+  'Agrícola': {
+    title: 'Agrícola (De vita et moribus Iulii Agricolae)',
+    year: '98 EC',
+    summary:
+      'Biografia do sogro de Tácito, Júlio Agrícola, governador romano da Britânia, elogiando a virtude e criticando a tirania de Domiciano.',
+    biblicalRelevance:
+      'Ajuda a compreender o clima político de vigilância e culto imperial sob Domiciano, contemporâneo do exílio de João em Patmos.'
+  },
+  'Germânia': {
+    title: 'Germânia (De Origine et situ Germanorum)',
+    year: '98 EC',
+    summary:
+      'Estudo etnográfico das tribos germânicas além da fronteira norte do Império Romano.',
+    biblicalRelevance:
+      'Mostra a visão romana dos povos fora das fronteiras imperiais no final do século I.'
+  },
+  'Embaixada a Gaio (Calígula)': {
+    title: 'Embaixada a Gaio (Legatio ad Gaium)',
+    year: 'c. 41 EC',
+    summary:
+      'Relato da delegação judaica de Alexandria liderada por Fílon até Roma para dissuadir o imperador Calígula de profanar o Templo de Jerusalém.',
+    biblicalRelevance:
+      'Contém a famosa descrição contemporânea do caráter severo, corrupto e inflexível do governador Pôncio Pilatos.'
+  },
+  'Contra Flaco': {
+    title: 'Contra Flaco (In Flaccum)',
+    year: 'c. 38–40 EC',
+    summary:
+      'Denúncia da perseguição aos judeus de Alexandria promovida pelo prefeito romano Avílio Flaco em 38 EC.',
+    biblicalRelevance:
+      'Documenta a realidade das grandes comunidades judaicas da diáspora e das sinagogas fora da Judeia no tempo dos apóstolos.'
+  },
+  'Da Vida Contemplativa': {
+    title: 'Da Vida Contemplativa (De Vita Contemplativa)',
+    year: 'c. 40 EC',
+    summary:
+      'Descrição de uma comunidade ascética judaica chamada Terapeutas, dedicada ao estudo contínuo das Escrituras perto de Alexandria.',
+    biblicalRelevance:
+      'Mostra a diversidade de movimentos devotos no judaísmo do século I e o papel central da leitura sabática da Lei.'
+  },
+  'História Eclesiástica': {
+    title: 'História Eclesiástica (10 Livros)',
+    year: 'c. 312–324 EC',
+    summary:
+      'Primeira história completa dos primeiros três séculos do cristianismo, preservando cartas, listas de bispos e citações de autores antigos hoje perdidos.',
+    biblicalRelevance:
+      'Regista a fuga dos cristãos de Jerusalém para Pela antes de 70 EC (3.5.3) e os testemunhos de Papias sobre a redação dos Evangelhos de Mateus e Marcos.'
+  },
+  'Crónica': {
+    title: 'Crónica (Chronicon)',
+    year: 'c. 303–325 EC',
+    summary:
+      'Tabelas cronológicas comparando a história bíblica com as dinastias da Assíria, Babilónia, Pérsia, Grécia e Roma.',
+    biblicalRelevance:
+      'Base fundamental da cronologia antiga para sincronizar acontecimentos bíblicos com impérios seculares.'
+  },
+  'Preparação Evangélica': {
+    title: 'Preparação Evangélica (15 Livros)',
+    year: 'c. 312–322 EC',
+    summary:
+      'Obra apologética que compara a filosofia e mitologia pagãs com as Escrituras Hebraicas, preservando fragmentos de historiadores fenícios e gregos.',
+    biblicalRelevance:
+      'Preserva citações raras de autores como Beroso, Maneton e Eupólemo que confirmam registos do Antigo Testamento.'
+  }
+};
+
 export interface HistorianTopicReply {
   keywords: string[];
   answer: string;
