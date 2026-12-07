@@ -10,7 +10,8 @@ import {
   X,
   Globe,
   MessageSquare,
-  Download
+  Download,
+  Infinity as InfinityIcon
 } from 'lucide-react';
 import { I18N_TRANSLATIONS, type LanguageCode } from '../../data/i18nData';
 import { pwaService } from '../../services/pwaService';
@@ -114,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const t = I18N_TRANSLATIONS[currentLang];
 
-  // Menu Ultra-Limpo: apenas os 4 itens essenciais
+  // Menu Ultra-Limpo: Início, Figuras Bíblicas, Bíblia (66 Livros), Desafios Infinitos e Notas
   const navItems: Array<{
     id: ActiveTab;
     label: string;
@@ -123,7 +124,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   }> = [
     { id: 'home', label: t.nav.home, icon: Compass },
     { id: 'personas', label: 'Jesus & Figuras Bíblicas', icon: MessageSquare, special: true },
-    { id: 'explorer', label: t.nav.explorer, icon: BookOpen },
+    { id: 'explorer', label: 'Bíblia (66 Livros)', icon: BookOpen },
+    { id: 'quizzes', label: 'Desafios Infinitos', icon: InfinityIcon },
     { id: 'library', label: t.nav.library, icon: Bookmark }
   ];
 

@@ -4,7 +4,8 @@ import {
   Compass,
   BookOpen,
   MessageSquare,
-  Bookmark
+  Bookmark,
+  Infinity as InfinityIcon
 } from 'lucide-react';
 import type { ActiveTab } from './Navbar';
 
@@ -29,6 +30,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     { id: 'home', label: 'Início', icon: Compass },
     { id: 'personas', label: 'Figuras', icon: MessageSquare, special: true },
     { id: 'explorer', label: 'Bíblia', icon: BookOpen },
+    { id: 'quizzes', label: 'Desafios', icon: InfinityIcon },
     { id: 'library', label: 'Notas', icon: Bookmark }
   ];
 
@@ -37,7 +39,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       aria-label="Navegação Principal Mobile"
       className="fixed bottom-0 left-0 right-0 z-40 bg-[#0B192C]/95 backdrop-blur-md border-t border-slate-700/80 md:hidden px-2 py-1 shadow-2xl safe-area-bottom"
     >
-      <div className="grid grid-cols-4 items-center justify-around h-14 max-w-md mx-auto">
+      <div className="grid grid-cols-5 items-center justify-around h-14 max-w-md mx-auto">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id && !isMobileMenuOpen;

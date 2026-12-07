@@ -388,6 +388,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </button>
             </div>
 
+            {/* Acesso Rápido aos 66 Livros da Bíblia e Desafios Infinitos */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => onNavigate('explorer')}
+                className="px-4 py-2 rounded-xl bg-slate-900/80 hover:bg-[#1E3E62] text-slate-200 hover:text-[#D4AF37] border border-slate-700 hover:border-[#D4AF37]/60 text-xs font-semibold flex items-center space-x-1.5 transition-all cursor-pointer"
+              >
+                <span>📖</span>
+                <span>Ler os 66 Livros da Bíblia</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('quizzes')}
+                className="px-4 py-2 rounded-xl bg-slate-900/80 hover:bg-[#1E3E62] text-slate-200 hover:text-[#D4AF37] border border-slate-700 hover:border-[#D4AF37]/60 text-xs font-semibold flex items-center space-x-1.5 transition-all cursor-pointer"
+              >
+                <span>♾️</span>
+                <span>Desafios Infinitos (Quiz)</span>
+              </button>
+            </div>
+
             {/* Selos de Qualidade */}
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 text-[11px] text-slate-300">
               <span className="inline-flex items-center space-x-1.5">
