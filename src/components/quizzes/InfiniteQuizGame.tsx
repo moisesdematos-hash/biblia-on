@@ -19,24 +19,35 @@ import {
   loadInfiniteQuizStats,
   saveInfiniteQuizStats,
   type InfiniteQuizQuestion,
-  type InfiniteQuizStats
+  type InfiniteQuizStats,
+  type QuizDifficulty
 } from '../../services/infiniteQuizService';
 
 export const InfiniteQuizGame: React.FC = () => {
   const seenRef = useRef<Set<string>>(loadSeenQuestionIds());
+  const [difficulty, setDifficulty] = useState<QuizDifficulty>('misto');
   const [question, setQuestion] = useState<InfiniteQuizQuestion | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [stats, setStats] = useState<InfiniteQuizStats>(() => loadInfiniteQuizStats());
   const [seenCount, setSeenCount] = useState<number>(() => seenRef.current.size);
 
-  const loadNext = useCallback(async () => {
-    setIsLoading(true);
-    setSelectedIndex(null);
-    const nextQ = await generateNextUnseenQuestion(seenRef.current);
-    setQuestion(nextQ);
-    setIsLoading(false);
-  }, []);
+  const loadNext = useCallback(
+    async (targetDifficulty: QuizDifficulty = difficulty) => {
+      setIsLoading(true);
+      setSelectedIndex(null);
+      const nextQ = await generateNextUnseenQuestion(seenRef.current, targetDifficulty);
+      setQuestion(nextQ);
+      setIsLoading(false);
+    },
+    [difficulty]
+  );
+
+  const handleDifficultyChange = (nextDiff: QuizDifficulty) => {
+    if (nextDiff === difficulty) return;
+    setDifficulty(nextDiff);
+    loadNext(nextDiff);
+  };
 
   useEffect(() => {
     loadNext();
@@ -80,6 +91,35 @@ export const InfiniteQuizGame: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
+      {/* Seletor de Dificuldade */}
+      <div className="flex flex-wrap items-center justify-center gap-2 p-2 rounded-2xl bg-[#0B192C] border border-slate-700/80">
+        {(
+          [
+            { id: 'misto', label: '🎲 Misto (Todos)' },
+            { id: 'normal', label: '📖 Normal' },
+            { id: 'dificil', label: '🔥 Difícil (Avançado)' }
+          ] as { id: QuizDifficulty; label: string }[]
+        ).map(item => {
+          const active = difficulty === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleDifficultyChange(item.id)}
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                active
+                  ? item.id === 'dificil'
+                    ? 'bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-md'
+                    : 'bg-[#D4AF37] text-slate-950 shadow-md'
+                  : 'text-slate-300 hover:bg-slate-800/80'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Barra de Estatísticas do Modo Infinito */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div className="p-3 rounded-2xl bg-[#0B192C] border border-[#D4AF37]/40 text-center">
@@ -142,10 +182,17 @@ export const InfiniteQuizGame: React.FC = () => {
           </div>
         ) : (
           <>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 text-[#D4AF37] border border-[#D4AF37]/40">
-                {question.categoryLabel}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 text-[#D4AF37] border border-[#D4AF37]/40">
+                  {question.categoryLabel}
+                </span>
+                {question.difficulty === 'dificil' && (
+                  <span className="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/40">
+                    🔥 Nível Difícil
+                  </span>
+                )}
+              </div>
               <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
                 Desafio #{stats.totalAnswered + (selectedIndex === null ? 1 : 0)} • Sem Repetição
               </span>
@@ -239,7 +286,7 @@ export const InfiniteQuizGame: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={loadNext}
+                    onClick={() => loadNext()}
                     className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center space-x-2 hover:opacity-95 shadow-lg cursor-pointer"
                   >
                     <span>Próximo Desafio Inédito</span>
