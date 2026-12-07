@@ -20,12 +20,14 @@ import {
   Award,
   Play,
   Infinity as InfinityIcon,
-  Dices
+  Dices,
+  ListOrdered
 } from 'lucide-react';
 
 // Jogos
 import { InfiniteQuizGame } from './InfiniteQuizGame';
 import { DynamicGameGenerator } from './DynamicGameGenerator';
+import { BookSequenceGame } from './games/BookSequenceGame';
 import { SpeedQuizGame } from './SpeedQuizGame';
 import { GuessWhoGame } from './GuessWhoGame';
 import { VerseBuilderGame } from './VerseBuilderGame';
@@ -53,7 +55,8 @@ export type GameId =
   | 'parables'
   | 'original_terms'
   | 'bible_map'
-  | 'fruit_of_spirit';
+  | 'fruit_of_spirit'
+  | 'book_sequence';
 
 type GameCategory = 'todos' | 'velocidade' | 'historia' | 'linguagem' | 'enigmas';
 
@@ -233,6 +236,18 @@ export const QuizzesView: React.FC = () => {
       accentColor: 'text-green-400',
       borderColor: 'border-green-500/40',
       component: FruitOfSpiritGame
+    },
+    {
+      id: 'book_sequence',
+      title: 'Sequência dos Livros da Bíblia',
+      badge: '📚 Ordem dos 66 Livros',
+      category: 'historia',
+      icon: ListOrdered,
+      desc: 'Ordena 5 livros bíblicos sorteados na sequência canónica exata (AT, NT, Profetas ou Cartas).',
+      gradient: 'from-amber-500/20 via-indigo-500/10 to-transparent',
+      accentColor: 'text-[#D4AF37]',
+      borderColor: 'border-[#D4AF37]/40',
+      component: BookSequenceGame
     }
   ];
 
@@ -317,7 +332,7 @@ export const QuizzesView: React.FC = () => {
                   }`}
                 >
                   <Gamepad2 className="w-4 h-4" />
-                  <span>Outros 13 Jogos</span>
+                  <span>Outros 14 Jogos</span>
                 </button>
               </div>
 
@@ -355,7 +370,7 @@ export const QuizzesView: React.FC = () => {
           {/* Filtros de Categoria */}
           <div className="flex flex-wrap items-center justify-center gap-2">
             {[
-              { id: 'todos', label: 'Todos (13)' },
+              { id: 'todos', label: 'Todos (14)' },
               { id: 'velocidade', label: '⚡ Ação & Velocidade' },
               { id: 'historia', label: '📜 História & Reis' },
               { id: 'enigmas', label: '🕵️‍♂️ Enigmas & Dedução' },

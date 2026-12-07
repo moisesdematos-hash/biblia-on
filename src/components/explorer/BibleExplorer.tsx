@@ -204,9 +204,9 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Barra de Seleção de Livro e Capítulo */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        {/* Coluna Esquerda: Seletor de Livros */}
-        <div className="lg:col-span-1 bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col h-[780px]">
+      <div className="grid grid-cols-1 lg:grid-cols-4 lg:items-start gap-8">
+        {/* Coluna Esquerda: Seletor de Livros (fixa ao rolar no ecrã grande) */}
+        <div className="lg:col-span-1 lg:sticky lg:top-20 bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col h-[520px] lg:h-[calc(100vh-6.5rem)]">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
               <BookOpen className="w-4 h-4 text-[#D4AF37]" />
