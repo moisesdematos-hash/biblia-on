@@ -26,6 +26,7 @@ const AdaptiveTutor = lazy(() => import('./components/tutor/AdaptiveTutor').then
 const TranslationComparator = lazy(() => import('./components/translations/TranslationComparator').then(m => ({ default: m.TranslationComparator })));
 const LivingCodexView = lazy(() => import('./components/codex/LivingCodexView').then(m => ({ default: m.LivingCodexView })));
 const CharacterDialogView = lazy(() => import('./components/characters/CharacterDialogView').then(m => ({ default: m.CharacterDialogView })));
+const HistoriansView = lazy(() => import('./components/historians/HistoriansView').then(m => ({ default: m.HistoriansView })));
 const ToolExpertChat = lazy(() => import('./components/assistant/ToolExpertChat').then(m => ({ default: m.ToolExpertChat })));
 
 // Indicador elegante de carregamento sob demanda
@@ -154,6 +155,9 @@ export const App: React.FC = () => {
                 onNavigate={handleNavigate}
               />
             )}
+
+            {/* Conversa com Historiadores Antigos (Josefo, Heródoto, Tácito, etc.) */}
+            {activeTab === 'historians' && <HistoriansView />}
 
             {activeTab === 'explorer' && (
               <BibleExplorer

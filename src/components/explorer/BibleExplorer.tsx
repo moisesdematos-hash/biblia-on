@@ -25,7 +25,9 @@ import {
   getChapterVerses,
   applyTranslationToVerses,
   ensureFullBibleLoaded,
-  isFullBibleLoaded
+  ensureTranslationLoaded,
+  isFullBibleLoaded,
+  BIBLE_TRANSLATIONS
 } from '../../services/bibleTextService';
 import type { BibleBook, BibleVerse, UserNote, UserBookmark, UserHighlight, HighlightColor } from '../../types';
 import { db, addReadingHistory } from '../../db/bibliaOnDb';
@@ -77,7 +79,13 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isReadingAloud, setIsReadingAloud] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<number>(1.0);
-  const [activeTranslation, setActiveTranslation] = useState<'TNM' | 'NBV'>('TNM');
+  const [activeTranslation, setActiveTranslation] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('biblia_on_translation') || 'TNM';
+    }
+    return 'TNM';
+  });
+  const [translationVersionTick, setTranslationVersionTick] = useState(0);
   const [isBibleLoaded, setIsBibleLoaded] = useState<boolean>(() => isFullBibleLoaded());
 
   useEffect(() => {
@@ -87,6 +95,15 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
       });
     }
   }, [isBibleLoaded]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('biblia_on_translation', activeTranslation);
+    }
+    ensureTranslationLoaded(activeTranslation).then(() => {
+      setTranslationVersionTick(prev => prev + 1);
+    });
+  }, [activeTranslation]);
 
   // Carregar dados locais e salvar histórico
   useEffect(() => {
@@ -299,15 +316,19 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
 
               {/* Controles de Tradução, Áudio, Velocidade e Navegação de Capítulo */}
               <div className="flex flex-wrap items-center gap-2">
-                {/* Seletor de Tradução (TNM vs NBV) */}
+                {/* Seletor Dinâmico de Tradução (extensível automaticamente a futuras versões) */}
                 <select
                   value={activeTranslation}
-                  onChange={(e) => setActiveTranslation(e.target.value as 'TNM' | 'NBV')}
+                  onChange={(e) => setActiveTranslation(e.target.value)}
+                  data-translation-tick={translationVersionTick}
                   className="bg-[#1E3E62] text-[#D4AF37] text-[11px] font-bold border border-[#D4AF37]/50 rounded-lg px-2.5 py-1.5 focus:outline-none cursor-pointer"
                   title="Escolher Tradução da Bíblia"
                 >
-                  <option value="TNM">TNM (Estudo)</option>
-                  <option value="NBV">NBV (Nova Bíblia Viva)</option>
+                  {BIBLE_TRANSLATIONS.map((tr) => (
+                    <option key={tr.id} value={tr.id}>
+                      {tr.shortLabel}
+                    </option>
+                  ))}
                 </select>
 
                 {/* Velocidade de Leitura */}

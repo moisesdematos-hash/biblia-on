@@ -11,7 +11,8 @@ import {
   Globe,
   MessageSquare,
   Download,
-  Infinity as InfinityIcon
+  Infinity as InfinityIcon,
+  Landmark
 } from 'lucide-react';
 import { I18N_TRANSLATIONS, type LanguageCode } from '../../data/i18nData';
 import { pwaService } from '../../services/pwaService';
@@ -20,6 +21,7 @@ export type ActiveTab =
   | 'home'
   | 'codex'
   | 'explorer'
+  | 'historians'
   | 'chat'
   | 'personas'
   | 'tool_assistant'
@@ -124,6 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }> = [
     { id: 'home', label: t.nav.home, icon: Compass },
     { id: 'personas', label: 'Jesus & Figuras Bíblicas', icon: MessageSquare, special: true },
+    { id: 'historians', label: 'Historiadores (Josefo)', icon: Landmark },
     { id: 'explorer', label: 'Bíblia (66 Livros)', icon: BookOpen },
     { id: 'quizzes', label: 'Desafios Infinitos', icon: InfinityIcon },
     { id: 'library', label: t.nav.library, icon: Bookmark }

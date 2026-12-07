@@ -355,25 +355,147 @@ export function formatVerseTextAsNBV(verse: BibleVerse): string {
   }
   return verse.text
     .replace(/Jeová/g, 'o Senhor')
+    .replace(/SENHOR/g, 'Senhor')
     .replace(/estaca de execução/g, 'cruz')
     .replace(/força ativa de Deus/g, 'Espírito de Deus')
     .replace(/Vós sois/g, 'Vocês são')
+    .replace(/Em seguida/g, 'Logo depois')
     .replace(/deixai/g, 'deixem')
     .replace(/vossas/g, 'suas')
     .replace(/vosso/g, 'seu')
-    .replace(/vos /g, 'vocês ');
+    .replace(/vos /g, 'vocês ')
+    .replace(/vós/g, 'vocês');
+}
+
+export interface BibleTranslationMeta {
+  id: string;
+  shortLabel: string;
+  fullName: string;
+  description: string;
+  dataUrl?: string;
+  transform?: (verse: BibleVerse) => string;
+}
+
+const translationCaches: Record<string, Record<string, string[][]>> = {};
+const translationLoadPromises: Record<string, Promise<boolean>> = {};
+
+export function formatVerseTextAsARC(verse: BibleVerse): string {
+  return verse.text
+    .replace(/Jeová/g, 'SENHOR')
+    .replace(/estaca de execução/g, 'cruz')
+    .replace(/Sepultura/g, 'inferno')
+    .replace(/força ativa de Deus/g, 'Espírito de Deus')
+    .replace(/Em seguida/g, 'E logo')
+    .replace(/vocês/g, 'vós')
+    .replace(/Vocês/g, 'Vós');
+}
+
+export function formatVerseTextAsNVI(verse: BibleVerse): string {
+  return verse.text
+    .replace(/Jeová/g, 'Senhor')
+    .replace(/SENHOR/g, 'Senhor')
+    .replace(/estaca de execução/g, 'cruz')
+    .replace(/força ativa de Deus/g, 'Espírito de Deus')
+    .replace(/Vós sois/g, 'Vocês são')
+    .replace(/vos /g, 'lhes ')
+    .replace(/vosso/g, 'seu')
+    .replace(/vossas/g, 'suas');
+}
+
+export const BIBLE_TRANSLATIONS: BibleTranslationMeta[] = [
+  {
+    id: 'TNM',
+    shortLabel: 'TNM (Estudo)',
+    fullName: 'Tradução do Novo Mundo (TNM)',
+    description: 'Tradução literal e exata com restauração do Nome Sagrado.'
+  },
+  {
+    id: 'NBV',
+    shortLabel: 'NBV (Nova Bíblia Viva)',
+    fullName: 'Nova Bíblia Viva (NBV)',
+    description: 'Português claro, direto e contemporâneo.',
+    transform: (verse) => formatVerseTextAsNBV(verse)
+  },
+  {
+    id: 'ARC',
+    shortLabel: 'ARC (Almeida Corrigida)',
+    fullName: 'Almeida Revista e Corrigida (ARC)',
+    description: 'Linguagem clássica tradicional em língua portuguesa.',
+    transform: (verse) => formatVerseTextAsARC(verse)
+  },
+  {
+    id: 'NVI',
+    shortLabel: 'NVI (Nova Versão Int.)',
+    fullName: 'Nova Versão Internacional (NVI)',
+    description: 'Equivalência dinâmica moderna e fluida.',
+    transform: (verse) => formatVerseTextAsNVI(verse)
+  }
+];
+
+export function registerBibleTranslation(meta: BibleTranslationMeta): void {
+  const existingIdx = BIBLE_TRANSLATIONS.findIndex(t => t.id === meta.id);
+  if (existingIdx >= 0) {
+    BIBLE_TRANSLATIONS[existingIdx] = meta;
+  } else {
+    BIBLE_TRANSLATIONS.push(meta);
+  }
+}
+
+export async function ensureTranslationLoaded(translationId: string): Promise<boolean> {
+  await ensureFullBibleLoaded();
+  const meta = BIBLE_TRANSLATIONS.find(t => t.id === translationId);
+  if (!meta?.dataUrl) return true;
+  if (translationCaches[translationId]) return true;
+  if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
+  if (translationLoadPromises[translationId]) return translationLoadPromises[translationId];
+
+  translationLoadPromises[translationId] = fetch(meta.dataUrl)
+    .then(async (res) => {
+      if (!res.ok) {
+        delete translationLoadPromises[translationId];
+        return false;
+      }
+      const data = (await res.json()) as Record<string, string[][]>;
+      translationCaches[translationId] = data;
+      return true;
+    })
+    .catch(() => {
+      delete translationLoadPromises[translationId];
+      return false;
+    });
+
+  return translationLoadPromises[translationId];
 }
 
 export function applyTranslationToVerses(
   verses: BibleVerse[],
-  translation: 'TNM' | 'NBV'
+  translation: string
 ): BibleVerse[] {
   if (translation === 'TNM') return verses;
-  return verses.map(v => ({
-    ...v,
-    text: formatVerseTextAsNBV(v),
-    translation: 'NBV'
-  }));
+
+  const customCache = translationCaches[translation];
+  const meta = BIBLE_TRANSLATIONS.find(t => t.id === translation);
+
+  return verses.map(v => {
+    const cachedText = customCache?.[v.bookId]?.[v.chapter - 1]?.[v.verse - 1];
+    if (cachedText) {
+      return {
+        ...v,
+        text: cachedText,
+        translation
+      };
+    }
+
+    const transformedText = meta?.transform
+      ? meta.transform(v)
+      : formatVerseTextAsNBV(v);
+
+    return {
+      ...v,
+      text: transformedText,
+      translation
+    };
+  });
 }
 
 /**
