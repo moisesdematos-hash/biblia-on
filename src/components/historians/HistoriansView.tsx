@@ -11,6 +11,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { ANCIENT_HISTORIANS, type AncientHistorian } from '../../data/historiansData';
+import { CouncilOfNicaeaTab } from './CouncilOfNicaeaTab';
 
 interface ChatMessage {
   id: string;
@@ -56,6 +57,7 @@ function generateHistorianReply(
 }
 
 export const HistoriansView: React.FC = () => {
+  const [innerTab, setInnerTab] = useState<'chat' | 'niceia'>('chat');
   const [selectedHistorian, setSelectedHistorian] = useState<AncientHistorian>(
     ANCIENT_HISTORIANS[0] // Flávio Josefo por padrão
   );
@@ -146,10 +148,48 @@ export const HistoriansView: React.FC = () => {
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
           Dialoga com Flávio Josefo, Heródoto, Cornélio Tácito, Fílon de Alexandria e Eusébio de Cesareia sobre o que testemunharam e escreveram nos seus rolos antigos.
         </p>
+
+        {/* Sub-abas dentro de Historiadores */}
+        <div className="inline-flex rounded-2xl bg-slate-100 dark:bg-[#0B192C] p-1 border border-slate-200 dark:border-slate-700/80 text-xs mt-2">
+          <button
+            type="button"
+            onClick={() => setInnerTab('chat')}
+            className={`px-4 py-2 rounded-xl font-bold flex items-center space-x-1.5 transition-all cursor-pointer ${
+              innerTab === 'chat'
+                ? 'bg-[#D4AF37] text-slate-950 shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-white'
+            }`}
+          >
+            <ScrollText className="w-4 h-4" />
+            <span>Conversar com Historiadores</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setInnerTab('niceia')}
+            className={`px-4 py-2 rounded-xl font-bold flex items-center space-x-1.5 transition-all cursor-pointer ${
+              innerTab === 'niceia'
+                ? 'bg-[#1E3E62] text-[#D4AF37] border border-[#D4AF37]/40 shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-white'
+            }`}
+          >
+            <Landmark className="w-4 h-4" />
+            <span>Concílio de Niceia (325 EC)</span>
+          </button>
+        </div>
       </div>
 
-      {/* Layout em 2 colunas: Lista fixa à esquerda + Diálogo à direita */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-start gap-6">
+      {innerTab === 'niceia' ? (
+        <CouncilOfNicaeaTab
+          onAskEusebio={(q) => {
+            const eusebio = ANCIENT_HISTORIANS.find(h => h.id === 'eusebio');
+            if (eusebio) setSelectedHistorian(eusebio);
+            setInnerTab('chat');
+            setTimeout(() => handleSend(q), 50);
+          }}
+        />
+      ) : (
+        /* Layout em 2 colunas: Lista fixa à esquerda + Diálogo à direita */
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-start gap-6">
         {/* Coluna Esquerda: Seletor de Historiadores */}
         <div className="lg:col-span-4 lg:sticky lg:top-20 space-y-3">
           <div className="rounded-2xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
@@ -317,6 +357,7 @@ export const HistoriansView: React.FC = () => {
           </form>
         </div>
       </div>
+      )}
     </div>
   );
 };

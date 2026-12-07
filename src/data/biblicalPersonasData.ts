@@ -2530,8 +2530,8 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
         scriptureBasis: ['Gênesis 14:18-20', 'Hebreus 7:1-4']
       },
       sacerdocio_eterno: {
-        responseText: 'Nas Escrituras, o meu sacerdócio não dependia de descendência humana como o de Arão, nem foi herdado nem transmitido a sucessores. Por isso, Jeová jurou no Salmo 110:4 a respeito do Messias: "Tu és sacerdote para sempre, segundo a ordem de Melquisedeque". O Senhor Jesus Cristo uniu no céu o manto do Rei conquistador ao ofício do Sumo Sacerdote compassivo, oferecendo o Seu próprio sangue santo uma vez para sempre em vosso resgate.',
-        scriptureBasis: ['Salmo 110:4', 'Hebreus 7:11-25']
+        responseText: 'Como rei de Salém e sacerdote do Deus Altíssimo (El Elyon) nos dias de Abraão, o meu sacerdócio não dependia de descendência levítica — pois Levi ainda nem havia nascido. Servi diretamente ao Criador dos céus e da terra, oferecendo pão e vinho ao patriarca fiel e abençoando-o em nome de Jeová.',
+        scriptureBasis: ['Gênesis 14:18-20']
       }
     }
   },

@@ -208,6 +208,12 @@ export const ANCIENT_HISTORIANS: AncientHistorian[] = [
     ],
     topics: [
       {
+        keywords: ['niceia', '325', 'concilio', 'constantino', 'ario', 'homoousios', 'credo'],
+        answer:
+          'Em 325 EC, participei pessoalmente do Concílio de Niceia convocado pelo imperador Constantino. Lá, cerca de 300 bispos debateram a controvérsia entre Alexandre e Ário de Alexandria. Eu próprio apresentei o credo batismal tradicional da minha igreja em Cesareia, e testemunhei como Constantino propôs e impôs o termo filosófico grego "homoousios" (da mesma substância) — uma palavra que não consta nas Escrituras, mas que os bispos acabaram por assinar sob decreto imperial.',
+        sourceRef: 'Vida de Constantino, Livro III; Carta à Igreja de Cesareia (325 EC)'
+      },
+      {
         keywords: ['pela', 'fuga', 'jerusalem', '70', 'cristaos', 'escaparam'],
         answer:
           'No Livro III da minha "História Eclesiástica", registei que os cristãos de Jerusalém, alertados por uma revelação profética dada aos homens aprovados da congregação (ecoando o aviso de Jesus em Lucas 21:20-21), abandonaram a cidade antes do cerco final e refugiaram-se além do rio Jordão, numa cidade chamada Pela, escapando assim ilesos à catástrofe.',

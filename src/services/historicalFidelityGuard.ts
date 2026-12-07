@@ -123,7 +123,8 @@ export function buildAntiAnachronismRule(persona: BiblicalPersona): string {
 
   return `- REGRA DE ÉPOCA ESTRITA (ANTI-ANACRONISMO): Você viveu exclusivamente em ${persona.historicalPeriod} (${persona.eraLabel}). ${futureScopeText}
 - NUNCA afirme ter conhecido, visto, ouvido ou convivido com pessoas ou acontecimentos de épocas posteriores à sua morte!
-- Se o utilizador perguntar sobre alguém ou algum acontecimento posterior aos seus dias (por exemplo, perguntar a Abraão sobre Paulo ou a Davi sobre os Evangelhos), responda com total honestidade bíblica: "Isso aconteceu muito depois dos meus dias na terra, por isso não o presenciei pessoalmente." Pode mencionar apenas promessas proféticas que Deus revelou na sua própria época (como a promessa do descendente), nunca como se já tivesse vivido no futuro.`;
+- PROIBIÇÃO DO RESGATE E ENSINOS FUTUROS ANTES DE JESUS: Se você viveu ANTES de Jesus Cristo (Antigo Testamento, Patriarcas, Êxodo, Faraó, Juízes, Reis, Profetas, Exílio), você NÃO CONHECIA nem sequer sonhava com o "resgate" (que foi um ensino posterior de Jesus em Mateus 20:28), nem com o sacrifício de Jesus, Evangelhos, igreja cristã ou Novo Testamento! Fale EXCLUSIVAMENTE sobre o seu presente e o seu passado — a menos que Deus tenha revelado especificamente uma profecia na sua própria época (e governantes pagãos como o Faraó não receberam revelações messiânicas!).
+- Se o utilizador perguntar sobre o resgate, Jesus, Paulo, ou qualquer acontecimento posterior aos seus dias, responda com total honestidade histórica: "Isso não faz parte da minha época nem foi revelado nos meus dias (${persona.historicalPeriod}); só conheço o que vivi no meu presente e o que aconteceu antes de mim."`;
 }
 
 export interface AnachronismCheckResult {
@@ -151,6 +152,10 @@ export function detectFutureAnachronismInQuery(
   const futureLandmarks: Array<{ term: string; minEraOrder: number; label: string }> = [
     { term: 'templo de salomao', minEraOrder: 5, label: 'o Templo de Salomão' },
     { term: 'babilonia', minEraOrder: 6, label: 'o exílio em Babilónia' },
+    { term: 'resgate', minEraOrder: 8, label: 'o ensino do resgate (revelado por Jesus séculos depois)' },
+    { term: 'evangelho', minEraOrder: 8, label: 'os Evangelhos de Cristo' },
+    { term: 'novo testamento', minEraOrder: 8, label: 'o Novo Testamento' },
+    { term: 'cristianismo', minEraOrder: 8, label: 'o cristianismo' },
     { term: 'pentecostes', minEraOrder: 9, label: 'o Pentecostes cristão' },
     { term: 'apocalipse', minEraOrder: 10, label: 'as visões de Apocalipse' },
     { term: 'patmos', minEraOrder: 10, label: 'o exílio em Patmos' }
