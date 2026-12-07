@@ -4,7 +4,8 @@ import {
   Bot, Send, Mic, MicOff, Volume2, VolumeX, Sparkles, X, 
   ChevronRight, ArrowRight, RefreshCw, Minimize2, Maximize2, 
   BookOpen, Users, Key, ShieldCheck, Tv, Download, Brain, 
-  GitBranch, MapPin, Columns, Languages, HelpCircle, Zap, Trash2
+  GitBranch, MapPin, Columns, Languages, HelpCircle, Zap, Trash2,
+  Landmark, Infinity as InfinityIcon
 } from 'lucide-react';
 import { toolExpertService, type ToolAction, type ToolExpertResponse } from '../../services/toolExpertService';
 import { speechService } from '../../services/speechService';
@@ -40,7 +41,9 @@ const ACTION_ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
   GitBranch: GitBranch,
   MapPin: MapPin,
   Languages: Languages,
-  Columns: Columns
+  Columns: Columns,
+  Landmark: Landmark,
+  Infinity: InfinityIcon
 };
 
 export const ToolExpertChat: React.FC<ToolExpertChatProps> = ({
@@ -53,18 +56,18 @@ export const ToolExpertChat: React.FC<ToolExpertChatProps> = ({
     {
       id: 'welcome_expert',
       sender: 'assistant',
-      text: `Olá! Sou o **Especialista do BIBLIA ON**, o teu assistente dedicado para todas as funcionalidades da plataforma.\n\nPosso explicar-te qualquer recurso, como configurar chaves de IA, como funciona a auto-atualização de modelos descontinuados, como navegar no letreiro de TV, usar o microfone ou estudar offline com o PWA.\n\nComo posso ajudar-te hoje?`,
+      text: `Olá! Sou o **Especialista do BIBLIA ON**, atualizado com toda a composição atual da plataforma.\n\nPosso guiar-te pela **Bíblia (66 Livros com troca automática de versões)**, pelas **115+ Figuras Bíblicas** (com proteção cronológica), pelos **Historiadores & Concílio de Niceia (325 EC)**, pelos **Desafios Infinitos / Quiz Difícil / Gerador de Jogos** e pelo **Contador Global no Painel Admin**.\n\nComo posso ajudar-te hoje?`,
       actions: [
-        { label: 'Letreiro de Personagens', tab: 'personas', icon: 'Tv' },
-        { label: 'O Codex Vivo 👑', tab: 'codex', icon: 'Sparkles' },
-        { label: 'Painel Admin & Métricas', tab: 'admin', icon: 'ShieldCheck' },
-        { label: 'Leitor Bíblico TNM', tab: 'explorer', icon: 'BookOpen' }
+        { label: 'Bíblia (66 Livros)', tab: 'explorer', icon: 'BookOpen' },
+        { label: 'Historiadores & Niceia', tab: 'historians', icon: 'Landmark' },
+        { label: 'Desafios Infinitos', tab: 'quizzes', icon: 'Infinity' },
+        { label: 'Jesus & Figuras Bíblicas', tab: 'personas', icon: 'Tv' }
       ],
       suggestedFollowUps: [
-        'Como funciona o letreiro de TV das personagens?',
-        'O que acontece quando uma IA é descontinuada?',
-        'Como usar o microfone para conversar?',
-        'Como instalar o PWA e usar 100% offline?'
+        'Como funciona o Quiz Difícil e o botão Gerar Novo Jogo?',
+        'Como conversar com Josefo e os protagonistas de Niceia?',
+        'Como alternar versões na Bíblia (TNM, NBV, ARC, NVI)?',
+        'Onde vejo o Contador Global de acessos no Painel Admin?'
       ],
       timestamp: Date.now()
     }

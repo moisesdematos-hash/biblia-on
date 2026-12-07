@@ -29,17 +29,17 @@ interface FeatureTopic {
 const FEATURE_KNOWLEDGE_BASE: FeatureTopic[] = [
   // 1. PERSONAGENS BÍBLICOS & LETREIRO TV
   {
-    keywords: ['personagem', 'personagens', 'conversar', 'mentor', 'jesus', 'davi', 'moisés', 'abraão', 'letreiro', 'tv', 'ticker', 'voz', 'falar', 'avatar'],
-    title: 'Diálogo com Personagens Bíblicos & Letreiro TV',
-    answer: `O módulo de **Diálogo com Personagens Bíblicos** permite conversar com mais de 100 figuras sagradas (incluindo Jesus Cristo, Adão, Moisés, Davi, Salomão, os 12 Apóstolos, Profetas e Mulheres Fiéis).\n\n**Recursos Principais:**\n• **Letreiro de Televisão (TV Ticker):** Corre continuamente estilo rodapé de telejornal. Pausa automaticamente ao passar o rato (hover) para facilitar o clique.\n• **3 Velocidades Suaves:** Muito Lento (0.25x), Sereno (0.4x) e Máxima (0.5x), além do botão de pausar e alternar para grade estática.\n• **Superpoderes da IA:** Respostas sensoriais em 1ª pessoa, estrita fidelidade à Tradução do Novo Mundo (TNM) e Mesa Redonda Bíblica.\n• **Voz Personalizada & Microfone:** Sintetizador de voz adaptado ao arquétipo e botão de microfone para falar por voz.`,
+    keywords: ['personagem', 'personagens', 'conversar', 'mentor', 'jesus', 'davi', 'moisés', 'abraão', 'letreiro', 'tv', 'ticker', 'voz', 'falar', 'avatar', 'pilatos', 'herodes', 'césar', 'cesar', 'caifás', 'caifas', 'balaão', 'balaao', 'nabote', 'mefibosete', 'onésimo', 'onesimo', 'barzilai', 'bartimeu', 'resgate', 'anacronismo'],
+    title: 'Diálogo com Personagens Bíblicos & Blindagem Cronológica',
+    answer: `O módulo **Jesus & Figuras Bíblicas** permite conversar com mais de **115 figuras sagradas e históricas** (de Adão, Balaão, Nabote, Mefibosete e Barzilai a Jesus Cristo, Pôncio Pilatos, Herodes, César Augusto, Tibério César, Caifás, Simão de Cirene, Bartimeu e Onésimo).\n\n**Recursos Principais:**\n• **Fidelidade Cronológica Estrita (Anti-Anacronismo):** Personagens anteriores a Jesus (incluindo Patriarcas, Moisés, Faraó, Reis e Profetas) só falam sobre o seu próprio presente, o seu passado e profecias reveladas na sua época — nunca falam do resgate nem de ensinos futuros do Novo Testamento.\n• **Letreiro de TV Contínuo:** Corre estilo telejornal e pausa ao passar o rato.\n• **Voz Personalizada & Microfone:** Perguntas por voz e leitura em voz alta.`,
     actions: [
-      { label: 'Conversar com Personagens', tab: 'personas', icon: 'MessageSquare', description: 'Abrir o chat de diálogos e o letreiro de TV' },
+      { label: 'Jesus & Figuras Bíblicas', tab: 'personas', icon: 'MessageSquare', description: 'Abrir o chat de diálogos e o letreiro de TV' },
       { label: 'Ver Enciclopédia Biográfica', tab: 'characters', icon: 'Users', description: 'Consultar fichas históricas de todos os personagens' }
     ],
     suggestedFollowUps: [
-      'Como funciona a pausa ao passar o rato no letreiro?',
-      'Como ativar a voz das personagens bíblicas?',
-      'Quais personagens estão disponíveis para conversar?'
+      'Quais novas personagens foram adicionadas (César, Pilatos, Caifás)?',
+      'Como funciona a proteção cronológica contra anacronismos?',
+      'Como funciona a pausa ao passar o rato no letreiro?'
     ]
   },
 
@@ -88,17 +88,48 @@ const FEATURE_KNOWLEDGE_BASE: FeatureTopic[] = [
     ]
   },
 
-  // 5. LEITOR BÍBLICO E EXPLORADOR
+  // 5. LEITOR BÍBLICO E EXPLORADOR (66 LIVROS + TRADUÇÕES AUTOMÁTICAS)
   {
-    keywords: ['ler', 'leitor', 'bíblia', 'capítulo', 'versículo', 'livro', 'gênesis', 'apocalipse', 'tnm', 'explorador', 'fonte'],
-    title: 'Leitor Bíblico & Explorador Canônico',
-    answer: `O **Leitor Bíblico** oferece acesso integral aos **66 livros canônicos das Escrituras Sagradas** com base na Tradução do Novo Mundo (TNM):\n\n• **Navegação Dinâmica:** Seletor intuitivo entre Escrituras Hebraico-Aramaicas (Antigo Testamento) e Escrituras Gregas Cristãs (Novo Testamento).\n• **Estudo Versículo a Versículo:** Notas de rodapé explicativas, referências cruzadas e marcadores pessoais.\n• **Ajuste de Tipografia:** Alterne o tamanho do texto entre Pequeno, Normal e Grande para conforto visual.\n• **Totalmente Offline:** O texto bíblico canônico completo fica disponível no seu dispositivo mesmo sem sinal de rede.`,
+    keywords: ['ler', 'leitor', 'bíblia', 'biblia', 'capítulo', 'versículo', 'livro', 'gênesis', 'apocalipse', 'tnm', 'nbv', 'arc', 'nvi', 'tradução', 'traducao', 'versão', 'versao', 'explorador', 'fonte', 'coluna'],
+    title: 'Bíblia Completa (66 Livros) & Troca Automática de Versões',
+    answer: `A aba **Bíblia (66 Livros)** disponibiliza todos os **66 livros, 1.189 capítulos e 31.105 versículos** completos offline e online:\n\n• **Troca Automática de Versões:** O seletor alterna automaticamente o texto do capítulo entre **TNM (Estudo)**, **NBV (Nova Bíblia Viva)**, **ARC (Almeida Corrigida)** e **NVI**, estando preparado para carregar automaticamente qualquer versão futura adicionada.\n• **Colunas Independentes:** A lista dos 66 livros à esquerda fica fixa ao rolar e cada coluna rola de forma independente.\n• **Estudo Completo:** Áudio com velocidade ajustável, concordância exaustiva, notas, favoritos, marcações por cores e comparador de traduções.`,
     actions: [
-      { label: 'Abrir Leitor Bíblico', tab: 'explorer', icon: 'BookOpen', description: 'Ler e estudar os 66 livros da Bíblia' }
+      { label: 'Abrir Bíblia (66 Livros)', tab: 'explorer', icon: 'BookOpen', description: 'Ler e alternar versões nos 66 livros da Bíblia' }
     ],
     suggestedFollowUps: [
-      'Como mudar o tamanho da letra?',
+      'Quais versões da Bíblia posso alternar na leitura?',
+      'Como abrir a Concordância Exaustiva?',
       'Como marcar um versículo favorito?'
+    ]
+  },
+
+  // 5B. HISTORIADORES & CONCÍLIO DE NICEIA (325 EC)
+  {
+    keywords: ['historiador', 'historiadores', 'josefo', 'flávio', 'heródoto', 'herodoto', 'tácito', 'tacito', 'fílon', 'filon', 'eusébio', 'eusebio', 'niceia', 'concílio', 'concilio', 'constantino', 'ário', 'ario', 'atanásio', 'atanasio', 'alexandre', 'obras'],
+    title: 'Historiadores Antigos (Josefo) & Concílio de Niceia (325 EC)',
+    answer: `A aba **Historiadores (Josefo)** reúne testemunhas históricas extrabíblicas e o dossiê do Concílio de Niceia:\n\n• **Conversar com 5 Historiadores:** Flávio Josefo, Heródoto, Cornélio Tácito, Fílon de Alexandria e Eusébio de Cesareia, com rolagem independente e **Obras Principais clicáveis** (com resumo, relevância bíblica e botão para perguntar diretamente sobre a obra).\n• **Concílio de Niceia (325 EC):** Sub-aba exclusiva com Contexto, Protagonistas, Decisões (*homoousios*, Páscoa, 20 Cânones), Factos vs Mitos e **Diálogo Interativo** com Constantino I, Ário, Atanásio, Alexandre e Eusébio.`,
+    actions: [
+      { label: 'Abrir Historiadores & Niceia', tab: 'historians', icon: 'Landmark', description: 'Conversar com Josefo e explorar o Concílio de Niceia' }
+    ],
+    suggestedFollowUps: [
+      'Com quais historiadores posso conversar?',
+      'O que posso explorar na aba Concílio de Niceia?',
+      'As obras de Flávio Josefo são clicáveis?'
+    ]
+  },
+
+  // 5C. DESAFIOS INFINITOS, QUIZ DIFÍCIL & GERADOR DE NOVOS JOGOS
+  {
+    keywords: ['quiz', 'quizzes', 'jogo', 'jogos', 'desafio', 'desafios', 'infinito', 'infinitos', 'difícil', 'dificil', 'gerar', 'sequência', 'sequencia', 'ordem', 'arcade'],
+    title: 'Desafios Infinitos, Quiz Difícil & Gerador de Novos Jogos',
+    answer: `A aba **Desafios Infinitos** reúne quizzes sem repetição e jogos bíblicos dinâmicos:\n\n• **Desafios Infinitos Sem Repetição:** Gera perguntas inéditas continuamente a partir dos 66 livros, 115+ personagens, 23 locais e 31.105 versículos — sem nunca repetir questões já respondidas.\n• **Seletor de Dificuldade:** Escolha entre **🎲 Misto**, **📖 Normal** e **🔥 Difícil (Avançado)** (exegese, hebraico/grego, profecias, capítulo exato e cronologia).\n• **✨ Gerar Novo Jogo:** Botão que cria na hora partidas inéditas de 5 rondas em 5 mecânicas (Lacuna Sagrada, Duelo Cronológico, Verdadeiro ou Falso, Sequência Canónica e Expedição).\n• **Salão de 14 Jogos:** Inclui o novo jogo **Sequência dos Livros da Bíblia**, Super Quiz da Velocidade, Quem Sou Eu?, Construtor de Versículos e mais.`,
+    actions: [
+      { label: 'Abrir Desafios Infinitos', tab: 'quizzes', icon: 'Infinity', description: 'Jogar quiz sem repetição, modo difícil ou gerar novo jogo' }
+    ],
+    suggestedFollowUps: [
+      'Como ativar o Quiz Difícil sem repetição?',
+      'O que faz o botão Gerar Novo Jogo?',
+      'Onde está o jogo Sequência dos Livros da Bíblia?'
     ]
   },
 
@@ -132,11 +163,11 @@ const FEATURE_KNOWLEDGE_BASE: FeatureTopic[] = [
 
   // 8. PAINEL ADMIN & MÉTRICAS
   {
-    keywords: ['admin', 'painel', 'métrica', 'métricas', 'auditor', 'auditoria', 'logs', 'desempenho', 'administrador', 'pwa status'],
-    title: 'Painel Admin & Auditoria em Tempo Real',
-    answer: `O **Painel Admin** reúne a telemetria, diagnóstico e segurança da aplicação:\n\n• **Métricas em Tempo Real:** Total de consultas bíblicas, sessões com personagens, tempo médio de resposta e taxa de acerto doutrinário.\n• **Auditor de Conformidade:** Verifica continuamente os guardrails doutrinais (TNM, Cânon de 66 livros e pureza teológica).\n• **Monitorização de PWA e Cache:** Status dos registros do Service Worker, volumes do IndexedDB e integridade do cache offline.\n• **Logs do Sistema:** Registro operacional de transições de modelos, chamadas de API e auto-recuperação.`,
+    keywords: ['admin', 'painel', 'métrica', 'métricas', 'contador', 'visitas', 'quantos', 'utilizadores', 'usuários', 'auditor', 'auditoria', 'logs', 'desempenho', 'administrador', 'pwa status'],
+    title: 'Painel Admin, Contador Global & Auditoria em Tempo Real',
+    answer: `O **Painel Admin** (acessível clicando **5 vezes no logótipo** do BIBLIA ON) reúne telemetria, contador global de acessos e auditoria:\n\n• **Contador Global de Acessos:** Mostra **Visitas Totais** e **Visitas Hoje (Global)** contabilizadas em todos os dispositivos e países, além do botão **Atualizar** em tempo real.\n• **Métricas Locais:** Sessões ativas, capítulos lidos, diálogos bíblicos e distribuição de dispositivos.\n• **Auditor de Conformidade:** Verifica continuamente os guardrails doutrinais (TNM, Cânon de 66 livros e proteção anti-anacronismo).\n• **Monitorização de PWA e Cache:** Status do Service Worker, IndexedDB e backups.`,
     actions: [
-      { label: 'Abrir Painel Admin Completo', tab: 'admin', icon: 'ShieldCheck', description: 'Consultar métricas em tempo real e auditoria' }
+      { label: 'Abrir Painel Admin Completo', tab: 'admin', icon: 'ShieldCheck', description: 'Consultar contador global, métricas e auditoria' }
     ],
     suggestedFollowUps: [
       'O que mede o Auditor de Conformidade Doutrinária?',
@@ -216,13 +247,13 @@ class ToolExpertService {
 
     // Resposta padrão caso nenhuma palavra-chave case e IA offline
     return {
-      answer: `Sou o **Guia Especialista do BIBLIA ON**. Posso ajudar-te a dominar e tirar o máximo partido de cada funcionalidade da nossa plataforma!\n\n**Áreas que posso explicar detalhadamente:**\n• **Diálogo com Personagens:** Como falar com 94 figuras bíblicas, regular as 3 velocidades e usar o letreiro contínuo de TV;\n• **Inteligência Artificial (BYOK):** Como adicionar chaves gratuitas do Groq e Gemini e como opera a auto-atualização de modelos descontinuados;\n• **Voz & Microfone:** Como ditar perguntas por voz e ouvir respostas com modulação personalizada;\n• **Leitor Bíblico & Codex Vivo:** Navegação nos 66 livros da TNM e exame de manuscritos antigos do Mar Morto;\n• **Painel Admin & PWA:** Funcionamento 100% offline, instalação e auditoria de conformidade.\n\nQual destas áreas gostarias de explorar agora?`,
+      answer: `Sou o **Guia Especialista do BIBLIA ON**, atualizado com toda a composição atual da plataforma!\n\n**Áreas que posso explicar detalhadamente:**\n• **Bíblia (66 Livros):** Todos os 1.189 capítulos e 31.105 versículos com troca automática entre **TNM, NBV, ARC e NVI**, coluna esquerda fixa e rolagem independente;\n• **Jesus & Figuras Bíblicas:** Diálogo com **115+ personagens** (incluindo César Augusto, Tibério, Pilatos, Herodes, Caifás, Balaão, Nabote, Mefibosete, Barzilai, Bartimeu e Onésimo) com proteção cronológica estrita;\n• **Historiadores & Niceia (325 EC):** Conversa com Josefo, Heródoto, Tácito, Fílon e Eusébio, obras clicáveis e sala de diálogo com todos os protagonistas do Concílio de Niceia;\n• **Desafios Infinitos & Jogos:** Quiz sem repetição (Misto, Normal e 🔥 Difícil), botão **✨ Gerar Novo Jogo** e 14 jogos no salão (incluindo Sequência dos Livros da Bíblia);\n• **Painel Admin & Contador Global:** Visitas globais totais/diárias, PWA offline e chaves de IA.`,
       actions: this.getDefaultActions(),
       suggestedFollowUps: [
-        'Como conversar com personagens bíblicos?',
-        'Como funciona a auto-atualização de IA descontinuada?',
-        'Como instalar e usar o app sem internet?',
-        'Onde posso ver o Painel Admin com todas as métricas?'
+        'Como funciona o modo Quiz Difícil e o botão Gerar Novo Jogo?',
+        'Como conversar com Josefo e os protagonistas de Niceia?',
+        'Como alternar versões na Bíblia (TNM, NBV, ARC, NVI)?',
+        'Onde vejo quantas pessoas usam o app (Contador Global)?'
       ],
       source: 'offline_knowledge'
     };
@@ -257,13 +288,17 @@ class ToolExpertService {
 Responda diretamente à pergunta ou comentário do usuário:
 "${userPrompt}"
 
+COMPOSIÇÃO ATUAL DO BIBLIA ON (use sempre estes dados atualizados):
+- Bíblia (66 Livros): 66 livros completos, 1.189 capítulos e 31.105 versículos offline/online, com troca automática e extensível de traduções (TNM, NBV, ARC, NVI), coluna esquerda fixa e rolagem independente.
+- Jesus & Figuras Bíblicas: 115+ personagens (incluindo Pôncio Pilatos, Herodes, César Augusto, Tibério César, Caifás, Simão de Cirene, Bartimeu, Onésimo, Balaão, Nabote, Mefibosete e Barzilai), com Letreiro de TV e regra estrita anti-anacronismo (personagens anteriores a Jesus nunca falam do resgate nem de ensinos futuros).
+- Historiadores (Josefo) & Concílio de Niceia (325 EC): Conversa com Flávio Josefo, Heródoto, Cornélio Tácito, Fílon de Alexandria e Eusébio de Cesareia, obras principais clicáveis com resumo, e sub-aba do Concílio de Niceia (325 EC) com diálogo interativo com Constantino I, Ário, Atanásio, Alexandre e Eusébio.
+- Desafios Infinitos & Salão de Jogos: Quiz infinito sem repetição (modos Misto, Normal e 🔥 Difícil), botão ✨ Gerar Novo Jogo (5 mecânicas procedurais) e 14 jogos no salão (incluindo Sequência dos Livros da Bíblia).
+- O Codex Vivo: Hipergrafo da Harmonia (63.000+ conexões) e manuscritos antigos.
+- Painel Admin (5 cliques no logo): Contador Global de Acessos (Visitas Totais e Hoje), auditoria TNM, status PWA offline e configuração de chaves Gemini/Groq (BYOK).
+
 DIRETRIZES DE RESPOSTA:
 1. Se a pergunta for sobre funcionalidades ou atalhos da ferramenta, explique detalhadamente onde encontrar e como usar no BIBLIA ON.
-2. Se a pergunta for lúdica, reflexiva ou criativa (como "que poderes gostaria de ter?"), responda em primeira pessoa com bom humor, sabedoria e inteligência, relacionando criativamente com os grandes "superpoderes" da plataforma BIBLIA ON:
-   - O poder de viajar no tempo até 4026 a.C. examinando manuscritos reais dos Rolos do Mar Morto no Codex Vivo;
-   - O poder de dialogar de perto com 94 testemunhas fiéis da história bíblica de Adão ao apóstolo João;
-   - O superpoder da inferência e sabedoria instantânea com a IA Groq Cloud (Llama 3.3 70B);
-   - E o maior poder de todos: a fidelidade pura e inabalável à Palavra de Deus sob a Tradução do Novo Mundo (TNM).
+2. Se a pergunta for lúdica, reflexiva ou criativa, responda em primeira pessoa com bom humor, sabedoria e inteligência, relacionando com os recursos reais da plataforma.
 3. Mantenha um tom caloroso, educado e estruturado (use negrito e listas quando apropriado).
 ${baseContext ? `\nContexto auxiliar da ferramenta:\n${baseContext}` : ''}`;
 
@@ -369,19 +404,19 @@ ${baseContext ? `\nContexto auxiliar da ferramenta:\n${baseContext}` : ''}`;
 
   private getDefaultActions(): ToolAction[] {
     return [
-      { label: 'Conversar com Personagens', tab: 'personas', icon: 'MessageSquare' },
-      { label: 'O Codex Vivo 👑', tab: 'codex', icon: 'Sparkles' },
-      { label: 'Leitor Bíblico', tab: 'explorer', icon: 'BookOpen' },
-      { label: 'Painel Admin', tab: 'admin', icon: 'ShieldCheck' }
+      { label: 'Bíblia (66 Livros)', tab: 'explorer', icon: 'BookOpen' },
+      { label: 'Historiadores & Niceia', tab: 'historians', icon: 'Landmark' },
+      { label: 'Desafios Infinitos', tab: 'quizzes', icon: 'Infinity' },
+      { label: 'Jesus & Figuras Bíblicas', tab: 'personas', icon: 'MessageSquare' }
     ];
   }
 
   private getDefaultFollowUps(): string[] {
     return [
-      'Como funciona o letreiro de TV das personagens?',
-      'Como funciona a auto-atualização de IA descontinuada?',
-      'Como instalar e usar o app sem internet?',
-      'Como usar o microfone para pesquisar?'
+      'Como funciona o Quiz Difícil e o botão Gerar Novo Jogo?',
+      'Como conversar com Josefo e os protagonistas de Niceia?',
+      'Como alternar versões na Bíblia (TNM, NBV, ARC, NVI)?',
+      'Onde vejo o Contador Global de acessos no Painel Admin?'
     ];
   }
 }
