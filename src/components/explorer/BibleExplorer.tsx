@@ -296,9 +296,9 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
           </div>
         </div>
 
-        {/* Coluna Direita: Leitor Bíblico com Capítulos e Versículos */}
-        <div className="lg:col-span-3 bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
-          <div>
+        {/* Coluna Direita: Leitor Bíblico com Capítulos e Versículos (rolagem independente) */}
+        <div className="lg:col-span-3 lg:h-[calc(100vh-6.5rem)] bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col overflow-hidden">
+          <div className="flex-1 flex flex-col min-h-0">
             {/* Cabeçalho do Livro */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-5 mb-6 gap-4">
               <div>
@@ -383,7 +383,7 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
             </div>
 
             {/* Lista dos Capítulos para Escolha Rápida */}
-            <div className="flex items-center space-x-1.5 overflow-x-auto pb-3 mb-6 scrollbar-thin">
+            <div className="flex items-center space-x-1.5 overflow-x-auto pb-3 mb-4 shrink-0 scrollbar-thin">
               {Array.from({ length: selectedBook.chaptersCount }, (_, i) => i + 1).map((cap) => (
                 <button
                   key={cap}
@@ -399,8 +399,8 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
               ))}
             </div>
 
-            {/* Texto dos Versículos (Tipografia Bíblica Refinada com Destaques Semânticos) */}
-            <div className="space-y-4">
+            {/* Texto dos Versículos (rolagem independente) */}
+            <div className="flex-1 lg:overflow-y-auto pr-2 space-y-4">
               {currentVerses.map((verse) => {
                 const isBookmarked = bookmarks.some(b => b.chapter === verse.chapter && b.verse === verse.verse);
                 const verseNotes = notes.filter(n => n.chapter === verse.chapter && n.verse === verse.verse);

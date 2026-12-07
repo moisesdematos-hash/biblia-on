@@ -190,8 +190,8 @@ export const HistoriansView: React.FC = () => {
       ) : (
         /* Layout em 2 colunas: Lista fixa à esquerda + Diálogo à direita */
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-start gap-6">
-        {/* Coluna Esquerda: Seletor de Historiadores */}
-        <div className="lg:col-span-4 lg:sticky lg:top-20 space-y-3">
+        {/* Coluna Esquerda: Seletor de Historiadores (rolagem independente) */}
+        <div className="lg:col-span-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto pr-1 space-y-3">
           <div className="rounded-2xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5 pb-1">
               <ScrollText className="w-4 h-4 text-[#D4AF37]" />
@@ -252,8 +252,8 @@ export const HistoriansView: React.FC = () => {
           </div>
         </div>
 
-        {/* Coluna Direita: Sala de Conversa Histórica */}
-        <div className="lg:col-span-8 rounded-3xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col overflow-hidden min-h-[580px]">
+        {/* Coluna Direita: Sala de Conversa Histórica (rolagem independente) */}
+        <div className="lg:col-span-8 rounded-3xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col overflow-hidden min-h-[580px] lg:h-[calc(100vh-6.5rem)]">
           {/* Barra Superior do Chat */}
           <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/50">
             <div className="flex items-center space-x-3">
@@ -280,7 +280,7 @@ export const HistoriansView: React.FC = () => {
           </div>
 
           {/* Mensagens */}
-          <div className="flex-1 p-4 sm:p-6 space-y-4 overflow-y-auto max-h-[460px]">
+          <div className="flex-1 p-4 sm:p-6 space-y-4 overflow-y-auto max-h-[460px] lg:max-h-none">
             {currentMessages.map(msg => (
               <div
                 key={msg.id}
