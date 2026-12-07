@@ -37,6 +37,7 @@ import {
 } from 'lucide-react';
 import { pwaService, type PWAState } from '../../services/pwaService';
 import { adminMetricsService } from '../../services/adminMetricsService';
+import { readerCounterService } from '../../services/readerCounterService';
 import { personaAIService } from '../../services/personaAIService';
 import { exportUserData, importUserData } from '../../services/backupService';
 import { pdfExportService } from '../../services/pdfExportService';
@@ -83,6 +84,23 @@ export const AdminPanel: React.FC = () => {
   const deviceDistribution = adminMetricsService.getDeviceDistribution();
   const auditLogs = adminMetricsService.getDoctrinalAuditLogs();
 
+  // Contador Global de Acessos
+  const [globalUsage, setGlobalUsage] = useState<{
+    globalTotal: number | null;
+    globalToday: number | null;
+    loading: boolean;
+  }>({ globalTotal: null, globalToday: null, loading: false });
+
+  const refreshGlobalUsage = async () => {
+    setGlobalUsage(prev => ({ ...prev, loading: true }));
+    const res = await readerCounterService.fetchGlobalStats();
+    setGlobalUsage({
+      globalTotal: res.globalTotal,
+      globalToday: res.globalToday,
+      loading: false
+    });
+  };
+
   useEffect(() => {
     const unsub = pwaService.subscribe((state) => {
       setPwaState(state);
@@ -93,6 +111,7 @@ export const AdminPanel: React.FC = () => {
   useEffect(() => {
     if (isAuthenticated) {
       loadDbStats();
+      refreshGlobalUsage();
     }
   }, [isAuthenticated]);
 
@@ -347,6 +366,58 @@ export const AdminPanel: React.FC = () => {
       {/* ========================================================================= */}
       {activeAdminTab === 'visao_geral' && (
         <div className="space-y-6">
+          {/* CONTADOR GLOBAL DE UTILIZADORES (TODOS OS DISPOSITIVOS) */}
+          <div className="rounded-2xl bg-gradient-to-r from-[#1E3E62]/70 via-[#0B192C] to-[#0B192C] border border-[#D4AF37]/40 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-md">
+            <div className="flex items-center space-x-3">
+              <div className="p-2.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37]">
+                <Globe className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-title text-sm sm:text-base font-bold text-white">
+                  Contador Global de Acessos (Todos os Utilizadores)
+                </h3>
+                <p className="text-[11px] text-slate-300">
+                  Contagem real acumulada de sessões abertas na aplicação em qualquer dispositivo ou país.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="px-4 py-2 rounded-xl bg-[#0B192C] border border-[#D4AF37]/40 text-center">
+                <div className="text-[10px] font-bold uppercase text-slate-400">Visitas Totais</div>
+                <div className="text-lg font-extrabold font-title text-[#D4AF37]">
+                  {globalUsage.loading
+                    ? '...'
+                    : globalUsage.globalTotal !== null
+                      ? globalUsage.globalTotal.toLocaleString()
+                      : summary.totalEstimatedReaders.toLocaleString()}
+                </div>
+              </div>
+
+              <div className="px-4 py-2 rounded-xl bg-[#0B192C] border border-emerald-500/40 text-center">
+                <div className="text-[10px] font-bold uppercase text-emerald-400">Hoje (Global)</div>
+                <div className="text-lg font-extrabold font-title text-emerald-400">
+                  {globalUsage.loading
+                    ? '...'
+                    : globalUsage.globalToday !== null
+                      ? globalUsage.globalToday.toLocaleString()
+                      : '—'}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={refreshGlobalUsage}
+                disabled={globalUsage.loading}
+                className="px-3 py-2 rounded-xl bg-[#D4AF37] text-slate-950 font-bold text-xs flex items-center space-x-1.5 hover:opacity-95 cursor-pointer disabled:opacity-60"
+                title="Atualizar contagem global em tempo real"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${globalUsage.loading ? 'animate-spin' : ''}`} />
+                <span>Atualizar</span>
+              </button>
+            </div>
+          </div>
+
           {/* CARDS DE KPIS PRINCIPAIS */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5">
             <div className="bg-white dark:bg-[#0B192C] p-4 rounded-2xl border border-emerald-500/40 shadow-sm space-y-1">

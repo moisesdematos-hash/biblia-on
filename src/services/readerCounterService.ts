@@ -65,6 +65,7 @@ class ReaderCounterService {
     // 4. Regista presença inicial e inicia batimento cardíaco (heartbeat)
     this.registerHeartbeat();
     this.recordSessionVisit();
+    this.recordGlobalVisitOncePerSession();
 
     this.heartbeatInterval = setInterval(() => {
       this.registerHeartbeat();
@@ -240,6 +241,45 @@ class ReaderCounterService {
       try {
         localStorage.setItem(this.statsKey, JSON.stringify(stats));
       } catch {}
+    }
+  }
+
+  public async recordGlobalVisitOncePerSession(): Promise<void> {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') return;
+    const sessionMarkedKey = 'biblia_on_global_visit_sent_v1';
+    if (sessionStorage.getItem(sessionMarkedKey)) return;
+
+    try {
+      sessionStorage.setItem(sessionMarkedKey, '1');
+      const todayKey = `daily-${new Date().toISOString().split('T')[0]}`;
+      await Promise.allSettled([
+        fetch('https://api.counterapi.dev/v1/biblia-on-app/total-visits/up'),
+        fetch(`https://api.counterapi.dev/v1/biblia-on-app/${todayKey}/up`)
+      ]);
+    } catch {}
+  }
+
+  public async fetchGlobalStats(): Promise<{
+    globalTotal: number | null;
+    globalToday: number | null;
+  }> {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') {
+      return { globalTotal: null, globalToday: null };
+    }
+    const todayKey = `daily-${new Date().toISOString().split('T')[0]}`;
+    try {
+      const [totalRes, todayRes] = await Promise.all([
+        fetch('https://api.counterapi.dev/v1/biblia-on-app/total-visits'),
+        fetch(`https://api.counterapi.dev/v1/biblia-on-app/${todayKey}`)
+      ]);
+      const totalData = totalRes.ok ? await totalRes.json() : null;
+      const todayData = todayRes.ok ? await todayRes.json() : null;
+      return {
+        globalTotal: typeof totalData?.count === 'number' ? totalData.count : null,
+        globalToday: typeof todayData?.count === 'number' ? todayData.count : null
+      };
+    } catch {
+      return { globalTotal: null, globalToday: null };
     }
   }
 
