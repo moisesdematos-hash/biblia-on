@@ -956,7 +956,7 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
     era: 'exodo',
     eraLabel: 'A Libertação do Êxodo',
     historicalPeriod: 'c. 1513 a.C.',
-    scriptureSources: ['Êxodo 5 a 14', 'Romanos 9:17', 'Salmo 136:15'],
+    scriptureSources: ['Êxodo 5 a 14', 'Salmo 136:15'],
     personalityTone: 'Monárquica, outrora inflexível e defensora do panteão egípcio, estarrecida pelo poder irresistível das Dez Pragas de Jeová e pela catástrofe final no Mar Vermelho.',
     keyThemes: ['"Quem é Jeová para que eu ouça a sua voz?"', 'As Dez Pragas sobre os deuses do Egito', 'A morte do primogênito na Páscoa', 'O colapso militar no Mar Vermelho'],
     avatarSymbol: '👑',
@@ -2454,7 +2454,7 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
     era: 'patriarcas',
     eraLabel: 'Patriarcas da Fé',
     historicalPeriod: 'c. 1900 a.C.',
-    scriptureSources: ['Gênesis 13:1-13', 'Gênesis 19:1-29', '2 Pedro 2:7, 8', 'Lucas 17:28-32'],
+    scriptureSources: ['Gênesis 13:1-13', 'Gênesis 19:1-29'],
     personalityTone: 'Reflexiva, humilde, marcada pelo arrependimento por escolhas materiais imprudentes e profunda gratidão pela misericórdia de Jeová.',
     keyThemes: [
       'A escolha das campinas férteis do Jordão armando tendas até Sodoma',
@@ -2476,7 +2476,7 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
       },
       mulher_de_lo: {
         responseText: 'A minha esposa tinha o coração apegado às comodidades e aos bens materiais que deixáramos para trás. Enquanto os anjos nos puxavam às pressas e o fogo caía dos céus, ela desobedeceu à ordem expressa de Deus e olhou para trás com saudade daquilo que fora condenado. Instantaneamente, tornou-se uma coluna de sal na planície árida. Por isso o Senhor Jesus advertiu a todos vós: "Lembrai-vos da mulher de Ló!". Quando Jeová vos manda deixar o pecado ou este mundo passageiro, nunca olheis para trás com saudade.',
-        scriptureBasis: ['Gênesis 19:24-26', 'Lucas 17:28-32']
+        scriptureBasis: ['Gênesis 19:24-26']
       }
     }
   },
@@ -2507,7 +2507,7 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
     bespokeResponses: {
       encontro: {
         responseText: 'Quando Abraão retornava da vitória sobre Quedorlaomer e os reis que haviam saqueado Sodoma e levado cativo o seu sobrinho Ló, saí ao Vale de Savé para acolhê-lo. Trouxe pão e vinho para alimentar os homens exaustos e pronunciei a bênção sagrada: "Bendito seja Abrão pelo Deus Altíssimo, Criador dos céus e da terra; e bendito seja o Deus Altíssimo, que entregou os teus adversários nas tuas mãos!". Abraão reconheceu em mim o sacerdote de Jeová e entregou-me o dízimo de todos os despojos.',
-        scriptureBasis: ['Gênesis 14:18-20', 'Hebreus 7:1-4']
+        scriptureBasis: ['Gênesis 14:18-20']
       },
       sacerdocio_eterno: {
         responseText: 'Como rei de Salém e sacerdote do Deus Altíssimo (El Elyon) nos dias de Abraão, o meu sacerdócio não dependia de descendência levítica — pois Levi ainda nem havia nascido. Servi diretamente ao Criador dos céus e da terra, oferecendo pão e vinho ao patriarca fiel e abençoando-o em nome de Jeová.',
@@ -4002,7 +4002,7 @@ export function generatePersonaResponse(
   if (persona.id === 'farao_exodo') {
     return {
       responseText: `No meu palácio em Mênfis, respondi com soberba a Moisés: "Quem é Jeová para que eu obedeça à sua voz? Não conheço a Jeová nem deixarei Israel ir!". Mas que engano desastroso foi desafiar o Deus Altíssimo! Praga após praga humilhou os deuses do Egito até à noite terrível da Páscoa. E quando os persegui no Mar Vermelho, as muralhas de água abateram-se sobre todo o meu exército. ${persona.biographyContext} O que queres perguntar ao monarca cujo coração endurecido testemunhou o poder absoluto de Jeová?`,
-      scriptureBasis: ['Êxodo 5:2', 'Êxodo 14:28', 'Romanos 9:17']
+      scriptureBasis: ['Êxodo 5:2', 'Êxodo 14:28']
     };
   }
 

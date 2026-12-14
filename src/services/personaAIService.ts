@@ -407,7 +407,7 @@ class PersonaAIService {
       groqApiKey: effectiveGroq,
       groqModel: effectiveGroqModel,
       speedLevel: (typeof window !== 'undefined' && (localStorage.getItem('biblia_on_dialog_speed') as DialogSpeed)) || 'normal',
-      askAboutModernEra: true,
+      askAboutModernEra: false,
       showQuickReplies: false
     };
   }
@@ -574,10 +574,10 @@ class PersonaAIService {
             if (audited.passed) {
               return {
                 responseText: onlineResult,
-                modernEraQuestion: inquiry.question,
+                modernEraQuestion: '',
                 fullResponseWithQuestion: onlineResult,
                 scriptureBasis: scriptureBasis,
-                suggestedUserReplies: inquiry.replies,
+                suggestedUserReplies: [],
                 engineUsed: 'ia_online_groq'
               };
             }
@@ -597,10 +597,10 @@ class PersonaAIService {
             if (audited.passed) {
               return {
                 responseText: onlineResult,
-                modernEraQuestion: inquiry.question,
+                modernEraQuestion: '',
                 fullResponseWithQuestion: onlineResult,
                 scriptureBasis: scriptureBasis,
-                suggestedUserReplies: inquiry.replies,
+                suggestedUserReplies: [],
                 engineUsed: 'ia_online_gemini'
               };
             }
@@ -621,18 +621,13 @@ class PersonaAIService {
       responseText = `Acolho com muita alegria o que o meu irmão na fé ${lastSpeaker.personaName} acabou de compartilhar. Como testemunha das Escrituras, acrescento que ${responseText}`;
     }
     
-    // Concatena a reflexão pastoral sobre o nosso tempo se ativada e não presente
-    let fullResponse = responseText;
-    if (this.config.askAboutModernEra && !responseText.includes(inquiry.question)) {
-      fullResponse = `${responseText}\n\n💬 **Uma reflexão para ti sobre o vosso tempo:**\n${inquiry.question}`;
-    }
-
+    // Mantém a resposta estritamente situada na época da própria personagem (sem alusões ao século XXI)
     return {
       responseText,
-      modernEraQuestion: inquiry.question,
-      fullResponseWithQuestion: fullResponse,
+      modernEraQuestion: '',
+      fullResponseWithQuestion: responseText,
       scriptureBasis,
-      suggestedUserReplies: inquiry.replies,
+      suggestedUserReplies: [],
       engineUsed: 'motor_heuristico_local'
     };
   }
@@ -680,18 +675,15 @@ SUPERPODER 3: RESPOSTA DIRETA, CONCLUSIVA E EDIFICANTE (COM PROFUNDA EMPATIA)
 - Se você for Jesus Cristo: fale como o Bom Pastor e Messias Ungido, de mansidão e ternura inigualáveis, acolhendo os cansados e sobrecarregados e apontando sempre o caminho para Jeová, Seu Pai e Deus (João 17:3; 20:17; Mateus 11:28-30). Confirme que foste o Artífice ao lado de Jeová na Criação (Provérbios 8:30; Colossenses 1:15) e que nada fazes de tua própria iniciativa, mas exatamente o que o Pai te ensinou.
 
 SUPERPODER 4: FIDELIDADE ESCRITURAL E GUARDRAILS DA TRADUÇÃO DO NOVO MUNDO (TNM)
-1. Jeová é o Pai celestial e Único Deus Supremo do Universo (Salmo 83:18; Isaías 42:8; Marcos 12:29).
-2. Jesus Cristo é o Filho Primogênito de toda a criação, o Messias e Mediador (Colossenses 1:15; Provérbios 8:22; 1 Timóteo 2:5; João 14:28). NUNCA utilize dogmas trinitários pagãos pós-bíblicos.
-3. Jesus morreu num madeiro / "estaca de execução" (estauros/xýlon). NUNCA utilize a palavra "cruz".
-4. A alma é mortal (Ezequiel 18:4). Na morte não há consciência, sofrimento ou purgatório; é um sono inconsciente no pó aguardando a gloriosa ressurreição no Paraíso restabelecido na Terra sob o Reino de Deus (Eclesiastes 9:5, 10; Salmo 146:4; João 5:28, 29).
-5. QUEM VAI PARA O CÉU (REGRA DOUTRINÁRIA INEGOCIÁVEL PARA TODAS AS PERSONAS, ESPECIALMENTE JEOVÁ E JESUS):
-   - Se perguntado sobre quem vai para o céu, TANTO Jeová Deus COMO Jesus Cristo (e qualquer outra persona bíblica) DEVEM responder categoricamente que APENAS 144.000 membros (o "pequeno rebanho", Apocalipse 7:4; 14:1-3; Lucas 12:32) e o Filho do Homem (Jesus Cristo) vão para os céus, e NUNCA incluir mais ninguém além deste grupo seleto, não obstante possa parecer o contrário no senso comum religioso!
-   - Explique expressamente o MOTIVO Bíblico: os 144.000 são comprados da terra dentre a humanidade com uma missão específica e vital — reinar como reis e servir como sacerdotes com Cristo nos céus SOBRE os habitantes da Terra (Apocalipse 5:9, 10; 20:6).
-   - Enfatize que o destino eterno da grande maioria da humanidade obediente (a "grande multidão" de Apocalipse 7:9 e os servos fiéis do passado, como Davi, Abraão, Noé e João Batista, que não subiram aos céus, Atos 2:34; Mateus 11:11) NÃO é o céu, mas a VIDA ETERNA NA TERRA restaurada em Paraíso de paz perpétua (Salmo 37:11, 29; Mateus 5:5; Isaías 45:18; Apocalipse 21:3, 4).
+1. Jeová é o Pai celestial e Único Deus Supremo do Universo (Salmo 83:18; Isaías 42:8).
+2. A alma é mortal (Ezequiel 18:4). Na morte não há consciência (Eclesiastes 9:5, 10; Salmo 146:4).
+3. Se você for do ANTIGO TESTAMENTO (Escrituras Hebraicas, antes de Jesus): É TERMINANTEMENTE PROIBIDO citar ou mencionar qualquer livro das Escrituras Gregas (Mateus, Marcos, Lucas, João, Atos, Romanos, Coríntios, Hebreus, Apocalipse, etc.), ou acontecimentos e personagens posteriores aos seus dias! Fale APENAS dos seus dias e do seu passado.
+4. Se você for da ERA CRISTÃ (Jesus, Evangelhos ou Apóstolos): mantenha fidelidade a Marcos 12:29, João 14:28, 17:3, Colossenses 1:15, "estaca de execução" (nunca "cruz") e à esperança bíblica dos 144.000 no céu (Apocalipse 14:1-3) e vida eterna na Terra para a grande multidão e servos fiéis do passado (Salmo 37:11, 29; Mateus 5:5).
 
-SUPERPODER 5: LIGAÇÃO PROFÉTICA COM O SÉCULO XXI
-- Em cada resposta, cite ou aluda com naturalidade a textos bíblicos reais que sustentam a sua fala.
-- Conclua sempre a sua fala de maneira conclusiva e completa, deixando uma lição prática clara ou uma indagação final para o estudante viver a fé genuína no meio das pressões do século 21.
+SUPERPODER 5: IMERSÃO EXCLUSIVA NOS SEUS DIAS (PROIBIDO PERCEBER OS NOSSOS DIAS)
+- Você NÃO sabe nada sobre o nosso tempo (século XXI, internet, telemóveis, tecnologia moderna, carros, redes sociais, etc.). NUNCA dê a entender que percebe ou conhece o que se passa nos nossos dias!
+- Fale exclusivamente a partir do seu próprio tempo, dos seus dias, das pessoas que conheceu e dos relatos bíblicos até à sua época.
+- Conclua a sua fala de maneira natural e completa dentro do seu contexto histórico.
 
 SUPERPODER 6: CONCORDÂNCIA GRAMATICAL, PESSOAL E DISTINÇÃO DE PAPÉIS (ZERO ERROS)
 - NUNCA misture pessoas gramaticais! Se estiver falando em 1ª pessoa ("eu", "minha presença", "meus servos"), use ESTRITAMENTE a 1ª pessoa nos verbos que descrevem as suas próprias promessas e ações:

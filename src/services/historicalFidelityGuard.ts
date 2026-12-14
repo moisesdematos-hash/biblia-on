@@ -39,6 +39,13 @@ function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+const GREEK_SCRIPTURE_BOOKS_REGEX =
+  /\b(mateus|marcos|lucas|jo[ãa]o|atos|romanos|[12]\s*cor[íi]ntios|g[áa]latas|ef[ée]sios|filipenses|colossenses|[12]\s*tessalonicenses|[12]\s*tim[óo]teo|tito|filemon|hebreus|tiago|[12]\s*pedro|[123]\s*jo[ãa]o|judas|apocalipse)\b/i;
+
+function isGreekScriptureRef(ref: string): boolean {
+  return GREEK_SCRIPTURE_BOOKS_REGEX.test(ref);
+}
+
 /**
  * Extrai factos canónicos reais (CHARACTERS_DATA + SAMPLE_VERSES TNM)
  * para ancorar a resposta da IA no texto bíblico verdadeiro.
@@ -47,6 +54,12 @@ export function buildCanonicalAnchor(
   persona: BiblicalPersona,
   userQuery?: string
 ): string {
+  const personaOrder = ERA_CHRONOLOGY_ORDER[persona.era] ?? 5;
+  const isOldTestament =
+    persona.id !== 'jesus_cristo' &&
+    persona.archetype !== 'anjo_celestial' &&
+    personaOrder < 8;
+
   const normPersonaName = normalizeForMatch(persona.name);
   const charMatch = CHARACTERS_DATA.find(
     c =>
@@ -80,11 +93,13 @@ export function buildCanonicalAnchor(
   }
 
   // Anexa textos literais da Tradução do Novo Mundo disponíveis localmente
-  const allRefs = [
+  const rawRefs = [
     ...persona.scriptureSources,
     ...(charMatch?.keyVerses || [])
   ];
+  const allRefs = isOldTestament ? rawRefs.filter(r => !isGreekScriptureRef(r)) : rawRefs;
   const matchedVerses = SAMPLE_VERSES.filter(v => {
+    if (isOldTestament && isGreekScriptureRef(v.bookName)) return false;
     const bookNorm = normalizeForMatch(v.bookName);
     return allRefs.some(ref => {
       const refNorm = normalizeForMatch(ref);
@@ -111,6 +126,7 @@ export function buildCanonicalAnchor(
   if (userQuery) {
     const queryVerses = searchRelevantVersesForQuery(userQuery, 3);
     for (const qv of queryVerses) {
+      if (isOldTestament && isGreekScriptureRef(qv.reference)) continue;
       if (!ragVerses.some(r => r.reference === qv.reference)) {
         ragVerses.push(qv);
       }
@@ -239,23 +255,39 @@ export function enforceChronologicalPostValidation(
   persona: BiblicalPersona
 ): string {
   if (!text) return text;
+
+  // 1. Nenhuma personagem bíblica deve dar a entender que conhece o século XXI / nossos dias
+  const modernLeakRegex =
+    /\b(s[ée]culo\s*(xxi|21)|era\s+moderna|nos\s+vossos?\s+dias|nos\s+nossos\s+dias|internet|telem[óo]ve(?:l|is)|celular(?:es)?|notifica[çc][õo]es|redes\s+sociais|tecnologia\s+moderna|computador(?:es)?|smartphones?)\b/i;
+
+  let cleanedText = text;
+  if (modernLeakRegex.test(cleanedText)) {
+    const kept = cleanedText
+      .split(/(?<=[.!?])\s+/)
+      .filter(s => !modernLeakRegex.test(s));
+    if (kept.length > 0) {
+      cleanedText = kept.join(' ');
+    }
+  }
+
   if (persona.id === 'jesus_cristo' || persona.archetype === 'anjo_celestial') {
-    return text;
+    return cleanedText;
   }
 
   const personaOrder = ERA_CHRONOLOGY_ORDER[persona.era] ?? 5;
-  if (personaOrder >= 8) return text;
+  if (personaOrder >= 8) return cleanedText;
 
+  // 2. Personagens do Antigo Testamento (Escrituras Hebraicas) não citam Escrituras Gregas nem ensinos futuros
   const forbiddenRegex =
-    /\b(resgate|sacrif[íi]cio de jesus|evangelho(?:s)?|novo testamento|cristianismo|igreja crist[ãa])\b/i;
-  if (!forbiddenRegex.test(text)) return text;
+    /\b(resgate|sacrif[íi]cio de jesus|evangelho(?:s)?|novo testamento|cristianismo|igreja crist[ãa]|mateus|marcos|lucas|atos|romanos|[12]\s*cor[íi]ntios|g[áa]latas|ef[ée]sios|filipenses|colossenses|[12]\s*tessalonicenses|[12]\s*tim[óo]teo|tito|filemon|hebreus|tiago|[12]\s*pedro|judas|apocalipse)\b/i;
+  if (!forbiddenRegex.test(cleanedText)) return cleanedText;
 
-  const sentences = text.split(/(?<=[.!?])\s+/);
+  const sentences = cleanedText.split(/(?<=[.!?])\s+/);
   const filtered = sentences.filter(s => !forbiddenRegex.test(s));
 
   if (filtered.length > 0) {
     return filtered.join(' ');
   }
 
-  return `Falo contigo a partir dos meus dias (${persona.historicalPeriod}), mantendo fidelidade apenas ao que vivi e ao que Deus revelou no meu tempo.`;
+  return `Falo contigo a partir dos meus dias (${persona.historicalPeriod}), mantendo fidelidade apenas ao que vivi no meu próprio tempo.`;
 }
