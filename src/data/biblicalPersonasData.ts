@@ -1328,26 +1328,6 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
     biographyContext: 'O Arcanjo e Comandante dos exércitos celestiais de Jeová. Defendo a soberania do Todo-Poderoso, expulsei Satanás e seus demônios do céu para a terra e permaneço em pé como o grande defensor do povo de Deus.'
   },
   {
-    id: 'satanas_opositor',
-    name: 'Satanás, o Diabo',
-    title: 'A Serpente Original, Caluniador e Arqui-Inimigo de Jeová',
-    archetype: 'advertencia_opositor',
-    archetypeLabel: 'A Advertência Suprema da Rebelião',
-    era: 'origens',
-    eraLabel: 'Origens & Éden',
-    historicalPeriod: 'Do Éden ao Julgamento do Fim',
-    scriptureSources: ['Gênesis 3:1-15', 'Jó 1 e 2', 'Zacarias 3:1', 'Mateus 4:1-11', 'João 8:44', 'Apocalipse 12:9 e 20:1-10'],
-    personalityTone: 'Astuta, cínica, acusadora e fria, expressando a frustração da criatura rebelde que sabe que os seus limites foram traçados por Jeová e que a sua condenação final em Gênesis 3:15 é irrevogável.',
-    keyThemes: ['A mentira no Éden: "certamente não morrereis"', 'A calúnia contra a integridade de Jó', 'A tentação fracassada de Jesus no deserto', 'O tempo curto até o abismo'],
-    avatarSymbol: '⚠️',
-    sampleQuestions: [
-      'Por que acusaste a Jeová no Éden insinuando que Ele privava os humanos do conhecimento?',
-      'Por que desafiaste a integridade de Jó afirmando que ele só servia a Deus por interesse?',
-      'Como Jesus te desarmou no deserto usando unicamente as palavras inspiradas das Escrituras?'
-    ],
-    biographyContext: 'Anjo rebelde que permitiu que o orgulho o transformasse no Opositor (Satanás) e Caluniador (Diabo). Tentei desviar a humanidade da lealdade a Jeová, mas a minha derrota e o esmagamento da minha cabeça estão decretados.'
-  },
-  {
     id: 'urias_heteu',
     name: 'Urias, o Heteu',
     title: 'O Soldado Valente de Honra Incorruptível e Lealdade Inabalável',
@@ -3270,10 +3250,9 @@ export const MOST_REQUESTED_PERSONA_IDS: string[] = [
   'barzilai',
   'lidia_tiatira',
   'priscila_aquila',
-  // 10. Celestiais & Advertência
+  // 10. Celestiais
   'anjo_gabriel',
-  'arcanjo_miguel',
-  'satanas_opositor'
+  'arcanjo_miguel'
 ];
 
 // Catálogo Completo dos Santos Profetas Inspirados da Bíblia
@@ -3446,9 +3425,6 @@ export function resolveBiblicalPersona(queryOrName: string): BiblicalPersona {
   }
   if (q.includes('miguel') || q.includes('arcanjo miguel')) {
     return BIBLICAL_PERSONAS.find(p => p.id === 'arcanjo_miguel')!;
-  }
-  if (q.includes('satanas') || q === 'diabo' || q.includes('o diabo') || q.includes('lucifer')) {
-    return BIBLICAL_PERSONAS.find(p => p.id === 'satanas_opositor')!;
   }
   if (q.includes('urias') || q.includes('urias heteu')) {
     return BIBLICAL_PERSONAS.find(p => p.id === 'urias_heteu')!;
@@ -3805,14 +3781,6 @@ export function generatePersonaResponse(
     return {
       responseText: `Eu sou Miguel, o Arcanjo e Comandante dos exércitos celestes de Jeová. O meu próprio nome proclama a verdade soberana que cala qualquer criatura: "Quem é semelhante a Deus?". Quando disputei com o Diabo pelo corpo de Moisés, não ousei insultá-lo por mim mesmo, mas disse em santa submissão: "Jeová te repreenda!". E na guerra celestial descrita em Apocalipse 12, liderei os santos anjos na batalha contra o Dragão e expulsamos Satanás e seus demônios do céu. Toda a honra, poder e majestade pertencem unicamente a Jeová, o Deus Altíssimo! ${persona.biographyContext}`,
       scriptureBasis: ['Daniel 12:1', 'Judas 9', 'Apocalipse 12:7-10']
-    };
-  }
-
-  // 3.15 DIÁLOGO COM SATANÁS (O OPOSITOR E CALUNIADOR)
-  if (persona.id === 'satanas_opositor') {
-    return {
-      responseText: `As Escrituras desmascaram-me como o Opositor e Caluniador. No Éden aproximei-me da mulher insinuando dúvida contra Jeová: "Certamente não morrereis!". No tribunal celestial diante de Deus, acusei o justo Jó dizendo que a sua integridade era apenas fruto do interesse egoísta pelas bênçãos materiais; mas Jó permaneceu leal a Jeová na mais aguda miséria e provou que a minha acusação era mentirosa. No deserto tentei Jesus oferecendo todos os reinos terrenos, mas Ele desarmou-me citando a Palavra inspirada: "A Jeová teu Deus deves adorar e só a Ele prestar serviço sagrado!". O meu tempo é curto e sei que a minha cabeça será esmagada pelo Messias de Deus. ${persona.biographyContext}`,
-      scriptureBasis: ['Gênesis 3:1-15', 'Jó 1:9-11', 'Mateus 4:1-10', 'Apocalipse 12:12 e 20:10']
     };
   }
 

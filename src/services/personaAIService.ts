@@ -202,14 +202,6 @@ const MODERN_ERA_QUESTIONS: Record<string, { question: string; replies: string[]
       'Miguel, que segurança dá saber que tu e os teus anjos estão a postos para livrar o povo de Deus na grande tribulação!'
     ]
   },
-  satanas_opositor: {
-    question: 'Vocês acham que a vossa tecnologia moderna, as vossas cidades inteligentes e as vossas liberdades vos tornam superiores aos povos antigos? Olhai ao redor: a cobiça, a soberba dos olhos e a ostentação continuam a ser as mesmas cordas com que envolvo a humanidade desde o Éden. Consegues enxergar as minhas armadilhas nas telas que carregas no bolso?',
-    replies: [
-      'Reconheço que as armadilhas são antigas, mas nós temos a Palavra inspirada de Jeová que te desmascara completamente!',
-      'Jesus te venceu no deserto citando as Escrituras, e é com essa mesma verdade que rejeitamos as tuas mentiras.',
-      'A Bíblia garante que a tua cabeça será esmagada pelo Messias e o teu tempo de extraviar os povos está no fim!'
-    ]
-  },
   urias_heteu: {
     question: 'Recusei ir dormir na minha cama macia e comer do melhor enquanto a Arca de Deus e os meus companheiros do exército acampavam no chão duro da batalha. No vosso século onde o egoísmo e o "cada um por si" dominam, o que significa lealdade, honra militar e sacrifício pelos irmãos?',
     replies: [
