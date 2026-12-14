@@ -319,7 +319,7 @@ ${baseContext ? `\nContexto auxiliar da ferramenta:\n${baseContext}` : ''}`;
               { role: 'system', content: systemPrompt },
               { role: 'user', content: userPrompt }
             ],
-            temperature: 0.7,
+            temperature: 0.3,
             max_tokens: 1800
           })
         });
@@ -348,7 +348,7 @@ ${baseContext ? `\nContexto auxiliar da ferramenta:\n${baseContext}` : ''}`;
                     { role: 'system', content: systemPrompt },
                     { role: 'user', content: userPrompt }
                   ],
-                  temperature: 0.7,
+                  temperature: 0.3,
                   max_tokens: 1800
                 })
               });
@@ -381,7 +381,7 @@ ${baseContext ? `\nContexto auxiliar da ferramenta:\n${baseContext}` : ''}`;
               }
             ],
             generationConfig: {
-              temperature: 0.7,
+              temperature: 0.3,
               maxOutputTokens: 800
             }
           })

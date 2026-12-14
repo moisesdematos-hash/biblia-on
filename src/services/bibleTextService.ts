@@ -199,6 +199,67 @@ export function lookupVerseByReference(refString: string): {
 }
 
 /**
+ * Pesquisa até `limit` versículos reais nos 31.105 versículos em cache
+ * relevantes para uma pergunta ou referência (RAG local anti-alucinação).
+ */
+export function searchRelevantVersesForQuery(
+  query: string,
+  limit = 4
+): Array<{ reference: string; text: string }> {
+  if (!fullBibleCache || !query) return [];
+
+  const results: Array<{ reference: string; text: string }> = [];
+  const directMatch = lookupVerseByReference(query);
+  if (directMatch) {
+    results.push({ reference: directMatch.reference, text: directMatch.text });
+  }
+
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+  const stopWords = new Set([
+    'como', 'para', 'sobre', 'onde', 'quem', 'qual', 'quais', 'quando', 'porque',
+    'porquê', 'disse', 'fala', 'falar', 'voce', 'você', 'seus', 'suas', 'entre',
+    'deus', 'senhor', 'jeova', 'jesus', 'biblia', 'livro', 'capitulo', 'versiculo'
+  ]);
+
+  const keywords = Array.from(
+    new Set(
+      norm(query)
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length >= 4 && !stopWords.has(w))
+    )
+  ).slice(0, 4);
+
+  if (keywords.length === 0) return results;
+
+  for (const book of BIBLE_BOOKS) {
+    const chapters = fullBibleCache[book.id];
+    if (!chapters) continue;
+    for (let cIdx = 0; cIdx < chapters.length; cIdx++) {
+      const verses = chapters[cIdx];
+      for (let vIdx = 0; vIdx < verses.length; vIdx++) {
+        const text = verses[vIdx];
+        const normText = norm(text);
+        if (keywords.some(kw => normText.includes(kw))) {
+          const ref = `${book.name} ${cIdx + 1}:${vIdx + 1}`;
+          if (!results.some(r => r.reference === ref)) {
+            results.push({ reference: ref, text });
+            if (results.length >= limit) return results;
+          }
+        }
+      }
+    }
+  }
+
+  return results;
+}
+
+/**
  * Resolve e gera a lista de versículos autênticos de qualquer livro e capítulo da Bíblia
  */
 export function getChapterVerses(book: BibleBook, chapter: number): BibleVerse[] {

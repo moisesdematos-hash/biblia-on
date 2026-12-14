@@ -13,6 +13,7 @@ import {
   Send,
   RotateCcw
 } from 'lucide-react';
+import { askAncientFigureWithAI } from '../../services/historianAIService';
 
 interface NicaeaSection {
   id: 'contexto' | 'protagonistas' | 'dialogo' | 'decisoes' | 'mitos';
@@ -281,25 +282,44 @@ export const CouncilOfNicaeaTab: React.FC<{
     }
   }, [currentChat.length, activeSection]);
 
-  const handleSendToProtagonist = (customText?: string) => {
+  const handleSendToProtagonist = async (customText?: string) => {
     const q = (customText ?? chatInput).trim();
     if (!q) return;
 
-    const pid = selectedProtagonist.id;
+    const pSnapshot = selectedProtagonist;
+    const pid = pSnapshot.id;
     const userMsg: DialogMessage = { id: `u_${Date.now()}`, sender: 'user', text: q };
-    const reply = replyFromProtagonist(selectedProtagonist, q);
+    setMessagesById(prev => ({
+      ...prev,
+      [pid]: [...(prev[pid] || []), userMsg]
+    }));
+    if (!customText) setChatInput('');
+
+    const localReply = replyFromProtagonist(pSnapshot, q);
+    const aiReply = await askAncientFigureWithAI({
+      name: pSnapshot.name,
+      title: pSnapshot.role,
+      era: '325 EC (Primeiro Concílio de Niceia)',
+      origin: 'Niceia (Bitínia, Império Romano)',
+      biography: pSnapshot.summary,
+      works: ['Atas e Cartas do Concílio de Niceia (325 EC)'],
+      knownFacts: pSnapshot.topics.map(t => `${t.answer} (${t.source})`),
+      userQuestion: q,
+      localFallbackText: localReply.text,
+      localFallbackSource: localReply.source
+    });
+
     const botMsg: DialogMessage = {
       id: `p_${Date.now() + 1}`,
       sender: 'protagonist',
-      text: reply.text,
-      source: reply.source
+      text: aiReply.text,
+      source: aiReply.sourceRef
     };
 
     setMessagesById(prev => ({
       ...prev,
-      [pid]: [...(prev[pid] || []), userMsg, botMsg]
+      [pid]: [...(prev[pid] || []), botMsg]
     }));
-    if (!customText) setChatInput('');
   };
 
   const openChatWith = (p: NicaeaProtagonist) => {

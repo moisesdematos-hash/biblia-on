@@ -17,6 +17,7 @@ import {
   type AncientHistorian,
   type HistorianWorkDetail
 } from '../../data/historiansData';
+import { askAncientFigureWithAI } from '../../services/historianAIService';
 import { CouncilOfNicaeaTab } from './CouncilOfNicaeaTab';
 
 interface ChatMessage {
@@ -105,7 +106,7 @@ export const HistoriansView: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [currentMessages.length, isTyping]);
 
-  const handleSend = (customText?: string) => {
+  const handleSend = async (customText?: string) => {
     const questionText = (customText ?? input).trim();
     if (!questionText || isTyping) return;
 
@@ -115,7 +116,8 @@ export const HistoriansView: React.FC = () => {
       text: questionText
     };
 
-    const targetId = selectedHistorian.id;
+    const historianSnapshot = selectedHistorian;
+    const targetId = historianSnapshot.id;
     setMessagesByHistorian(prev => ({
       ...prev,
       [targetId]: [...(prev[targetId] || []), userMsg]
@@ -124,20 +126,31 @@ export const HistoriansView: React.FC = () => {
     if (!customText) setInput('');
     setIsTyping(true);
 
-    setTimeout(() => {
-      const reply = generateHistorianReply(selectedHistorian, questionText);
-      const histMsg: ChatMessage = {
-        id: `h_${Date.now()}`,
-        sender: 'historian',
-        text: reply.text,
-        sourceRef: reply.sourceRef
-      };
-      setMessagesByHistorian(prev => ({
-        ...prev,
-        [targetId]: [...(prev[targetId] || []), histMsg]
-      }));
-      setIsTyping(false);
-    }, 350);
+    const localReply = generateHistorianReply(historianSnapshot, questionText);
+    const aiReply = await askAncientFigureWithAI({
+      name: historianSnapshot.name,
+      title: historianSnapshot.title,
+      era: historianSnapshot.era,
+      origin: historianSnapshot.origin,
+      biography: historianSnapshot.biography,
+      works: historianSnapshot.majorWorks,
+      knownFacts: historianSnapshot.topics.map(t => `${t.answer} (${t.sourceRef})`),
+      userQuestion: questionText,
+      localFallbackText: localReply.text,
+      localFallbackSource: localReply.sourceRef
+    });
+
+    const histMsg: ChatMessage = {
+      id: `h_${Date.now()}`,
+      sender: 'historian',
+      text: aiReply.text,
+      sourceRef: aiReply.sourceRef
+    };
+    setMessagesByHistorian(prev => ({
+      ...prev,
+      [targetId]: [...(prev[targetId] || []), histMsg]
+    }));
+    setIsTyping(false);
   };
 
   const handleResetChat = () => {

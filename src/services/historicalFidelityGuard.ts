@@ -8,6 +8,10 @@ import {
 } from '../data/biblicalPersonasData';
 import { CHARACTERS_DATA } from '../data/charactersData';
 import { SAMPLE_VERSES } from '../data/bibleVerses';
+import {
+  lookupVerseByReference,
+  searchRelevantVersesForQuery
+} from './bibleTextService';
 
 export const ERA_CHRONOLOGY_ORDER: Record<BiblicalEra, number> = {
   origens: 1,
@@ -39,7 +43,10 @@ function escapeRegex(value: string): string {
  * Extrai factos canónicos reais (CHARACTERS_DATA + SAMPLE_VERSES TNM)
  * para ancorar a resposta da IA no texto bíblico verdadeiro.
  */
-export function buildCanonicalAnchor(persona: BiblicalPersona): string {
+export function buildCanonicalAnchor(
+  persona: BiblicalPersona,
+  userQuery?: string
+): string {
   const normPersonaName = normalizeForMatch(persona.name);
   const charMatch = CHARACTERS_DATA.find(
     c =>
@@ -89,6 +96,30 @@ export function buildCanonicalAnchor(persona: BiblicalPersona): string {
     lines.push(`- Textos Literais de Apoio (TNM):`);
     matchedVerses.forEach(v => {
       lines.push(`  • ${v.bookName} ${v.chapter}:${v.verse} — "${v.text}"`);
+    });
+  }
+
+  // RAG local nos 31.105 versículos completos (evita citações inventadas pela IA)
+  const ragVerses: Array<{ reference: string; text: string }> = [];
+  for (const ref of allRefs) {
+    const found = lookupVerseByReference(ref);
+    if (found && !ragVerses.some(r => r.reference === found.reference)) {
+      ragVerses.push({ reference: found.reference, text: found.text });
+    }
+    if (ragVerses.length >= 3) break;
+  }
+  if (userQuery) {
+    const queryVerses = searchRelevantVersesForQuery(userQuery, 3);
+    for (const qv of queryVerses) {
+      if (!ragVerses.some(r => r.reference === qv.reference)) {
+        ragVerses.push(qv);
+      }
+    }
+  }
+  if (ragVerses.length > 0) {
+    lines.push(`- Versículos Reais da Bíblia Completa (use exatamente como escritos):`);
+    ragVerses.slice(0, 5).forEach(rv => {
+      lines.push(`  • ${rv.reference} — "${rv.text}"`);
     });
   }
 
@@ -196,4 +227,35 @@ export function detectFutureAnachronismInQuery(
   }
 
   return { isAnachronistic: false };
+}
+
+/**
+ * Validador pós-resposta: garante que nenhuma personagem anterior a Jesus
+ * mencione acidentalmente "resgate", "Evangelho", "Novo Testamento" ou termos
+ * da era cristã mesmo se uma IA externa tentar gerar isso.
+ */
+export function enforceChronologicalPostValidation(
+  text: string,
+  persona: BiblicalPersona
+): string {
+  if (!text) return text;
+  if (persona.id === 'jesus_cristo' || persona.archetype === 'anjo_celestial') {
+    return text;
+  }
+
+  const personaOrder = ERA_CHRONOLOGY_ORDER[persona.era] ?? 5;
+  if (personaOrder >= 8) return text;
+
+  const forbiddenRegex =
+    /\b(resgate|sacrif[íi]cio de jesus|evangelho(?:s)?|novo testamento|cristianismo|igreja crist[ãa])\b/i;
+  if (!forbiddenRegex.test(text)) return text;
+
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const filtered = sentences.filter(s => !forbiddenRegex.test(s));
+
+  if (filtered.length > 0) {
+    return filtered.join(' ');
+  }
+
+  return `Falo contigo a partir dos meus dias (${persona.historicalPeriod}), mantendo fidelidade apenas ao que vivi e ao que Deus revelou no meu tempo.`;
 }

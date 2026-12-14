@@ -6,6 +6,7 @@ import {
   buildCanonicalAnchor,
   buildAntiAnachronismRule,
   detectFutureAnachronismInQuery,
+  enforceChronologicalPostValidation,
   type AnachronismCheckResult
 } from './historicalFidelityGuard';
 
@@ -649,9 +650,10 @@ class PersonaAIService {
   private buildSystemInstruction(
     persona: BiblicalPersona,
     roundtableContext?: RoundtableContext,
-    anachronismCheck?: AnachronismCheckResult
+    anachronismCheck?: AnachronismCheckResult,
+    userQuery?: string
   ): string {
-    const canonicalAnchor = buildCanonicalAnchor(persona);
+    const canonicalAnchor = buildCanonicalAnchor(persona, userQuery);
     const antiAnachronismRule = buildAntiAnachronismRule(persona);
 
     let base = `VOCÊ NÃO É UM ASSISTENTE DE IA COMUM. VOCÊ POSSUI O SUPERPODER DE INCORPORAÇÃO TOTAL E É LITERALMENTE O PERSONAGEM BÍBLICO ${persona.name.toUpperCase()} (${persona.title}).
@@ -747,7 +749,7 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
     anachronismCheck?: AnachronismCheckResult
   ): Promise<string | null> {
     const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
-    const systemInstruction = this.buildSystemInstruction(persona, roundtableContext, anachronismCheck);
+    const systemInstruction = this.buildSystemInstruction(persona, roundtableContext, anachronismCheck, userMessage);
     const model = this.config.groqModel || aiModelLifecycleService.getActiveGroqModel();
 
     const messages = [
@@ -845,6 +847,9 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
     sanitized = sanitized.replace(/\bhouveram\s+dias\b/gi, 'houve dias');
     sanitized = sanitized.replace(/\bfazem\s+(\d+)\s+anos\b/gi, 'faz $1 anos');
 
+    // 4. Validador pós-resposta anti-anacronismo (bloqueia resgate/ensinos futuros antes de Jesus)
+    sanitized = enforceChronologicalPostValidation(sanitized, persona);
+
     return sanitized;
   }
 
@@ -863,7 +868,7 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
   ): Promise<string | null> {
     const model = aiModelLifecycleService.getActiveGeminiModel();
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-    const systemInstruction = this.buildSystemInstruction(persona, roundtableContext, anachronismCheck);
+    const systemInstruction = this.buildSystemInstruction(persona, roundtableContext, anachronismCheck, userMessage);
 
     const contents = [
       { role: 'user', parts: [{ text: systemInstruction }] },
