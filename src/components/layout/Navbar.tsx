@@ -166,8 +166,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Navegação Principal (4 itens limpos) */}
-          <nav className="hidden md:flex items-center space-x-1.5 shrink-0">
+          {/* Navegação Principal (responsiva sem corte em janelas médias) */}
+          <nav className="hidden xl:flex items-center space-x-1 shrink-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -177,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={item.id}
                   onClick={() => handleSelectTab(item.id)}
-                  className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  className={`flex items-center space-x-1.5 px-2.5 2xl:px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'bg-[#1E3E62] text-[#D4AF37] border border-[#D4AF37]/60 shadow-sm'
                       : isSpecial
@@ -248,10 +248,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               {isDarkMode ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-slate-200" />}
             </button>
 
-            {/* Botão Menu Mobile */}
+            {/* Botão Menu Mobile / Tablet */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white shrink-0 cursor-pointer"
+              className="xl:hidden p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white shrink-0 cursor-pointer"
               aria-label="Abrir menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -260,9 +260,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Menu Mobile Ultra-Limpo */}
+      {/* Menu Mobile / Tablet Ultra-Limpo */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0B192C] border-b border-slate-700 px-4 pt-3 pb-5 space-y-3">
+        <div className="xl:hidden bg-[#0B192C] border-b border-slate-700 px-4 pt-3 pb-5 space-y-3">
           <div className="grid grid-cols-1 gap-2">
             {navItems.map((item) => {
               const Icon = item.icon;

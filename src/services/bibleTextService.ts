@@ -260,6 +260,54 @@ export function searchRelevantVersesForQuery(
 }
 
 /**
+ * Verifica citações bíblicas no formato "Livro Capítulo:Versículo" presentes numa resposta de IA
+ * contra os 66 livros, 1.189 capítulos e 31.105 versículos reais, removendo referências inexistentes.
+ */
+export function validateAndFilterScriptureReferences(text: string): string {
+  if (!text) return text;
+
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+
+  const refPattern = /\b([1-3]?\s*[A-ZÀ-Ý][a-zà-ÿ]+(?:\s+de\s+[A-ZÀ-Ýa-zà-ÿ]+)?)\s+(\d{1,3}):(\d{1,3})\b/g;
+
+  return text.replace(refPattern, (fullMatch, rawBook: string, chStr: string, vStr: string) => {
+    const cleanBook = norm(rawBook).replace(/salmos?/g, 'salmos');
+    const book = BIBLE_BOOKS.find(b => {
+      const bNorm = norm(b.name);
+      const abbrNorm = norm(b.abbreviation);
+      return (
+        bNorm === cleanBook ||
+        abbrNorm === cleanBook ||
+        (cleanBook === 'salmo' && b.id === 'psa')
+      );
+    });
+
+    if (!book) return fullMatch;
+
+    const ch = parseInt(chStr, 10);
+    const v = parseInt(vStr, 10);
+
+    if (ch < 1 || ch > book.chaptersCount) {
+      return `${book.name} (capítulo não verificado)`;
+    }
+
+    if (fullBibleCache) {
+      const chapterVerses = fullBibleCache[book.id]?.[ch - 1];
+      if (chapterVerses && (v < 1 || v > chapterVerses.length)) {
+        return `${book.name} ${ch}`;
+      }
+    }
+
+    return fullMatch;
+  });
+}
+
+/**
  * Resolve e gera a lista de versículos autênticos de qualquer livro e capítulo da Bíblia
  */
 export function getChapterVerses(book: BibleBook, chapter: number): BibleVerse[] {

@@ -269,8 +269,27 @@ export const CouncilOfNicaeaTab: React.FC<{
         }
       ];
     }
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('biblia_on_nicaea_chat_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            return { ...init, ...parsed };
+          }
+        }
+      } catch {}
+    }
     return init;
   });
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('biblia_on_nicaea_chat_v1', JSON.stringify(messagesById));
+      } catch {}
+    }
+  }, [messagesById]);
   const [chatInput, setChatInput] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
 

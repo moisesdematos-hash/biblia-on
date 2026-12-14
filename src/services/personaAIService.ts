@@ -9,6 +9,7 @@ import {
   enforceChronologicalPostValidation,
   type AnachronismCheckResult
 } from './historicalFidelityGuard';
+import { validateAndFilterScriptureReferences } from './bibleTextService';
 
 export type AIProvider = 'gemini' | 'groq';
 export type DialogSpeed = 'slow' | 'normal' | 'fast';
@@ -847,8 +848,9 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
     sanitized = sanitized.replace(/\bhouveram\s+dias\b/gi, 'houve dias');
     sanitized = sanitized.replace(/\bfazem\s+(\d+)\s+anos\b/gi, 'faz $1 anos');
 
-    // 4. Validador pós-resposta anti-anacronismo (bloqueia resgate/ensinos futuros antes de Jesus)
+    // 4. Validador pós-resposta anti-anacronismo e verificação real de citações bíblicas
     sanitized = enforceChronologicalPostValidation(sanitized, persona);
+    sanitized = validateAndFilterScriptureReferences(sanitized);
 
     return sanitized;
   }

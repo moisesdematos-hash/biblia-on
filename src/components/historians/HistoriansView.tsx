@@ -94,8 +94,27 @@ export const HistoriansView: React.FC = () => {
         }
       ];
     }
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('biblia_on_historians_chat_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            return { ...initial, ...parsed };
+          }
+        }
+      } catch {}
+    }
     return initial;
   });
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('biblia_on_historians_chat_v1', JSON.stringify(messagesByHistorian));
+      } catch {}
+    }
+  }, [messagesByHistorian]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
