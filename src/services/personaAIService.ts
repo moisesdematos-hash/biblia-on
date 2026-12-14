@@ -739,7 +739,7 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
 
     const messages = [
       { role: 'system', content: systemInstruction },
-      ...history.slice(-4).map(h => ({
+      ...history.slice(-8).map(h => ({
         role: h.sender === 'user' ? 'user' : 'assistant',
         content: h.text
       })),
@@ -859,7 +859,7 @@ Você é a primeira testemunha a abrir a reflexão nesta Mesa Redonda. Responda 
     const contents = [
       { role: 'user', parts: [{ text: systemInstruction }] },
       { role: 'model', parts: [{ text: `Entendido perfeitamente. Falarei estritamente como ${persona.name} em 1ª pessoa segundo os relatos da Tradução do Novo Mundo, mantendo a exegese e harmonia fraternal.` }] },
-      ...history.slice(-4).map(h => ({
+      ...history.slice(-8).map(h => ({
         role: h.sender === 'user' ? 'user' : 'model',
         parts: [{ text: h.text }]
       })),

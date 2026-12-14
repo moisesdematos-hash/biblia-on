@@ -40,6 +40,29 @@ export default defineConfig({
       }
     })
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+            return 'vendor-react';
+          }
+          if (id.includes('node_modules/lucide-react')) {
+            return 'vendor-icons';
+          }
+          if (id.includes('node_modules/dexie')) {
+            return 'vendor-dexie';
+          }
+          if (id.includes('src/data/biblicalPersonasData')) {
+            return 'data-personas';
+          }
+          if (id.includes('src/data/charactersData')) {
+            return 'data-characters';
+          }
+        }
+      }
+    }
+  },
   server: {
     port: 3000,
     open: false

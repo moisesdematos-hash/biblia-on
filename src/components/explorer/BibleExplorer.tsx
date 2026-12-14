@@ -18,7 +18,9 @@ import {
   Sparkles,
   Paintbrush,
   Layers,
-  Palette
+  Palette,
+  PanelLeftClose,
+  PanelLeftOpen
 } from 'lucide-react';
 import { BIBLE_BOOKS, BIBLE_DIVISIONS } from '../../data/bibleBooks';
 import {
@@ -87,6 +89,7 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
   });
   const [translationVersionTick, setTranslationVersionTick] = useState(0);
   const [isBibleLoaded, setIsBibleLoaded] = useState<boolean>(() => isFullBibleLoaded());
+  const [isFocusMode, setIsFocusMode] = useState(false);
 
   useEffect(() => {
     if (!isBibleLoaded) {
@@ -222,7 +225,8 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Barra de Seleção de Livro e Capítulo */}
       <div className="grid grid-cols-1 lg:grid-cols-4 lg:items-start gap-8">
-        {/* Coluna Esquerda: Seletor de Livros (fixa ao rolar no ecrã grande) */}
+        {/* Coluna Esquerda: Seletor de Livros (oculta no Modo Leitura Focada) */}
+        {!isFocusMode && (
         <div className="lg:col-span-1 lg:sticky lg:top-20 bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col h-[520px] lg:h-[calc(100vh-6.5rem)]">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
@@ -295,9 +299,10 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
             })}
           </div>
         </div>
+        )}
 
         {/* Coluna Direita: Leitor Bíblico com Capítulos e Versículos (rolagem independente) */}
-        <div className="lg:col-span-3 lg:h-[calc(100vh-6.5rem)] bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col overflow-hidden">
+        <div className={`${isFocusMode ? 'lg:col-span-4' : 'lg:col-span-3'} lg:h-[calc(100vh-6.5rem)] bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col overflow-hidden`}>
           <div className="flex-1 flex flex-col min-h-0">
             {/* Cabeçalho do Livro */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-5 mb-6 gap-4">
@@ -316,6 +321,17 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
 
               {/* Controles de Tradução, Áudio, Velocidade e Navegação de Capítulo */}
               <div className="flex flex-wrap items-center gap-2">
+                {/* Modo Leitura Focada */}
+                <button
+                  type="button"
+                  onClick={() => setIsFocusMode(prev => !prev)}
+                  className="hidden lg:inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:text-[#D4AF37] text-[11px] font-semibold cursor-pointer"
+                  title={isFocusMode ? 'Mostrar lista dos 66 livros' : 'Ocultar lista lateral (Modo Leitura Focada)'}
+                >
+                  {isFocusMode ? <PanelLeftOpen className="w-3.5 h-3.5 text-[#D4AF37]" /> : <PanelLeftClose className="w-3.5 h-3.5 text-[#D4AF37]" />}
+                  <span>{isFocusMode ? 'Mostrar Livros' : 'Leitura Focada'}</span>
+                </button>
+
                 {/* Seletor Dinâmico de Tradução (extensível automaticamente a futuras versões) */}
                 <select
                   value={activeTranslation}
