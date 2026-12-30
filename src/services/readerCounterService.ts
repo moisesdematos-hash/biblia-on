@@ -244,19 +244,34 @@ class ReaderCounterService {
     }
   }
 
-  public async recordGlobalVisitOncePerSession(): Promise<void> {
-    if (typeof window === 'undefined' || typeof fetch !== 'function') return;
+  public async recordGlobalVisitOncePerSession(): Promise<{
+    globalTotal: number | null;
+    globalToday: number | null;
+  }> {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') {
+      return { globalTotal: null, globalToday: null };
+    }
     const sessionMarkedKey = 'biblia_on_global_visit_sent_v1';
-    if (sessionStorage.getItem(sessionMarkedKey)) return;
+    if (sessionStorage.getItem(sessionMarkedKey)) {
+      return this.fetchGlobalStats();
+    }
 
     try {
       sessionStorage.setItem(sessionMarkedKey, '1');
       const todayKey = `daily-${new Date().toISOString().split('T')[0]}`;
-      await Promise.allSettled([
+      const [totalRes, todayRes] = await Promise.all([
         fetch('https://api.counterapi.dev/v1/biblia-on-app/total-visits/up'),
         fetch(`https://api.counterapi.dev/v1/biblia-on-app/${todayKey}/up`)
       ]);
-    } catch {}
+      const totalData = totalRes.ok ? await totalRes.json() : null;
+      const todayData = todayRes.ok ? await todayRes.json() : null;
+      return {
+        globalTotal: typeof totalData?.count === 'number' ? totalData.count : null,
+        globalToday: typeof todayData?.count === 'number' ? todayData.count : null
+      };
+    } catch {
+      return { globalTotal: null, globalToday: null };
+    }
   }
 
   public async fetchGlobalStats(): Promise<{

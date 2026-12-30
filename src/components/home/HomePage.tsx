@@ -15,7 +15,7 @@ import {
   X
 } from 'lucide-react';
 import type { ActiveTab } from '../layout/Navbar';
-import { readerCounterService, type ReaderStats } from '../../services/readerCounterService';
+import { readerCounterService } from '../../services/readerCounterService';
 import { pwaService, type PWAState } from '../../services/pwaService';
 import { LegalModal, type LegalTab } from '../legal/LegalModal';
 import {
@@ -39,7 +39,10 @@ type CharacterCategory =
   | 'todas';
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const [readerStats, setReaderStats] = useState<ReaderStats>(() => readerCounterService.getStats());
+  const [globalStats, setGlobalStats] = useState<{
+    globalTotal: number | null;
+    globalToday: number | null;
+  }>({ globalTotal: null, globalToday: null });
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState<LegalTab>('termos');
   const [pwaState, setPwaState] = useState<PWAState>(() => pwaService.getState());
@@ -51,15 +54,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [showAllInCategory, setShowAllInCategory] = useState(false);
 
   useEffect(() => {
-    const unsubscribe = readerCounterService.subscribe((stats) => {
-      setReaderStats(stats);
+    readerCounterService.recordGlobalVisitOncePerSession().then((stats) => {
+      setGlobalStats(stats);
     });
     const unsubPwa = pwaService.subscribe((state) => {
       setPwaState(state);
     });
 
     return () => {
-      unsubscribe();
       unsubPwa();
     };
   }, []);
@@ -264,7 +266,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div
             className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold backdrop-blur-sm shadow-sm"
-            title="Contador anónimo em tempo real de pessoas conectadas"
+            title="Contador global real de acessos em todos os dispositivos"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -272,9 +274,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </span>
             <Users className="w-3.5 h-3.5 text-emerald-500" />
             <span>
-              {readerStats.onlineNow}{' '}
-              {readerStats.onlineNow === 1 ? 'Pessoa Online Agora' : 'Pessoas Online Agora'} •{' '}
-              {readerStats.totalReaders.toLocaleString()} Leitores
+              {globalStats.globalTotal !== null
+                ? `${(globalStats.globalToday ?? 0).toLocaleString()} Acessos Hoje • ${globalStats.globalTotal.toLocaleString()} Visitas Globais`
+                : 'Comunidade Global • Estudo Bíblico Gratuito'}
             </span>
           </div>
         </div>
