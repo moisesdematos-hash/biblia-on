@@ -96,14 +96,15 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  const handleNavigate = (tab: ActiveTab, context?: any) => {
-    if (tab === 'explorer' && context) {
+  const handleNavigate = (tab: ActiveTab | string, context?: any) => {
+    const targetTab = tab as ActiveTab;
+    if (targetTab === 'explorer' && context) {
       setExplorerTarget(context);
     }
-    if (tab === 'personas' && context?.personaId) {
+    if (targetTab === 'personas' && context?.personaId) {
       setSelectedPersonaTarget(context.personaId);
     }
-    setActiveTab(tab);
+    setActiveTab(targetTab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

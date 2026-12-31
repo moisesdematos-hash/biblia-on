@@ -486,7 +486,7 @@ export interface BibleTranslationMeta {
 }
 
 const translationCaches: Record<string, Record<string, string[][]>> = {};
-const translationLoadPromises: Record<string, Promise<boolean>> = {};
+const translationLoadPromises: Record<string, Promise<boolean> | undefined> = {};
 
 export function formatVerseTextAsARC(verse: BibleVerse): string {
   return verse.text
@@ -556,9 +556,10 @@ export async function ensureTranslationLoaded(translationId: string): Promise<bo
   if (!meta?.dataUrl) return true;
   if (translationCaches[translationId]) return true;
   if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
-  if (translationLoadPromises[translationId]) return translationLoadPromises[translationId];
+  const existingPromise = translationLoadPromises[translationId];
+  if (existingPromise !== undefined) return existingPromise;
 
-  translationLoadPromises[translationId] = fetch(meta.dataUrl)
+  const loadPromise = fetch(meta.dataUrl)
     .then(async (res) => {
       if (!res.ok) {
         delete translationLoadPromises[translationId];
@@ -573,7 +574,8 @@ export async function ensureTranslationLoaded(translationId: string): Promise<bo
       return false;
     });
 
-  return translationLoadPromises[translationId];
+  translationLoadPromises[translationId] = loadPromise;
+  return loadPromise;
 }
 
 export function applyTranslationToVerses(

@@ -176,25 +176,26 @@ function buildBookQuestion(seen: Set<string>): InfiniteQuizQuestion | null {
     }
 
     const authId = `book_author_${book.id}`;
-    if (!seen.has(authId) && book.author && !book.author.includes('outros')) {
+    const bookAuthor = book.author;
+    if (!seen.has(authId) && bookAuthor && !bookAuthor.includes('outros')) {
       const otherAuthors = shuffleArray(
         Array.from(
           new Set(
-            BIBLE_BOOKS.filter(b => b.author && b.author !== book.author && !b.author.includes('outros')).map(
-              b => b.author
-            )
+            BIBLE_BOOKS
+              .map(b => b.author)
+              .filter((a): a is string => typeof a === 'string' && a.length > 0 && a !== bookAuthor && !a.includes('outros'))
           )
         )
       ).slice(0, 3);
       if (otherAuthors.length === 3) {
-        const opts = shuffleArray([book.author, ...otherAuthors]);
+        const opts = shuffleArray([bookAuthor, ...otherAuthors]);
         candidates.push({
           id: authId,
           categoryLabel: '✍️ Autoria Bíblica',
           question: `Quem foi usado por Deus para escrever o livro de ${book.name} (${book.writtenPeriod})?`,
           options: opts,
-          correctIndex: opts.indexOf(book.author),
-          explanation: `${book.name} foi escrito por ${book.author} por volta de ${book.writtenPeriod}.`,
+          correctIndex: opts.indexOf(bookAuthor),
+          explanation: `${book.name} foi escrito por ${bookAuthor} por volta de ${book.writtenPeriod}.`,
           scriptureRef: `${book.name} 1:1`
         });
       }
@@ -565,27 +566,28 @@ function buildHardBookPeriodQuestion(seen: Set<string>): InfiniteQuizQuestion | 
 
   for (const book of BIBLE_BOOKS) {
     const periodId = `hard_book_period_${book.id}`;
-    if (!seen.has(periodId) && book.writtenPeriod) {
+    const bookPeriod = book.writtenPeriod;
+    if (!seen.has(periodId) && bookPeriod) {
       const otherPeriods = shuffleArray(
         Array.from(
           new Set(
-            BIBLE_BOOKS.filter(b => b.writtenPeriod && b.writtenPeriod !== book.writtenPeriod).map(
-              b => b.writtenPeriod
-            )
+            BIBLE_BOOKS
+              .map(b => b.writtenPeriod)
+              .filter((p): p is string => Boolean(p) && p !== bookPeriod)
           )
         )
       ).slice(0, 3);
 
       if (otherPeriods.length === 3) {
-        const opts = shuffleArray([book.writtenPeriod, ...otherPeriods]);
+        const opts = shuffleArray([bookPeriod, ...otherPeriods]);
         candidates.push({
           id: periodId,
           categoryLabel: '🔥 Cronologia Canónica',
           difficulty: 'dificil',
           question: `Em que período aproximado foi escrito o livro bíblico de ${book.name}?`,
           options: opts,
-          correctIndex: opts.indexOf(book.writtenPeriod),
-          explanation: `${book.name} foi escrito por ${book.author} por volta de ${book.writtenPeriod}.`,
+          correctIndex: opts.indexOf(bookPeriod),
+          explanation: `${book.name} foi escrito por ${book.author} por volta de ${bookPeriod}.`,
           scriptureRef: `${book.name} 1:1`
         });
       }
