@@ -344,6 +344,39 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
                 </div>
               )}
             </div>
+
+            {/* Navegação Anterior / Avançar entre Julgamentos */}
+            {(() => {
+              const idx = BIBLICAL_TRIALS.findIndex(t => t.id === selectedTrial.id);
+              return (
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="button"
+                    disabled={idx <= 0}
+                    onClick={() => {
+                      setSelectedTrial(BIBLICAL_TRIALS[idx - 1]);
+                      setAskedQuestions({});
+                      setSelectedVerdictId(null);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-35 cursor-pointer"
+                  >
+                    ← Julgamento Anterior
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx >= BIBLICAL_TRIALS.length - 1}
+                    onClick={() => {
+                      setSelectedTrial(BIBLICAL_TRIALS[idx + 1]);
+                      setAskedQuestions({});
+                      setSelectedVerdictId(null);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-[#1E3E62] hover:bg-[#28507d] text-[#D4AF37] text-xs font-bold disabled:opacity-35 cursor-pointer"
+                  >
+                    Próximo Julgamento →
+                  </button>
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
@@ -471,6 +504,31 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
                 })}
               </div>
             </div>
+
+            {/* Navegação Anterior / Avançar entre Anos */}
+            {(() => {
+              const idx = YEAR_CHRONICLES.findIndex(y => y.id === selectedYear.id);
+              return (
+                <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
+                  <button
+                    type="button"
+                    disabled={idx <= 0}
+                    onClick={() => setSelectedYear(YEAR_CHRONICLES[idx - 1])}
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-35 cursor-pointer"
+                  >
+                    ← Edição Anterior
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx >= YEAR_CHRONICLES.length - 1}
+                    onClick={() => setSelectedYear(YEAR_CHRONICLES[idx + 1])}
+                    className="px-3.5 py-2 rounded-xl bg-[#1E3E62] hover:bg-[#28507d] text-[#D4AF37] text-xs font-bold disabled:opacity-35 cursor-pointer"
+                  >
+                    Próxima Edição →
+                  </button>
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
@@ -595,6 +653,37 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
                 </div>
               </div>
             </div>
+
+            {/* Navegação Anterior / Avançar entre Cenários */}
+            {(() => {
+              const idx = WHAT_IF_SCENARIOS.findIndex(s => s.id === selectedScenario.id);
+              return (
+                <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
+                  <button
+                    type="button"
+                    disabled={idx <= 0}
+                    onClick={() => {
+                      setSelectedScenario(WHAT_IF_SCENARIOS[idx - 1]);
+                      setShowAlternativeChain(true);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-35 cursor-pointer"
+                  >
+                    ← Cenário Anterior
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx >= WHAT_IF_SCENARIOS.length - 1}
+                    onClick={() => {
+                      setSelectedScenario(WHAT_IF_SCENARIOS[idx + 1]);
+                      setShowAlternativeChain(true);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-[#1E3E62] hover:bg-[#28507d] text-[#D4AF37] text-xs font-bold disabled:opacity-35 cursor-pointer"
+                  >
+                    Próximo Cenário →
+                  </button>
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
