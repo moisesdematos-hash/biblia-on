@@ -86,15 +86,19 @@ export const AdminPanel: React.FC = () => {
 
   // Contador Global de Acessos
   const [globalUsage, setGlobalUsage] = useState<{
+    onlineNow: number | null;
+    uniqueReaders: number | null;
     globalTotal: number | null;
     globalToday: number | null;
     loading: boolean;
-  }>({ globalTotal: null, globalToday: null, loading: false });
+  }>({ onlineNow: null, uniqueReaders: null, globalTotal: null, globalToday: null, loading: false });
 
   const refreshGlobalUsage = async () => {
     setGlobalUsage(prev => ({ ...prev, loading: true }));
     const res = await readerCounterService.fetchGlobalStats();
     setGlobalUsage({
+      onlineNow: res.onlineNow,
+      uniqueReaders: res.uniqueReaders,
       globalTotal: res.globalTotal,
       globalToday: res.globalToday,
       loading: false
@@ -383,6 +387,28 @@ export const AdminPanel: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              <div className="px-4 py-2 rounded-xl bg-[#0B192C] border border-emerald-500/40 text-center">
+                <div className="text-[10px] font-bold uppercase text-emerald-400">Online Agora</div>
+                <div className="text-lg font-extrabold font-title text-emerald-400">
+                  {globalUsage.loading
+                    ? '...'
+                    : globalUsage.onlineNow !== null
+                      ? globalUsage.onlineNow.toLocaleString()
+                      : summary.onlineNow}
+                </div>
+              </div>
+
+              <div className="px-4 py-2 rounded-xl bg-[#0B192C] border border-sky-500/40 text-center">
+                <div className="text-[10px] font-bold uppercase text-sky-400">Leitores Diferentes</div>
+                <div className="text-lg font-extrabold font-title text-sky-400">
+                  {globalUsage.loading
+                    ? '...'
+                    : globalUsage.uniqueReaders !== null
+                      ? globalUsage.uniqueReaders.toLocaleString()
+                      : '—'}
+                </div>
+              </div>
+
               <div className="px-4 py-2 rounded-xl bg-[#0B192C] border border-[#D4AF37]/40 text-center">
                 <div className="text-[10px] font-bold uppercase text-slate-400">Visitas Totais</div>
                 <div className="text-lg font-extrabold font-title text-[#D4AF37]">

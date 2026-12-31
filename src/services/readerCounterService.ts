@@ -9,6 +9,13 @@ export interface ReaderStats {
   lastUpdated: number;
 }
 
+export interface GlobalPresenceStats {
+  onlineNow: number | null;
+  uniqueReaders: number | null;
+  globalTotal: number | null;
+  globalToday: number | null;
+}
+
 interface ActiveSessionEntry {
   id: string;
   lastPing: number;
@@ -244,57 +251,128 @@ class ReaderCounterService {
     }
   }
 
-  public async recordGlobalVisitOncePerSession(): Promise<{
-    globalTotal: number | null;
-    globalToday: number | null;
-  }> {
-    if (typeof window === 'undefined' || typeof fetch !== 'function') {
-      return { globalTotal: null, globalToday: null };
+  private getOrCreateReaderId(): { readerId: string; isNewReader: boolean } {
+    if (typeof window === 'undefined') {
+      return { readerId: 'server_reader', isNewReader: false };
     }
-    const sessionMarkedKey = 'biblia_on_global_visit_sent_v1';
-    if (sessionStorage.getItem(sessionMarkedKey)) {
-      return this.fetchGlobalStats();
+    const key = 'biblia_on_unique_reader_id_v1';
+    let existing = localStorage.getItem(key);
+    if (existing) {
+      return { readerId: existing, isNewReader: false };
+    }
+    existing = `rdr_${Date.now()}_${Math.random().toString(36).substring(2, 10)}`;
+    try {
+      localStorage.setItem(key, existing);
+    } catch {}
+    return { readerId: existing, isNewReader: true };
+  }
+
+  public async syncGlobalPresence(leaving = false): Promise<GlobalPresenceStats> {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') {
+      return { onlineNow: null, uniqueReaders: null, globalTotal: null, globalToday: null };
     }
 
+    const { readerId, isNewReader } = this.getOrCreateReaderId();
+    const sessionMarkedKey = 'biblia_on_global_visit_sent_v2';
+    const isNewSession = !leaving && !sessionStorage.getItem(sessionMarkedKey);
+    if (isNewSession) {
+      try {
+        sessionStorage.setItem(sessionMarkedKey, '1');
+      } catch {}
+    }
+
+    // 1. Tenta o endpoint serverless /api/presence na Vercel (Online Agora + Leitores Diferentes)
     try {
-      sessionStorage.setItem(sessionMarkedKey, '1');
+      const res = await fetch('/api/presence', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ readerId, isNewReader, isNewSession, leaving }),
+        keepalive: leaving
+      });
+      if (res.ok) {
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = await res.json();
+          if (typeof data?.onlineNow === 'number') {
+            return {
+              onlineNow: data.onlineNow,
+              uniqueReaders: typeof data.uniqueReaders === 'number' ? data.uniqueReaders : null,
+              globalTotal: typeof data.totalVisits === 'number' ? data.totalVisits : null,
+              globalToday: typeof data.visitsToday === 'number' ? data.visitsToday : null
+            };
+          }
+        }
+      }
+    } catch {}
+
+    // 2. Fallback direto (ex.: localhost) usando Abacus Counter API
+    try {
       const todayKey = `daily-${new Date().toISOString().split('T')[0]}`;
-      const [totalRes, todayRes] = await Promise.all([
-        fetch('https://api.counterapi.dev/v1/biblia-on-app/total-visits/up'),
-        fetch(`https://api.counterapi.dev/v1/biblia-on-app/${todayKey}/up`)
+      const [uRes, tRes, dRes] = await Promise.all([
+        fetch(`https://abacus.jasoncameron.dev/${isNewReader ? 'hit' : 'get'}/biblia-on-app/unique-readers`),
+        fetch(`https://abacus.jasoncameron.dev/${isNewSession ? 'hit' : 'get'}/biblia-on-app/total-visits`),
+        fetch(`https://abacus.jasoncameron.dev/${isNewSession ? 'hit' : 'get'}/biblia-on-app/${todayKey}`)
       ]);
-      const totalData = totalRes.ok ? await totalRes.json() : null;
-      const todayData = todayRes.ok ? await todayRes.json() : null;
+      const uData = uRes.ok ? await uRes.json() : null;
+      const tData = tRes.ok ? await tRes.json() : null;
+      const dData = dRes.ok ? await dRes.json() : null;
+
       return {
-        globalTotal: typeof totalData?.count === 'number' ? totalData.count : null,
-        globalToday: typeof todayData?.count === 'number' ? todayData.count : null
+        onlineNow: this.getStats().onlineNow,
+        uniqueReaders: typeof uData?.value === 'number' ? uData.value : null,
+        globalTotal: typeof tData?.value === 'number' ? tData.value : null,
+        globalToday: typeof dData?.value === 'number' ? dData.value : null
       };
     } catch {
-      return { globalTotal: null, globalToday: null };
+      return {
+        onlineNow: this.getStats().onlineNow,
+        uniqueReaders: null,
+        globalTotal: null,
+        globalToday: null
+      };
     }
   }
 
-  public async fetchGlobalStats(): Promise<{
-    globalTotal: number | null;
-    globalToday: number | null;
-  }> {
+  public async recordGlobalVisitOncePerSession(): Promise<GlobalPresenceStats> {
+    return this.syncGlobalPresence(false);
+  }
+
+  public async fetchGlobalStats(): Promise<GlobalPresenceStats> {
     if (typeof window === 'undefined' || typeof fetch !== 'function') {
-      return { globalTotal: null, globalToday: null };
+      return { onlineNow: null, uniqueReaders: null, globalTotal: null, globalToday: null };
     }
-    const todayKey = `daily-${new Date().toISOString().split('T')[0]}`;
+    const { readerId } = this.getOrCreateReaderId();
     try {
-      const [totalRes, todayRes] = await Promise.all([
-        fetch('https://api.counterapi.dev/v1/biblia-on-app/total-visits'),
-        fetch(`https://api.counterapi.dev/v1/biblia-on-app/${todayKey}`)
+      const res = await fetch(`/api/presence?readerId=${encodeURIComponent(readerId)}`);
+      if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
+        const data = await res.json();
+        return {
+          onlineNow: typeof data?.onlineNow === 'number' ? data.onlineNow : null,
+          uniqueReaders: typeof data?.uniqueReaders === 'number' ? data.uniqueReaders : null,
+          globalTotal: typeof data?.totalVisits === 'number' ? data.totalVisits : null,
+          globalToday: typeof data?.visitsToday === 'number' ? data.visitsToday : null
+        };
+      }
+    } catch {}
+
+    try {
+      const todayKey = `daily-${new Date().toISOString().split('T')[0]}`;
+      const [uRes, tRes, dRes] = await Promise.all([
+        fetch('https://abacus.jasoncameron.dev/get/biblia-on-app/unique-readers'),
+        fetch('https://abacus.jasoncameron.dev/get/biblia-on-app/total-visits'),
+        fetch(`https://abacus.jasoncameron.dev/get/biblia-on-app/${todayKey}`)
       ]);
-      const totalData = totalRes.ok ? await totalRes.json() : null;
-      const todayData = todayRes.ok ? await todayRes.json() : null;
+      const uData = uRes.ok ? await uRes.json() : null;
+      const tData = tRes.ok ? await tRes.json() : null;
+      const dData = dRes.ok ? await dRes.json() : null;
       return {
-        globalTotal: typeof totalData?.count === 'number' ? totalData.count : null,
-        globalToday: typeof todayData?.count === 'number' ? todayData.count : null
+        onlineNow: this.getStats().onlineNow,
+        uniqueReaders: typeof uData?.value === 'number' ? uData.value : null,
+        globalTotal: typeof tData?.value === 'number' ? tData.value : null,
+        globalToday: typeof dData?.value === 'number' ? dData.value : null
       };
     } catch {
-      return { globalTotal: null, globalToday: null };
+      return { onlineNow: null, uniqueReaders: null, globalTotal: null, globalToday: null };
     }
   }
 

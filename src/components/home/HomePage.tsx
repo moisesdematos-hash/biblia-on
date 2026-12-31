@@ -15,7 +15,7 @@ import {
   X
 } from 'lucide-react';
 import type { ActiveTab } from '../layout/Navbar';
-import { readerCounterService } from '../../services/readerCounterService';
+import { readerCounterService, type GlobalPresenceStats } from '../../services/readerCounterService';
 import { pwaService, type PWAState } from '../../services/pwaService';
 import { LegalModal, type LegalTab } from '../legal/LegalModal';
 import {
@@ -39,10 +39,12 @@ type CharacterCategory =
   | 'todas';
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const [globalStats, setGlobalStats] = useState<{
-    globalTotal: number | null;
-    globalToday: number | null;
-  }>({ globalTotal: null, globalToday: null });
+  const [globalStats, setGlobalStats] = useState<GlobalPresenceStats>({
+    onlineNow: null,
+    uniqueReaders: null,
+    globalTotal: null,
+    globalToday: null
+  });
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState<LegalTab>('termos');
   const [pwaState, setPwaState] = useState<PWAState>(() => pwaService.getState());
@@ -54,14 +56,28 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [showAllInCategory, setShowAllInCategory] = useState(false);
 
   useEffect(() => {
-    readerCounterService.recordGlobalVisitOncePerSession().then((stats) => {
-      setGlobalStats(stats);
-    });
+    let active = true;
+    const syncNow = () => {
+      readerCounterService.syncGlobalPresence(false).then((stats) => {
+        if (active) setGlobalStats(stats);
+      });
+    };
+
+    syncNow();
+    const timer = setInterval(syncNow, 25000);
     const unsubPwa = pwaService.subscribe((state) => {
       setPwaState(state);
     });
 
+    const handleLeave = () => {
+      readerCounterService.syncGlobalPresence(true);
+    };
+    window.addEventListener('pagehide', handleLeave);
+
     return () => {
+      active = false;
+      clearInterval(timer);
+      window.removeEventListener('pagehide', handleLeave);
       unsubPwa();
     };
   }, []);
@@ -274,8 +290,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </span>
             <Users className="w-3.5 h-3.5 text-emerald-500" />
             <span>
-              {globalStats.globalTotal !== null
-                ? `${(globalStats.globalToday ?? 0).toLocaleString()} Acessos Hoje • ${globalStats.globalTotal.toLocaleString()} Visitas Globais`
+              {globalStats.onlineNow !== null || globalStats.uniqueReaders !== null
+                ? `${(globalStats.onlineNow ?? 1).toLocaleString()} Online Agora • ${
+                    globalStats.uniqueReaders !== null
+                      ? `${globalStats.uniqueReaders.toLocaleString()} Leitores Diferentes`
+                      : `${(globalStats.globalTotal ?? 0).toLocaleString()} Visitas`
+                  }`
                 : 'Comunidade Global • Estudo Bíblico Gratuito'}
             </span>
           </div>
