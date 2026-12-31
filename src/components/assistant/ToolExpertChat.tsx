@@ -5,7 +5,7 @@ import {
   ChevronRight, ArrowRight, RefreshCw, Minimize2, Maximize2, 
   BookOpen, Users, Key, ShieldCheck, Tv, Download, Brain, 
   GitBranch, MapPin, Columns, Languages, HelpCircle, Zap, Trash2,
-  Landmark, Infinity as InfinityIcon
+  Landmark, Infinity as InfinityIcon, Scale
 } from 'lucide-react';
 import { toolExpertService, type ToolAction, type ToolExpertResponse } from '../../services/toolExpertService';
 import { speechService } from '../../services/speechService';
@@ -43,7 +43,8 @@ const ACTION_ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
   Languages: Languages,
   Columns: Columns,
   Landmark: Landmark,
-  Infinity: InfinityIcon
+  Infinity: InfinityIcon,
+  Scale: Scale
 };
 
 export const ToolExpertChat: React.FC<ToolExpertChatProps> = ({
@@ -56,18 +57,19 @@ export const ToolExpertChat: React.FC<ToolExpertChatProps> = ({
     {
       id: 'welcome_expert',
       sender: 'assistant',
-      text: `Olá! Sou o **Especialista do BIBLIA ON**, atualizado com toda a composição atual da plataforma.\n\nPosso guiar-te pela **Bíblia (66 Livros com troca automática de versões)**, pelas **115+ Figuras Bíblicas** (com proteção cronológica), pelos **Historiadores & Concílio de Niceia (325 EC)**, pelos **Desafios Infinitos / Quiz Difícil / Gerador de Jogos** e pelo **Contador Global no Painel Admin**.\n\nComo posso ajudar-te hoje?`,
+      text: `Olá! Sou o **Especialista do BIBLIA ON**, atualizado com toda a composição atual da plataforma.\n\nPosso guiar-te pela **Bíblia (66 Livros com Áudio Contínuo e troca automática TNM/NBV/ARC/NVI)**, pelas **197 Figuras Bíblicas** (com história narrada e proteção cronológica), pelo **Laboratório Vivo** (Tribunal Bíblico, Edição do Ano, Simulador "E Se...?" e Jornadas Bíblicas), pelos **Historiadores & Concílio de Niceia (325 EC)**, pela **Ofensiva Diária**, pelos **Desafios Infinitos** e pelos **Cartões WhatsApp 1-Clique**.\n\nComo posso ajudar-te hoje?`,
       actions: [
+        { label: 'Laboratório Vivo', tab: 'lab', icon: 'Scale' },
+        { label: 'Jesus & Figuras (197)', tab: 'personas', icon: 'Tv' },
         { label: 'Bíblia (66 Livros)', tab: 'explorer', icon: 'BookOpen' },
         { label: 'Historiadores & Niceia', tab: 'historians', icon: 'Landmark' },
-        { label: 'Desafios Infinitos', tab: 'quizzes', icon: 'Infinity' },
-        { label: 'Jesus & Figuras Bíblicas', tab: 'personas', icon: 'Tv' }
+        { label: 'Desafios Infinitos', tab: 'quizzes', icon: 'Infinity' }
       ],
       suggestedFollowUps: [
-        'Como funciona o Quiz Difícil e o botão Gerar Novo Jogo?',
+        'O que posso fazer no Laboratório Vivo (Tribunal, Edição do Ano, E Se, Jornadas)?',
+        'Como funciona a Ofensiva Diária, o Áudio Contínuo e os Cartões WhatsApp?',
         'Como conversar com Josefo e os protagonistas de Niceia?',
-        'Como alternar versões na Bíblia (TNM, NBV, ARC, NVI)?',
-        'Onde vejo o Contador Global de acessos no Painel Admin?'
+        'Como funciona o Quiz Difícil e o botão Gerar Novo Jogo?'
       ],
       timestamp: Date.now()
     }

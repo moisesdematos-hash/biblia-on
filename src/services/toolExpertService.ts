@@ -179,7 +179,7 @@ const FEATURE_KNOWLEDGE_BASE: FeatureTopic[] = [
   {
     keywords: ['offline', 'pwa', 'instalar', 'celular', 'telemóvel', 'computador', 'sem internet', 'rede', 'service worker', 'cache', 'indexeddb'],
     title: 'Sistema PWA e Funcionamento 100% Offline',
-    answer: `O BIBLIA ON foi desenhado com arquitetura **Offline-First** via Progressive Web App (PWA):\n\n• **Instalação Direta:** Pode ser instalado no telemóvel (Android / iOS) ou no computador (Chrome / Edge) como um aplicativo nativo.\n• **Sem Dependência de Internet:** Uma vez aberto, os 66 livros da Bíblia, as 94 personagens, a enciclopédia, os mapas, o dicionário e o motor de respostas locais continuam 100% funcionais no meio do mar, no deserto ou em modo de voo.\n• **IndexedDB Seguro:** Todo o histórico de mensagens, notas e preferências é armazenado localmente no dispositivo do usuário com total privacidade.`,
+    answer: `O BIBLIA ON foi desenhado com arquitetura **Offline-First** via Progressive Web App (PWA):\n\n• **Instalação Direta:** Pode ser instalado no telemóvel (Android / iOS) ou no computador (Chrome / Edge) como um aplicativo nativo.\n• **Sem Dependência de Internet:** Uma vez aberto, os 66 livros da Bíblia, os 197 personagens, a enciclopédia, o Laboratório Vivo, os mapas, o dicionário e o motor de respostas locais continuam 100% funcionais no meio do mar, no deserto ou em modo de voo.\n• **IndexedDB Seguro:** Todo o histórico de mensagens, notas e preferências é armazenado localmente no dispositivo do usuário com total privacidade.`,
     actions: [
       { label: 'Ver Status Offline no Admin', tab: 'admin', icon: 'Download', description: 'Conferir status do Service Worker e do cache' }
     ],
@@ -203,6 +203,35 @@ const FEATURE_KNOWLEDGE_BASE: FeatureTopic[] = [
     suggestedFollowUps: [
       'Como usar a Árvore Genealógica?',
       'Como comparar duas versões bíblicas?'
+    ]
+  },
+
+  // 11. LABORATÓRIO VIVO (TRIBUNAL, EDIÇÃO DO ANO, SIMULADOR E SE, JORNADAS)
+  {
+    keywords: ['laboratório', 'laboratorio', 'tribunal', 'julgamento', 'veredicto', 'edição do ano', 'edicao do ano', 'simulador', 'e se', 'jornada', 'jornadas', 'rota', 'êxodo', 'impensável', 'impensavel'],
+    title: 'Laboratório Vivo: Tribunal, Edição do Ano, "E Se...?" & Jornadas',
+    answer: `O **Laboratório Vivo** reúne 4 experiências interativas exclusivas:\n\n• **⚖️ Tribunal Bíblico Interativo:** Interrogue testemunhas frente a frente (Jesus diante de Pilatos e Caifás, Nabote vs. Acabe, Salomão, Paulo diante de Agripa), examine as leis da época e dê o seu veredicto.\n• **🕰️ Edição Histórica do Ano:** Escolha um ano (1000 a.C., 740 a.C., 607 a.C., 539 a.C., 33 d.C., 56 d.C.) e veja governantes, profetas vivos, livros escritos e manchetes em sincronia.\n• **🧬 Simulador "E Se...?":** Teste decisões alternativas (Roboão, Jonas, Acaz, Zedequias, Ester) e compare com o registo bíblico real.\n• **🧭 Jornadas Bíblicas:** Percorra passo a passo as rotas do Êxodo, de Davi, de Paulo e da semana final de Jesus com leitura bíblica direta e entrevista dos protagonistas.`,
+    actions: [
+      { label: 'Abrir Laboratório Vivo', tab: 'lab', icon: 'Scale', description: 'Explorar Tribunal, Edição do Ano, Simulador E Se e Jornadas' }
+    ],
+    suggestedFollowUps: [
+      'Quais julgamentos posso explorar no Tribunal Bíblico?',
+      'Como funcionam as Jornadas Bíblicas passo a passo?'
+    ]
+  },
+
+  // 12. OFENSIVA DIÁRIA, ÁUDIO CONTÍNUO & CARTÕES WHATSAPP 1-CLIQUE
+  {
+    keywords: ['ofensiva', 'streak', 'missão', 'missao', 'diária', 'diaria', 'áudio contínuo', 'audio continuo', 'podcast', 'história', 'whatsapp', 'status', 'cartão', 'cartao', 'partilhar', 'compartilhar'],
+    title: 'Ofensiva Diária, Áudio Contínuo & Cartões WhatsApp (1 Clique)',
+    answer: `Recursos criados para tornar o estudo bíblico diário mais envolvente:\n\n• **🔥 Ofensiva Diária & Missão de Hoje (3 min):** Na página inicial, complete diariamente a leitura sugerida, 1 pergunta no Quiz e a conversa com o Personagem do Dia para manter o seu contador de dias seguidos.\n• **🎧 Áudio Contínuo & História Narrada:** Na Bíblia (66 Livros), ative **🎧 Contínuo** para avançar automaticamente para o capítulo seguinte ao terminar; nos personagens, clique em **História** para ouvir a biografia narrada.\n• **📲 Cartões WhatsApp / Status (1 Clique):** Gere imagens artísticas de versículos e partilhe diretamente para o WhatsApp ou Status com 1 clique.`,
+    actions: [
+      { label: 'Ver Missão de Hoje no Início', tab: 'home', icon: 'Sparkles' },
+      { label: 'Ouvir Bíblia em Modo Contínuo', tab: 'explorer', icon: 'BookOpen' }
+    ],
+    suggestedFollowUps: [
+      'Como funciona a Ofensiva Diária (Streak)?',
+      'Como ativar o Áudio Contínuo na Bíblia?'
     ]
   }
 ];
@@ -250,10 +279,10 @@ class ToolExpertService {
       answer: `Sou o **Guia Especialista do BIBLIA ON**, atualizado com toda a composição atual da plataforma!\n\n**Áreas que posso explicar detalhadamente:**\n• **Bíblia (66 Livros):** Todos os 1.189 capítulos e 31.105 versículos com troca automática entre **TNM, NBV, ARC e NVI**, coluna esquerda fixa e rolagem independente;\n• **Jesus & Figuras Bíblicas:** Diálogo individual com **197 personagens** (incluindo a nova expansão de +50 patriarcas, reis, juízes e profetas, além de César Augusto, Tibério, Pilatos, Herodes, Caifás, Balaão, Nabote, Mefibosete, Barzilai, Bartimeu e Onésimo) com proteção cronológica estrita;\n• **Historiadores & Niceia (325 EC):** Conversa com Josefo, Heródoto, Tácito, Fílon e Eusébio, obras clicáveis e sala de diálogo com todos os protagonistas do Concílio de Niceia;\n• **Laboratório Vivo (Novo!):** **Tribunal Bíblico Interativo** (interrogatório e veredicto), **Edição Histórica do Ano** (sincronia de reis, profetas e livros), **Simulador "E Se...?"** e **Jornadas Bíblicas** (rotas passo a passo);\n• **Ofensiva Diária, Áudio Contínuo & Cartões WhatsApp:** Missão diária de 3 minutos, leitura contínua entre capítulos, história narrada dos personagens e partilha em 1 clique;\n• **Desafios Infinitos & Jogos:** Quiz sem repetição (Misto, Normal e 🔥 Difícil), botão **✨ Gerar Novo Jogo** e 14 jogos no salão (incluindo Sequência dos Livros da Bíblia);\n• **Contador Ao Vivo & Painel Admin:** Contador em tempo real de leitores online agora e leitores diferentes, PWA offline e chaves de IA.`,
       actions: this.getDefaultActions(),
       suggestedFollowUps: [
-        'Como funciona o modo Quiz Difícil e o botão Gerar Novo Jogo?',
+        'Como funciona o Laboratório Vivo (Tribunal, Edição do Ano, E Se e Jornadas)?',
+        'Como funciona a Ofensiva Diária, o Áudio Contínuo e os Cartões WhatsApp?',
         'Como conversar com Josefo e os protagonistas de Niceia?',
-        'Como alternar versões na Bíblia (TNM, NBV, ARC, NVI)?',
-        'Onde vejo quantas pessoas usam o app (Contador Global)?'
+        'Como funciona o Quiz Difícil e o botão Gerar Novo Jogo?'
       ],
       source: 'offline_knowledge'
     };
@@ -406,19 +435,20 @@ ${baseContext ? `\nContexto auxiliar da ferramenta:\n${baseContext}` : ''}`;
 
   private getDefaultActions(): ToolAction[] {
     return [
+      { label: 'Laboratório Vivo', tab: 'lab', icon: 'Scale' },
+      { label: 'Jesus & Figuras (197)', tab: 'personas', icon: 'MessageSquare' },
       { label: 'Bíblia (66 Livros)', tab: 'explorer', icon: 'BookOpen' },
       { label: 'Historiadores & Niceia', tab: 'historians', icon: 'Landmark' },
-      { label: 'Desafios Infinitos', tab: 'quizzes', icon: 'Infinity' },
-      { label: 'Jesus & Figuras Bíblicas', tab: 'personas', icon: 'MessageSquare' }
+      { label: 'Desafios Infinitos', tab: 'quizzes', icon: 'Infinity' }
     ];
   }
 
   private getDefaultFollowUps(): string[] {
     return [
-      'Como funciona o Quiz Difícil e o botão Gerar Novo Jogo?',
+      'O que posso fazer no Laboratório Vivo (Tribunal, Edição do Ano, E Se, Jornadas)?',
+      'Como funciona a Ofensiva Diária, o Áudio Contínuo e os Cartões WhatsApp?',
       'Como conversar com Josefo e os protagonistas de Niceia?',
-      'Como alternar versões na Bíblia (TNM, NBV, ARC, NVI)?',
-      'Onde vejo o Contador Global de acessos no Painel Admin?'
+      'Como alternar versões na Bíblia (TNM, NBV, ARC, NVI)?'
     ];
   }
 }
