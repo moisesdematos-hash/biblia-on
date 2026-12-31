@@ -5,9 +5,10 @@ import {
   ChevronRight, ArrowRight, RefreshCw, Minimize2, Maximize2, 
   BookOpen, Users, Key, ShieldCheck, Tv, Download, Brain, 
   GitBranch, MapPin, Columns, Languages, HelpCircle, Zap, Trash2,
-  Landmark, Infinity as InfinityIcon, Scale
+  Landmark, Infinity as InfinityIcon, Scale, Minus
 } from 'lucide-react';
 import { toolExpertService, type ToolAction, type ToolExpertResponse } from '../../services/toolExpertService';
+import { aiModelLifecycleService } from '../../services/aiModelLifecycleService';
 import { speechService } from '../../services/speechService';
 import type { ActiveTab } from '../layout/Navbar';
 
@@ -248,42 +249,46 @@ export const ToolExpertChat: React.FC<ToolExpertChatProps> = ({
       className={`${
         isFloating
           ? `fixed bottom-5 right-5 z-50 w-[95vw] sm:w-[480px] shadow-2xl rounded-2xl border-2 border-[#D4AF37]/60 bg-[#0B192C] text-white flex flex-col transition-all duration-300 ${
-              isMinimized ? 'h-14 overflow-hidden' : 'h-[620px] max-h-[88vh]'
+              isMinimized ? 'h-auto overflow-hidden' : 'h-[620px] max-h-[88vh]'
             }`
-          : 'w-full max-w-5xl mx-auto p-4 sm:p-6 bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md flex flex-col h-[750px]'
+          : `w-full max-w-5xl mx-auto p-4 sm:p-6 bg-white dark:bg-[#0B192C] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md flex flex-col ${
+              isMinimized ? 'h-auto' : 'h-[750px]'
+            }`
       }`}
     >
       {/* Cabeçalho do Chat Especialista */}
-      <div className="p-3.5 sm:p-4 bg-gradient-to-r from-[#0B192C] via-[#1E3E62] to-[#0B192C] border-b border-[#D4AF37]/40 flex items-center justify-between rounded-t-2xl shrink-0">
-        <div className="flex items-center space-x-2.5">
-          <div className="p-2 rounded-xl bg-gradient-to-br from-[#D4AF37] to-amber-600 text-slate-950 shadow-md">
+      <div className="p-3 sm:p-4 bg-gradient-to-r from-[#0B192C] via-[#1E3E62] to-[#0B192C] border-b border-[#D4AF37]/40 flex items-center justify-between gap-2 rounded-t-2xl shrink-0">
+        <div className="flex items-center space-x-2.5 min-w-0">
+          <div className="p-2 rounded-xl bg-gradient-to-br from-[#D4AF37] to-amber-600 text-slate-950 shadow-md shrink-0">
             <Bot className="w-5 h-5 text-slate-950 fill-current" />
           </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <h2 className="font-title text-sm sm:text-base font-bold text-white tracking-wide">
+          <div className="min-w-0">
+            <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+              <h2 className="font-title text-sm sm:text-base font-bold text-white tracking-wide truncate">
                 Especialista do BIBLIA ON
               </h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold flex items-center space-x-1">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold flex items-center space-x-1 shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>IA Online: Groq Qwen 27B ⚡</span>
+                <span>IA: {aiModelLifecycleService.getActiveGroqModel()} ⚡</span>
               </span>
             </div>
-            <p className="text-[11px] text-slate-300">
-              Guia oficial em todas as funcionalidades, configurações e atalhos
-            </p>
+            {!isMinimized && (
+              <p className="text-[11px] text-slate-300 truncate">
+                Domínio bíblico (66 livros) e guia completo da plataforma
+              </p>
+            )}
           </div>
         </div>
 
-        <div className="flex items-center space-x-1">
-          {messages.length > 1 && (
+        <div className="flex items-center space-x-1.5 shrink-0">
+          {messages.length > 1 && !isMinimized && (
             <button
               onClick={() => {
                 speechService.stop();
                 setIsSpeakingId(null);
                 setMessages([messages[0]]);
               }}
-              className="p-1.5 text-rose-400 hover:text-rose-300 rounded-lg hover:bg-rose-500/15 transition-colors flex items-center space-x-1 text-xs cursor-pointer mr-1"
+              className="p-1.5 text-rose-400 hover:text-rose-300 rounded-lg hover:bg-rose-500/15 transition-colors flex items-center space-x-1 text-xs cursor-pointer"
               title="Apagar mensagens e reiniciar conversa"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -291,21 +296,23 @@ export const ToolExpertChat: React.FC<ToolExpertChatProps> = ({
             </button>
           )}
 
-          {isFloating && (
-            <button
-              onClick={() => setIsMinimized(!isMinimized)}
-              className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
-              title={isMinimized ? 'Expandir janela' : 'Minimizar janela'}
-            >
-              {isMinimized ? <Maximize2 className="w-4 h-4" /> : <Minimize2 className="w-4 h-4" />}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setIsMinimized(!isMinimized)}
+            className="p-1.5 rounded-lg bg-white/10 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/40 transition-colors cursor-pointer"
+            title={isMinimized ? 'Expandir assistente' : 'Minimizar assistente'}
+            aria-label={isMinimized ? 'Expandir assistente' : 'Minimizar assistente'}
+          >
+            {isMinimized ? <Maximize2 className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
+          </button>
 
           {isFloating && onClose && (
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-lg bg-white/10 hover:bg-rose-500/25 text-slate-200 hover:text-rose-300 border border-slate-600/60 transition-colors cursor-pointer"
               title="Fechar chat especialista"
+              aria-label="Fechar assistente"
             >
               <X className="w-4 h-4" />
             </button>
