@@ -66,3 +66,50 @@
 .tv-ticker-paused {
   animation-play-state: paused !important;
 }
+
+/* Pirueta 3D periódica e chamativa do Assistente BIBLIA ON */
+@keyframes assistantPirouette {
+  0%, 72% {
+    transform: translateY(0) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+  78% {
+    transform: translateY(-7px) rotateY(180deg) rotateZ(-8deg) scale(1.1);
+  }
+  84% {
+    transform: translateY(-10px) rotateY(360deg) rotateZ(6deg) scale(1.12);
+  }
+  90% {
+    transform: translateY(-3px) rotateY(360deg) rotateZ(-3deg) scale(1.04);
+  }
+  95%, 100% {
+    transform: translateY(0) rotateY(360deg) rotateZ(0deg) scale(1);
+  }
+}
+
+@keyframes assistantCuriosityPeek {
+  0%, 15% {
+    opacity: 0;
+    transform: translateX(12px) scale(0.92);
+  }
+  22%, 62% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: translateX(8px) scale(0.95);
+  }
+}
+
+.assistant-pirouette {
+  transform-style: preserve-3d;
+  animation: assistantPirouette 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.assistant-pirouette:hover {
+  animation-play-state: paused;
+}
+
+.assistant-curiosity-peek {
+  animation: assistantCuriosityPeek 9s ease-in-out infinite;
+}

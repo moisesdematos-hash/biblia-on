@@ -461,66 +461,52 @@ DIRETRIZES DE RESPOSTA:
 3. Mantenha um tom caloroso, educado e estruturado (use negrito e listas quando apropriado).
 ${baseContext ? `\nContexto auxiliar da ferramenta:\n${baseContext}` : ''}`;
 
-    // 1. Prioridade máxima: Groq Cloud (Llama 3.3 70B)
+    // 1. Prioridade máxima: Groq Cloud (com auto-atualização automática em cascata se o modelo for descontinuado)
     if (groqKey && groqKey.startsWith('gsk_')) {
-      try {
-        let activeModel = aiModelLifecycleService.getActiveGroqModel();
-        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${groqKey}`
-          },
-          signal: AbortSignal.timeout(15000),
-          body: JSON.stringify({
-            model: activeModel,
-            messages: [
-              { role: 'system', content: systemPrompt },
-              { role: 'user', content: userPrompt }
-            ],
-            temperature: 0.3,
-            max_tokens: 1800
-          })
-        });
+      let currentModel = aiModelLifecycleService.getActiveGroqModel();
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${groqKey}`
+            },
+            signal: AbortSignal.timeout(15000),
+            body: JSON.stringify({
+              model: currentModel,
+              messages: [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: userPrompt }
+              ],
+              temperature: 0.3,
+              max_tokens: 1800
+            })
+          });
 
-        if (res.ok) {
-          const data = await res.json();
-          const content = data.choices?.[0]?.message?.content;
-          if (content) {
-            return { answer: content, source: 'groq' };
+          if (res.ok) {
+            const data = await res.json();
+            const content = data.choices?.[0]?.message?.content;
+            if (content) {
+              return { answer: content, source: 'groq' };
+            }
+            break;
           }
-        } else {
+
           const errText = await res.text();
           console.warn('[ToolExpert] Groq status:', res.status, errText);
           if (aiModelLifecycleService.isDeprecationError(res.status, errText)) {
-            const upgraded = await aiModelLifecycleService.upgradeGroqModel(activeModel, 'Modelo Groq descontinuado', groqKey);
-            if (upgraded) {
-              const retryRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': `Bearer ${groqKey}`
-                },
-                body: JSON.stringify({
-                  model: upgraded,
-                  messages: [
-                    { role: 'system', content: systemPrompt },
-                    { role: 'user', content: userPrompt }
-                  ],
-                  temperature: 0.3,
-                  max_tokens: 1800
-                })
-              });
-              if (retryRes.ok) {
-                const retryData = await retryRes.json();
-                const retryContent = retryData.choices?.[0]?.message?.content;
-                if (retryContent) return { answer: retryContent, source: 'groq' };
-              }
+            const upgraded = await aiModelLifecycleService.upgradeGroqModel(currentModel, 'Modelo Groq descontinuado', groqKey);
+            if (upgraded && upgraded !== currentModel) {
+              currentModel = upgraded;
+              continue;
             }
           }
+          break;
+        } catch (err) {
+          console.warn('[ToolExpert] Erro na conexão com Groq:', err);
+          break;
         }
-      } catch (err) {
-        console.warn('[ToolExpert] Erro na conexão com Groq:', err);
       }
     }
 

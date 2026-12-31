@@ -230,26 +230,52 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Botão Flutuante Compacto do Copiloto (Oculto no Mobile Durante Conversas para Não Obstruir Textos) */}
+      {/* Botão Flutuante do Especialista com Ícone Aprimorado, Pirueta 3D e Convite de Curiosidade */}
       {!isFloatingExpertOpen && activeTab !== 'tool_assistant' && (
-        <button
-          onClick={() => setIsFloatingExpertOpen(true)}
-          className={`fixed bottom-24 right-4 sm:bottom-28 sm:right-6 z-40 p-2.5 sm:p-3 rounded-full bg-gradient-to-tr from-[#D4AF37] via-amber-400 to-[#D4AF37] text-slate-950 shadow-2xl hover:scale-110 active:scale-95 transition-all cursor-pointer border-2 border-white/80 ring-2 ring-[#D4AF37]/60 group items-center justify-center ${
+        <div
+          className={`fixed bottom-24 right-4 sm:bottom-28 sm:right-6 z-40 items-center gap-2.5 ${
             activeTab === 'personas' || activeTab === 'chat' ? 'hidden sm:flex' : 'flex'
           }`}
-          title="Abrir o Copiloto Especialista da Ferramenta"
-          aria-label="Abrir Copiloto Especialista BIBLIA ON"
         >
-          <Bot className="w-5 h-5 text-slate-950 fill-current animate-pulse" />
-          <span className="absolute -top-1 -right-1 flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-white"></span>
-          </span>
-          {/* Tooltip discreto no hover que nunca obstrui os campos */}
-          <span className="pointer-events-none absolute right-full mr-2.5 px-2.5 py-1 rounded-xl bg-[#0B192C] text-[#D4AF37] text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity border border-[#D4AF37]/40 shadow-xl hidden sm:inline-block">
-            Copiloto da Ferramenta
-          </span>
-        </button>
+          {/* Balão periódico de curiosidade (não bloqueia cliques) */}
+          <button
+            type="button"
+            onClick={() => setIsFloatingExpertOpen(true)}
+            className="assistant-curiosity-peek hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-[#0B192C]/95 text-[#D4AF37] text-[11px] font-bold border border-[#D4AF37]/60 shadow-2xl cursor-pointer hover:bg-[#1E3E62] transition-colors"
+            aria-label="Perguntar ao Especialista Bíblico"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-spin" style={{ animationDuration: '5s' }} />
+            <span>Tenho respostas da Bíblia! ✨</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsFloatingExpertOpen(true)}
+            className="assistant-pirouette relative p-3 sm:p-3.5 rounded-full bg-gradient-to-tr from-[#0B192C] via-[#1E3E62] to-[#0B192C] text-[#D4AF37] shadow-[0_0_24px_rgba(212,175,55,0.45)] hover:scale-110 active:scale-95 transition-transform cursor-pointer border-2 border-[#D4AF37] ring-4 ring-[#D4AF37]/25 group flex items-center justify-center"
+            title="Abrir o Especialista Bíblico & Guia do BIBLIA ON"
+            aria-label="Abrir Especialista Bíblico BIBLIA ON"
+          >
+            {/* Anel orbital sutil */}
+            <span className="absolute inset-0 rounded-full border border-dashed border-amber-300/60 animate-spin" style={{ animationDuration: '12s' }} />
+
+            {/* Ícone composto: Bot + Sparkle */}
+            <span className="relative flex items-center justify-center">
+              <Bot className="w-6 h-6 text-[#D4AF37] drop-shadow-[0_0_6px_rgba(212,175,55,0.8)]" />
+              <Sparkles className="w-3 h-3 text-amber-200 absolute -top-1.5 -left-1.5 animate-pulse" />
+            </span>
+
+            {/* Indicador vivo verde */}
+            <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
+              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-[#0B192C]"></span>
+            </span>
+
+            {/* Tooltip no hover */}
+            <span className="pointer-events-none absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-[#0B192C] text-[#D4AF37] text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity border border-[#D4AF37]/50 shadow-xl hidden sm:inline-block">
+              Especialista Bíblico • Clique para abrir
+            </span>
+          </button>
+        </div>
       )}
 
       {/* Janela Flutuante do Especialista */}

@@ -19,35 +19,52 @@ export const GEMINI_SUCCESSION_LADDER: string[] = [
   'gemini-pro'
 ];
 
-// 2. Escada de Sucessão para Groq Cloud (Modelos ativos e testados com sucesso)
+// 2. Escada de Sucessão para Groq Cloud (Modelos chat ativos e estáveis)
 export const GROQ_SUCCESSION_LADDER: string[] = [
-  'qwen/qwen3.8-27b',
+  'llama-3.3-70b-versatile',
+  'qwen/qwen3-32b',
   'openai/gpt-oss-120b',
   'openai/gpt-oss-20b',
-  'allam-2-7b'
+  'llama-3.1-8b-instant'
+];
+
+const PREFERRED_GROQ_CHAT_PREFIXES = [
+  'llama-3.3-70b',
+  'qwen/qwen3',
+  'openai/gpt-oss-120b',
+  'openai/gpt-oss-20b',
+  'llama-3.1-8b'
 ];
 
 class AIModelLifecycleService {
   private activeGeminiModel: string;
   private activeGroqModel: string;
+  private failedGroqModels: Set<string> = new Set();
   private upgradeListeners: ((event: ModelUpgradeEvent) => void)[] = [];
   private lastNotice: ModelUpgradeEvent | null = null;
 
   constructor() {
     this.activeGeminiModel = typeof window !== 'undefined'
-      ? (localStorage.getItem('biblia_on_gemini_active_model') || 'gemini-1.5-flash')
-      : 'gemini-1.5-flash';
+      ? (localStorage.getItem('biblia_on_gemini_active_model') || 'gemini-2.0-flash')
+      : 'gemini-2.0-flash';
 
     let storedGroq = typeof window !== 'undefined'
-      ? (localStorage.getItem('biblia_on_groq_active_model') || 'qwen/qwen3.8-27b')
-      : 'qwen/qwen3.8-27b';
+      ? (localStorage.getItem('biblia_on_groq_active_model') || GROQ_SUCCESSION_LADDER[0])
+      : GROQ_SUCCESSION_LADDER[0];
 
-    // Auto-atualização: se houver o modelo descontinuado 'llama' salvo no navegador, atualiza para 'qwen/qwen3.8-27b'
-    if (storedGroq.includes('llama') || !GROQ_SUCCESSION_LADDER.includes(storedGroq)) {
-      storedGroq = 'qwen/qwen3.8-27b';
+    // Migra automaticamente modelos legados/descontinuados salvos no navegador
+    if (
+      storedGroq.includes('llama-3.1-70b') ||
+      storedGroq.includes('llama3-70b') ||
+      storedGroq.includes('mixtral-8x7b') ||
+      storedGroq.includes('gemma-7b') ||
+      storedGroq.includes('gemma2-9b') ||
+      storedGroq === 'qwen/qwen3.8-27b'
+    ) {
+      storedGroq = GROQ_SUCCESSION_LADDER[0];
       if (typeof window !== 'undefined') {
-        localStorage.setItem('biblia_on_groq_active_model', 'qwen/qwen3.8-27b');
-        localStorage.setItem('biblia_on_groq_model', 'qwen/qwen3.8-27b');
+        localStorage.setItem('biblia_on_groq_active_model', storedGroq);
+        localStorage.setItem('biblia_on_groq_model', storedGroq);
       }
     }
 
@@ -152,33 +169,29 @@ class AIModelLifecycleService {
    */
   public async upgradeGroqModel(failedModel: string, reason: string = 'Modelo descontinuado', apiKey?: string): Promise<string | null> {
     console.warn(`[AI Lifecycle] Detectada descontinuação do modelo Groq "${failedModel}". Iniciando sucessão automática...`);
+    this.failedGroqModels.add(failedModel);
 
     // 1. Tenta descoberta remota dinâmica no Groq Cloud
     if (apiKey) {
       try {
         const discovered = await this.discoverGroqModels(apiKey);
-        if (discovered.length > 0) {
-          const newest = discovered.find(m => m !== failedModel && !m.includes('whisper') && !m.includes('guard'));
-          if (newest) {
-            this.setGroqModel(newest, reason, failedModel);
-            return newest;
-          }
+        const candidates = discovered.filter(m => !this.failedGroqModels.has(m));
+        if (candidates.length > 0) {
+          // Prioriza modelos de chat reconhecidos na ordem de preferência
+          const preferred = candidates.find(m =>
+            PREFERRED_GROQ_CHAT_PREFIXES.some(prefix => m.toLowerCase().startsWith(prefix))
+          );
+          const newest = preferred || candidates[0];
+          this.setGroqModel(newest, reason, failedModel);
+          return newest;
         }
       } catch (err) {
         console.warn('[AI Lifecycle] Falha na descoberta remota do Groq, usando escada de sucessão:', err);
       }
     }
 
-    // 2. Fallback na Escada de Sucessão Estática
-    const currentIndex = GROQ_SUCCESSION_LADDER.indexOf(failedModel);
-    let nextModel: string | undefined;
-
-    if (currentIndex >= 0 && currentIndex < GROQ_SUCCESSION_LADDER.length - 1) {
-      nextModel = GROQ_SUCCESSION_LADDER[currentIndex + 1];
-    } else {
-      nextModel = GROQ_SUCCESSION_LADDER.find(m => m !== failedModel);
-    }
-
+    // 2. Fallback na Escada de Sucessão Estática (pulando modelos que já falharam)
+    const nextModel = GROQ_SUCCESSION_LADDER.find(m => !this.failedGroqModels.has(m));
     if (nextModel) {
       this.setGroqModel(nextModel, reason, failedModel);
       return nextModel;
@@ -252,7 +265,12 @@ class AIModelLifecycleService {
           !lower.includes('orpheus') &&
           !lower.includes('vision') &&
           !lower.includes('safeguard') &&
-          !lower.includes('embedding')
+          !lower.includes('embedding') &&
+          !lower.includes('tts') &&
+          !lower.includes('playai') &&
+          !lower.includes('audio') &&
+          !lower.includes('rerank') &&
+          !lower.includes('moderation')
         );
       });
   }
