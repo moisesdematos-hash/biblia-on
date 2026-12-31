@@ -698,7 +698,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <button
               type="button"
               onClick={() => onNavigate('lab', { subTab: 'tribunal' })}
@@ -749,6 +749,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </p>
               <div className="text-[11px] font-bold text-[#D4AF37] flex items-center space-x-1 pt-1">
                 <span>Simular Encruzilhada</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('lab', { subTab: 'journey' })}
+              className="p-5 rounded-2xl bg-gradient-to-br from-[#0B192C] to-[#1E3E62] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-left transition-all cursor-pointer space-y-2.5 group shadow-lg"
+            >
+              <div className="text-2xl">🧭</div>
+              <div className="font-title font-bold text-base text-white group-hover:text-[#D4AF37] transition-colors">
+                Jornadas Bíblicas
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Percorra passo a passo as rotas reais do Êxodo, de Davi no deserto, das viagens de Paulo e da semana final de Jesus.
+              </p>
+              <div className="text-[11px] font-bold text-[#D4AF37] flex items-center space-x-1 pt-1">
+                <span>Iniciar Jornada</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
             </button>

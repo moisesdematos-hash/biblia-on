@@ -11,20 +11,24 @@ import {
   Sparkles,
   Newspaper,
   Gavel,
-  ArrowRight
+  ArrowRight,
+  Compass,
+  MapPin
 } from 'lucide-react';
 import {
   BIBLICAL_TRIALS,
   YEAR_CHRONICLES,
   WHAT_IF_SCENARIOS,
+  BIBLICAL_JOURNEYS,
   type BiblicalTrial,
   type YearChronicle,
-  type WhatIfScenario
+  type WhatIfScenario,
+  type BiblicalJourney
 } from '../../data/unthinkableLabData';
 import { resolveBiblicalPersona } from '../../data/biblicalPersonasData';
 import type { ActiveTab } from '../layout/Navbar';
 
-export type LabSubTab = 'tribunal' | 'chronicle' | 'whatif';
+export type LabSubTab = 'tribunal' | 'chronicle' | 'whatif' | 'journey';
 
 interface UnthinkableLabViewProps {
   initialSubTab?: LabSubTab;
@@ -48,6 +52,10 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
   // 3. Simulador "E Se...?"
   const [selectedScenario, setSelectedScenario] = useState<WhatIfScenario>(WHAT_IF_SCENARIOS[0]);
   const [showAlternativeChain, setShowAlternativeChain] = useState<boolean>(true);
+
+  // 4. Jornadas Bíblicas
+  const [selectedJourney, setSelectedJourney] = useState<BiblicalJourney>(BIBLICAL_JOURNEYS[0]);
+  const [journeyStepIdx, setJourneyStepIdx] = useState<number>(0);
 
   useEffect(() => {
     if (initialSubTab) setSubTab(initialSubTab);
@@ -77,7 +85,7 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
         </div>
 
         {/* Sub-abas */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2">
           <button
             type="button"
             onClick={() => setSubTab('tribunal')}
@@ -128,6 +136,24 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
               <div className="text-xs sm:text-sm font-bold">3. Simulador "E Se...?"</div>
               <div className={`text-[11px] ${subTab === 'whatif' ? 'text-slate-800' : 'text-slate-400'}`}>
                 Decisões & Consequências
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSubTab('journey')}
+            className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center space-x-3 ${
+              subTab === 'journey'
+                ? 'bg-[#D4AF37] text-slate-950 border-white font-extrabold shadow-lg'
+                : 'bg-[#0B192C]/70 text-slate-200 border-slate-700 hover:border-[#D4AF37]/60'
+            }`}
+          >
+            <Compass className="w-5 h-5 shrink-0" />
+            <div>
+              <div className="text-xs sm:text-sm font-bold">4. Jornadas Bíblicas</div>
+              <div className={`text-[11px] ${subTab === 'journey' ? 'text-slate-800' : 'text-slate-400'}`}>
+                Rotas Reais Passo a Passo
               </div>
             </div>
           </button>
@@ -572,6 +598,139 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* =========================================
+          MODO 4: JORNADAS BÍBLICAS PASSO A PASSO
+         ========================================= */}
+      {subTab === 'journey' && (() => {
+        const currentStop = selectedJourney.stops[journeyStepIdx] || selectedJourney.stops[0];
+        return (
+          <div className="space-y-6">
+            {/* Seletor de Jornadas */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {BIBLICAL_JOURNEYS.map((j) => (
+                <button
+                  key={j.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedJourney(j);
+                    setJourneyStepIdx(0);
+                  }}
+                  className={`p-4 rounded-2xl border text-left transition-all cursor-pointer space-y-1.5 ${
+                    selectedJourney.id === j.id
+                      ? 'bg-[#1E3E62] border-[#D4AF37] text-white shadow-lg ring-1 ring-[#D4AF37]/40'
+                      : 'bg-white dark:bg-[#0B192C] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#D4AF37]/60'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xl">{j.icon}</span>
+                    <span className="text-[10px] font-mono text-[#D4AF37]">{j.eraLabel}</span>
+                  </div>
+                  <div className="text-xs sm:text-sm font-bold leading-snug">{j.title}</div>
+                </button>
+              ))}
+            </div>
+
+            {/* Painel da Jornada */}
+            <div className="rounded-3xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl space-y-6">
+              <div className="space-y-1.5 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <h2 className="font-title text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center space-x-2">
+                  <span>{selectedJourney.icon}</span>
+                  <span>{selectedJourney.title}</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  {selectedJourney.overview}
+                </p>
+              </div>
+
+              {/* Barra de Etapas Clicáveis */}
+              <div className="grid grid-cols-5 gap-2">
+                {selectedJourney.stops.map((stop, idx) => (
+                  <button
+                    key={stop.stepNumber}
+                    type="button"
+                    onClick={() => setJourneyStepIdx(idx)}
+                    className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                      idx === journeyStepIdx
+                        ? 'bg-[#D4AF37] text-slate-950 border-white font-extrabold shadow-md'
+                        : idx < journeyStepIdx
+                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-semibold'
+                          : 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-slate-500'
+                    }`}
+                  >
+                    <div className="text-xs font-bold">Etapa {stop.stepNumber}</div>
+                    <div className="text-[10px] truncate hidden sm:block">{stop.location}</div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Detalhe da Parada Atual */}
+              <div className="rounded-2xl bg-gradient-to-br from-[#0B192C] to-[#1E3E62]/90 border border-[#D4AF37]/50 p-6 text-white space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>Parada {currentStop.stepNumber}/{selectedJourney.stops.length}: {currentStop.location}</span>
+                  </span>
+                  <span className="text-[11px] font-mono text-slate-300">
+                    Terreno: {currentStop.terrain}
+                  </span>
+                </div>
+
+                <h3 className="font-title text-xl sm:text-2xl font-extrabold text-white">
+                  {currentStop.eventTitle}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  {currentStop.narrative}
+                </p>
+
+                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-[#D4AF37]/40 text-xs text-amber-200">
+                  <strong>Reflexão do Viajante:</strong> {currentStop.reflectionPrompt}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openPersonaInterview(currentStop.personaId)}
+                      className="px-4 py-2 rounded-xl bg-[#D4AF37] hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center space-x-1.5 cursor-pointer"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>Conversar com {currentStop.personaName}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('explorer', { bookId: currentStop.bookId, chapter: currentStop.chapter })}
+                      className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-[#D4AF37] border border-[#D4AF37]/40 font-semibold text-xs flex items-center space-x-1.5 cursor-pointer"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>Ler {currentStop.scriptureRef}</span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center space-x-2">
+                    <button
+                      type="button"
+                      disabled={journeyStepIdx <= 0}
+                      onClick={() => setJourneyStepIdx(prev => Math.max(0, prev - 1))}
+                      className="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-300 text-xs font-semibold disabled:opacity-30 cursor-pointer"
+                    >
+                      ← Anterior
+                    </button>
+                    <button
+                      type="button"
+                      disabled={journeyStepIdx >= selectedJourney.stops.length - 1}
+                      onClick={() => setJourneyStepIdx(prev => Math.min(selectedJourney.stops.length - 1, prev + 1))}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-30 cursor-pointer"
+                    >
+                      Avançar Etapa →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 };

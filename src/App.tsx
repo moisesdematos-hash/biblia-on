@@ -63,7 +63,7 @@ export const App: React.FC = () => {
   const [chatInitialQuery, setChatInitialQuery] = useState<string>('');
   const [explorerTarget, setExplorerTarget] = useState<{ bookId?: string; chapter?: number }>({});
   const [selectedPersonaTarget, setSelectedPersonaTarget] = useState<string | undefined>(undefined);
-  const [labSubTabTarget, setLabSubTabTarget] = useState<'tribunal' | 'chronicle' | 'whatif'>('tribunal');
+  const [labSubTabTarget, setLabSubTabTarget] = useState<'tribunal' | 'chronicle' | 'whatif' | 'journey'>('tribunal');
   const [isFloatingExpertOpen, setIsFloatingExpertOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 

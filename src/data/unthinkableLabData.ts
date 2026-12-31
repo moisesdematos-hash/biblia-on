@@ -604,3 +604,325 @@ export const WHAT_IF_SCENARIOS: WhatIfScenario[] = [
     scriptureRefs: ['Ester 4:1-17', 'Ester 7:1-10']
   }
 ];
+
+export interface JourneyStop {
+  stepNumber: number;
+  location: string;
+  terrain: string;
+  eventTitle: string;
+  narrative: string;
+  scriptureRef: string;
+  bookId: string;
+  chapter: number;
+  personaId: string;
+  personaName: string;
+  reflectionPrompt: string;
+}
+
+export interface BiblicalJourney {
+  id: string;
+  title: string;
+  eraLabel: string;
+  icon: string;
+  overview: string;
+  stops: JourneyStop[];
+}
+
+export const BIBLICAL_JOURNEYS: BiblicalJourney[] = [
+  {
+    id: 'journey_exodo',
+    title: 'A Rota do Êxodo: Do Egito ao Sinai e Canaã',
+    eraLabel: '1513 – 1473 a.C.',
+    icon: '🔥',
+    overview: 'Caminhe pelas etapas decisivas da libertação de Israel sob a liderança de Moisés, desde a saída apressada de Gósen até às planícies de Moabe.',
+    stops: [
+      {
+        stepNumber: 1,
+        location: 'Ramessés -> Sucote -> Mar Vermelho',
+        terrain: 'Planície do Delta e Margem do Mar',
+        eventTitle: 'A Travessia Pelas Águas Abertas',
+        narrative: 'Encurralados entre os carros do Faraó e o mar, os israelitas viram Jeová abrir um caminho seco por meio da vara estendida de Moisés.',
+        scriptureRef: 'Êxodo 14:13-31',
+        bookId: 'exo',
+        chapter: 14,
+        personaId: 'moises',
+        personaName: 'Moisés',
+        reflectionPrompt: 'O que aprendes ao ver Israel ficar parado e contemplar o livramento de Jeová antes mesmo de dar o primeiro passo?'
+      },
+      {
+        stepNumber: 2,
+        location: 'Mara e Oásis de Elim',
+        terrain: 'Deserto Árido de Sur',
+        eventTitle: 'Águas Amargas Tornadas Doces',
+        narrative: 'Após três dias sem água no deserto, o povo murmurou em Mara, mas Jeová mostrou a Moisés uma árvore que tornou a água potável e depois guiou-os às 12 fontes de Elim.',
+        scriptureRef: 'Êxodo 15:22-27',
+        bookId: 'exo',
+        chapter: 15,
+        personaId: 'miria',
+        personaName: 'Profetisa Miriã',
+        reflectionPrompt: 'Como manter o louvor quando a alegria da vitória dá lugar à sede no deserto?'
+      },
+      {
+        stepNumber: 3,
+        location: 'Monte Sinai (Horebe)',
+        terrain: 'Maciço Granítico do Sinai',
+        eventTitle: 'O Pacto da Lei e o Tabernáculo',
+        narrative: 'Sob trovões, relâmpagos e o som crescente da buzina, a nação recebeu os Dez Mandamentos e as instruções para construir o tabernáculo.',
+        scriptureRef: 'Êxodo 19:16–20:21',
+        bookId: 'exo',
+        chapter: 20,
+        personaId: 'arao',
+        personaName: 'Sumo Sacerdote Arão',
+        reflectionPrompt: 'Por que era vital recordar que só Jeová merece devoção exclusiva?'
+      },
+      {
+        stepNumber: 4,
+        location: 'Cades-Barneia',
+        terrain: 'Oásis na Fronteira Sul de Canaã',
+        eventTitle: 'O Relatório dos Doze Espias',
+        narrative: 'Dez espias espalharam medo por causa dos gigantes de Anaquim, mas Josué e Calebe afirmaram que Jeová podia entregar a terra.',
+        scriptureRef: 'Números 13:25–14:10',
+        bookId: 'num',
+        chapter: 14,
+        personaId: 'calebe',
+        personaName: 'Calebe',
+        reflectionPrompt: 'Em que momentos da vida escolhes ver o tamanho do desafio em vez da força de Deus?'
+      },
+      {
+        stepNumber: 5,
+        location: 'Planícies de Moabe (Frente a Jericó)',
+        terrain: 'Vale Oriental do Jordão',
+        eventTitle: 'O Discurso Final de Moisés e a Sucessão de Josué',
+        narrative: 'Após 40 anos, Moisés recordou toda a Lei ao povo antes de subir ao monte Nebo e passar o bastão a Josué.',
+        scriptureRef: 'Deuteronômio 31:1-8; 34:1-8',
+        bookId: 'deu',
+        chapter: 34,
+        personaId: 'josue',
+        personaName: 'Josué',
+        reflectionPrompt: 'Que coragem exige assumir uma missão quando um grande mentor parte?'
+      }
+    ]
+  },
+  {
+    id: 'journey_paulo',
+    title: 'As Viagens Missionárias de Paulo: De Antioquia a Roma',
+    eraLabel: 'c. 47 – 61 d.C.',
+    icon: '⛵',
+    overview: 'Acompanhe as estradas romanas e travessias marítimas onde o Evangelho se espalhou pela Ásia Menor, Macedónia, Grécia e chegou à capital do Império.',
+    stops: [
+      {
+        stepNumber: 1,
+        location: 'Antioquia da Síria -> Chipre',
+        terrain: 'Porto de Selêucia e Ilha Mediterrânica',
+        eventTitle: 'O Envio da Primeira Missão',
+        narrative: 'Orientados pelo espírito santo, Barnabé e Saulo (Paulo) partem de Antioquia e testemunham diante do procônsul Sérgio Paulo em Chipre.',
+        scriptureRef: 'Atos 13:1-12',
+        bookId: 'act',
+        chapter: 13,
+        personaId: 'barnabe',
+        personaName: 'Apóstolo Barnabé',
+        reflectionPrompt: 'Por que a unidade entre companheiros de serviço é essencial ao iniciar novos territórios?'
+      },
+      {
+        stepNumber: 2,
+        location: 'Filipos (Macedónia)',
+        terrain: 'Colónia Romana junto ao Rio Gangites',
+        eventTitle: 'Lídia, a Prisão e os Cânticos à Meia-Noite',
+        narrative: 'Depois de abrir o coração de Lídia junto ao rio, Paulo e Silas são açoitados e presos — e cantam louvores à meia-noite até o carcereiro se converter.',
+        scriptureRef: 'Atos 16:13-34',
+        bookId: 'act',
+        chapter: 16,
+        personaId: 'lidia_tiatira',
+        personaName: 'Lídia de Tiatira',
+        reflectionPrompt: 'Como a alegria espiritual pode transformar uma prisão numa porta de testemunho?'
+      },
+      {
+        stepNumber: 3,
+        location: 'Atenas (Areópago)',
+        terrain: 'Colina de Marte, Centro Filosófico Grego',
+        eventTitle: 'O Discurso Sobre o "Deus Desconhecido"',
+        narrative: 'Cercado por filósofos epicureus e estoicos, Paulo usa um altar local como ponto de partida para anunciar o Criador que não habita em templos feitos por mãos.',
+        scriptureRef: 'Atos 17:16-34',
+        bookId: 'act',
+        chapter: 17,
+        personaId: 'paulo',
+        personaName: 'Apóstolo Paulo',
+        reflectionPrompt: 'Como adaptar a explicação das Escrituras a ouvintes de culturas diferentes sem diluir a verdade?'
+      },
+      {
+        stepNumber: 4,
+        location: 'Corinto & Cencreia',
+        terrain: 'Istmo Comercial entre Dois Mares',
+        eventTitle: 'Fazer Tendas com Priscila e Áquila & Escrever aos Romanos',
+        narrative: 'Paulo permanece 18 meses em Corinto trabalhando como fabricante de tendas e mais tarde confia a Carta aos Romanos a Febe de Cencreia.',
+        scriptureRef: 'Atos 18:1-11; Romanos 16:1-2',
+        bookId: 'act',
+        chapter: 18,
+        personaId: 'febe',
+        personaName: 'Febe de Cencreia',
+        reflectionPrompt: 'Que papel têm os cristãos hospitaleiros e discretos na expansão das boas novas?'
+      },
+      {
+        stepNumber: 5,
+        location: 'Cesareia -> Naufrágio em Malta -> Roma',
+        terrain: 'Travessia Tempestuosa do Mediterrâneo',
+        eventTitle: 'Pregação na Capital do Império',
+        narrative: 'Após sobreviver a um naufrágio em Malta ao lado de Lucas, Paulo chega a Roma e prega o Reino de Deus sem impedimento mesmo em prisão domiciliar.',
+        scriptureRef: 'Atos 27:1–28:31',
+        bookId: 'act',
+        chapter: 28,
+        personaId: 'lucas',
+        personaName: 'Lucas',
+        reflectionPrompt: 'Mesmo em cadeias, o que torna a palavra de Deus impossível de ser acorrentada?'
+      }
+    ]
+  },
+  {
+    id: 'journey_davi',
+    title: 'A Fuga de Davi no Deserto: De Belém a Hebrom',
+    eraLabel: 'c. 1085 – 1077 a.C.',
+    icon: '👑',
+    overview: 'Percorra os refúgios de rocha e desertos onde Davi foi forjado antes de assumir o trono, aprendendo paciência, respeito pelos ungidos e composição de salmos.',
+    stops: [
+      {
+        stepNumber: 1,
+        location: 'Vale de Elá -> Gibeá',
+        terrain: 'Vale de Batalha em Judá',
+        eventTitle: 'Da Funda Contra Golias à Inveja de Saul',
+        narrative: 'A vitória pela fé em nome de Jeová trouxe a amizade leal de Jónatas, mas despertou o ciúme mortal do Rei Saul.',
+        scriptureRef: '1 Samuel 17:45–18:11',
+        bookId: '1sa',
+        chapter: 17,
+        personaId: 'jonatas',
+        personaName: 'Príncipe Jónatas',
+        reflectionPrompt: 'Como permanecer leal a um amigo quando isso custa o próprio futuro humano?'
+      },
+      {
+        stepNumber: 2,
+        location: 'Caverna de Adulão',
+        terrain: 'Encostas Calcárias da Sefelá',
+        eventTitle: 'Refúgio dos Aflitos e Endividados',
+        narrative: 'Sozinho e perseguido, Davi acolhe quatrocentos homens angustiados e escreve salmos de confiança absoluta em Deus.',
+        scriptureRef: '1 Samuel 22:1-5; Salmos 57',
+        bookId: '1sa',
+        chapter: 22,
+        personaId: 'gade_profeta',
+        personaName: 'Profeta Gade',
+        reflectionPrompt: 'Por que Deus muitas vezes treina líderes no esconderijo antes de lhes confiar responsabilidade?'
+      },
+      {
+        stepNumber: 3,
+        location: 'Deserto de En-Gedi',
+        terrain: 'Desfiladeiros Rochosos Junto ao Mar Morto',
+        eventTitle: 'Poupar a Vida de Saul na Caverna',
+        narrative: 'Com Saul vulnerável dentro da mesma caverna, os homens de Davi incitam-no a matá-lo, mas Davi apenas corta a ponta do manto e recusa estender a mão.',
+        scriptureRef: '1 Samuel 24:1-22',
+        bookId: '1sa',
+        chapter: 24,
+        personaId: 'davi',
+        personaName: 'Rei Davi',
+        reflectionPrompt: 'Por que esperar pelo tempo de Jeová em vez de forçar uma solução pelas próprias mãos?'
+      },
+      {
+        stepNumber: 4,
+        location: 'Deserto de Parã / Carmelo',
+        terrain: 'Colinas Pastoris do Sul de Judá',
+        eventTitle: 'A Sabedoria de Abigail Detém a Vingança',
+        narrative: 'Irritado com a ingratidão de Nabal, Davi marcha para vingar-se, mas Abigail sai ao seu encontro com prudência e impede-o de derramar sangue inocente.',
+        scriptureRef: '1 Samuel 25:14-35',
+        bookId: '1sa',
+        chapter: 25,
+        personaId: 'abigail',
+        personaName: 'Abigail do Carmelo',
+        reflectionPrompt: 'Quanto valor tem uma palavra calma e sábia na hora em que a ira parece justificada?'
+      },
+      {
+        stepNumber: 5,
+        location: 'Hebrom',
+        terrain: 'Cidade Alta nas Montanhas de Judá',
+        eventTitle: 'Unção Como Rei Sobre Judá',
+        narrative: 'Após a morte de Saul e Jónatas em Gilboa, Davi consulta a Jeová, sobe a Hebrom e é ungido rei sem jamais ter usurpado o trono.',
+        scriptureRef: '2 Samuel 2:1-7',
+        bookId: '2sa',
+        chapter: 2,
+        personaId: 'mefibosete',
+        personaName: 'Mefibosete',
+        reflectionPrompt: 'Como a bondade leal de Davi para com a casa de Jónatas coroou o seu reinado?'
+      }
+    ]
+  },
+  {
+    id: 'journey_jesus',
+    title: 'A Semana Final de Jesus: De Betânia à Ressurreição',
+    eraLabel: 'Nisã de 33 d.C.',
+    icon: '🕊️',
+    overview: 'Siga os últimos passos terrenos de Jesus Cristo — do jantar em Betânia e da entrada triunfal até ao madeiro, ao túmulo vazio e à comissão final.',
+    stops: [
+      {
+        stepNumber: 1,
+        location: 'Betânia (Casa de Lázaro, Marta e Maria)',
+        terrain: 'Aldeia na Encosta Oriental do Monte das Oliveiras',
+        eventTitle: 'O Jantar e o Óleo Perfumado',
+        narrative: 'Seis dias antes da Páscoa, Lázaro — recém-ressuscitado — está à mesa com Jesus enquanto Maria unge os seus pés com nardo puro.',
+        scriptureRef: 'João 12:1-11',
+        bookId: 'joh',
+        chapter: 12,
+        personaId: 'lazaro_betania',
+        personaName: 'Lázaro de Betânia',
+        reflectionPrompt: 'Que gratidão transforma um simples jantar num testemunho vivo do poder de Deus?'
+      },
+      {
+        stepNumber: 2,
+        location: 'Monte das Oliveiras -> Jerusalém',
+        terrain: 'Descida Panorâmica Para o Vale do Cédron',
+        eventTitle: 'A Entrada no Jumentinho e as Lágrimas Pela Cidade',
+        narrative: 'Cumprindo Zacarias 9:9, Jesus entra como Rei pacífico aclamado pela multidão, mas chora ao prever a destruição futura de Jerusalém.',
+        scriptureRef: 'Lucas 19:28-44',
+        bookId: 'luk',
+        chapter: 19,
+        personaId: 'jesus_cristo',
+        personaName: 'Jesus Cristo',
+        reflectionPrompt: 'Como o contraste entre os aplausos de domingo e a rejeição dias depois revela a inconstância humana?'
+      },
+      {
+        stepNumber: 3,
+        location: 'Cenáculo e Jardim de Getsêmani',
+        terrain: 'Olival no Pé do Monte das Oliveiras',
+        eventTitle: 'A Última Ceia e a Oração Intensa',
+        narrative: 'Após instituir a Comemoração da sua morte e prometer um Reino aos apóstolos fiéis, Jesus ora em agonia até o suor se tornar como gotas de sangue.',
+        scriptureRef: 'Lucas 22:14-46',
+        bookId: 'luk',
+        chapter: 22,
+        personaId: 'pedro',
+        personaName: 'Apóstolo Pedro',
+        reflectionPrompt: 'Por que vigiar e orar é o antídoto contra a fraqueza na hora da provação?'
+      },
+      {
+        stepNumber: 4,
+        location: 'Pretório -> Gólgota',
+        terrain: 'Fora dos Muros de Jerusalém',
+        eventTitle: 'O Madeiro de Execução Segundo a Lei',
+        narrative: 'Açoitado e julgado injustamente por Pilatos, Jesus recebe ajuda de Simão de Cirene para carregar a estaca e entrega a vida em resgate por muitos.',
+        scriptureRef: 'Mateus 27:27-54',
+        bookId: 'mat',
+        chapter: 27,
+        personaId: 'simao_cirene',
+        personaName: 'Simão de Cirene',
+        reflectionPrompt: 'O que significa carregar o madeiro e seguir Cristo mesmo quando não o planeávamos?'
+      },
+      {
+        stepNumber: 5,
+        location: 'Túmulo no Jardim (Ressurreição)',
+        terrain: 'Jardim Junto ao Gólgota',
+        eventTitle: 'Ao Terceiro Dia: "Ele Foi Levantado!"',
+        narrative: 'Na madrugada de domingo, a pedra é removida; Maria Madalena e os discípulos encontram o túmulo vazio e veem Jesus vivo, ressuscitado pelo Pai.',
+        scriptureRef: 'João 20:1-18; Mateus 28:1-20',
+        bookId: 'joh',
+        chapter: 20,
+        personaId: 'maria_madalena',
+        personaName: 'Maria Madalena',
+        reflectionPrompt: 'Como a certeza da ressurreição muda a forma como enfrentamos qualquer perda ou medo?'
+      }
+    ]
+  }
+];
