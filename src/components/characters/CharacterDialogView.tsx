@@ -221,12 +221,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
   const [favoriteToast, setFavoriteToast] = useState<string | null>(null);
 
   // Capacidade Revolucionária 1: 🏛️ Mesa Redonda Bíblica (Diálogo Simultâneo entre Testemunhas da Fé)
-  const [isRoundtableActive, setIsRoundtableActive] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('biblia_on_roundtable_active') === 'true';
-    }
-    return false;
-  });
+  const [isRoundtableActive, setIsRoundtableActive] = useState<boolean>(false);
   const [roundtableMembers, setRoundtableMembers] = useState<BiblicalPersona[]>(() => {
     const defaultIds = ['jo', 'abraao', 'paulo'];
     return defaultIds.map(id => resolveBiblicalPersona(id)).filter(Boolean) as BiblicalPersona[];
@@ -1678,39 +1673,6 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
 
             {/* Barra de Ações Compacta & Sem Poluição Visual */}
             <div className="flex items-center space-x-1 sm:space-x-1.5 shrink-0">
-              {/* Alternador de Modo: 👤 Solo vs 🏛️ Mesa Redonda Bíblica */}
-              <div className="flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700/80 rounded-xl p-0.5 text-xs">
-                <button
-                  onClick={() => {
-                    setIsRoundtableActive(false);
-                    if (typeof window !== 'undefined') localStorage.setItem('biblia_on_roundtable_active', 'false');
-                  }}
-                  className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center space-x-1 ${
-                    !isRoundtableActive
-                      ? 'bg-[#1E3E62] text-[#D4AF37] font-bold shadow-xs'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                  title="Modo Solo: Diálogo individual focado"
-                >
-                  <span>👤 Solo</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setIsRoundtableActive(true);
-                    if (typeof window !== 'undefined') localStorage.setItem('biblia_on_roundtable_active', 'true');
-                  }}
-                  className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center space-x-1 ${
-                    isRoundtableActive
-                      ? 'bg-[#1E3E62] text-[#D4AF37] font-bold shadow-xs ring-1 ring-[#D4AF37]/50'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                  title="Mesa Redonda: Diálogo simultâneo com 2 a 3 testemunhas bíblicas"
-                >
-                  <span>🏛️ Mesa Redonda</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                </button>
-              </div>
-
               {/* Botão Teatro Bíblico Ao Vivo */}
               <button
                 onClick={() => setShowTheaterModal(true)}

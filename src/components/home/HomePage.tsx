@@ -103,13 +103,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     onNavigate('personas', { personaId });
   };
 
-  const openRoundtable = () => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('biblia_on_roundtable_active', 'true');
-    }
-    onNavigate('personas', { personaId: 'jesus_cristo' });
-  };
-
   const jesusPersona = useMemo(
     () => BIBLICAL_PERSONAS.find(p => p.id === 'jesus_cristo') || BIBLICAL_PERSONAS[0],
     []
@@ -247,28 +240,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     }
   ];
 
-  // Grupos da Mesa Redonda Bíblica
-  const roundtableHighlights = [
-    {
-      icon: '🕊️',
-      title: 'Paciência & Fé nas Provações',
-      members: 'Jó • Abraão • Ap. Paulo',
-      desc: 'Três testemunhas respondem juntas sobre como suportar dificuldades sem perder a esperança.'
-    },
-    {
-      icon: '🛡️',
-      title: 'Coragem & Força em Deus',
-      members: 'Rei Davi • Josué • Gideão',
-      desc: 'Aprenda com grandes líderes bíblicos a vencer medos e desafios com confiança.'
-    },
-    {
-      icon: '🌸',
-      title: 'Heroínas de Fé Inabalável',
-      members: 'Rainha Ester • Rute • Débora',
-      desc: 'Diálogo fraterno sobre lealdade familiar, discernimento e coragem espiritual.'
-    }
-  ];
-
   return (
     <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-between w-full overflow-x-hidden">
       <section className="relative pt-5 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full space-y-10 sm:space-y-14">
@@ -395,15 +366,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <MessageSquare className="w-5 h-5 text-slate-950 fill-current" />
                 <span>Explorar Todas as {BIBLICAL_PERSONAS.length} Personagens Bíblicas</span>
                 <ArrowRight className="w-5 h-5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={openRoundtable}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#0B192C]/90 hover:bg-[#0B192C] text-[#D4AF37] border border-[#D4AF37]/60 hover:border-[#D4AF37] font-bold text-sm transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-lg"
-              >
-                <span>🏛️</span>
-                <span>Abrir Mesa Redonda Bíblica</span>
               </button>
             </div>
 
@@ -581,55 +543,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           )}
         </div>
 
-        {/* 4. MESA REDONDA BÍBLICA (CONVERSAR COM VÁRIAS PERSONAGENS JUNTAS) */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#0B192C] via-[#1E3E62]/90 to-[#0B192C] border-2 border-[#D4AF37]/70 p-6 sm:p-8 shadow-xl space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1.5 text-left">
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider">
-                <span>🏛️ Novidade Exclusiva</span>
-              </div>
-              <h2 className="font-title text-2xl sm:text-3xl font-extrabold text-white">
-                Mesa Redonda Bíblica
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                Reúna 2 a 3 personagens bíblicas na mesma conversa! Faça uma única pergunta e ouça cada testemunha responder em harmonia e complementar a reflexão anterior.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={openRoundtable}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm hover:scale-105 active:scale-95 transition-all shadow-lg flex items-center justify-center space-x-2 shrink-0 cursor-pointer"
-            >
-              <span>Entrar na Mesa Redonda</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            {roundtableHighlights.map((rt, idx) => (
-              <div
-                key={idx}
-                onClick={openRoundtable}
-                className="p-4 rounded-2xl bg-[#0B192C]/85 border border-slate-700/80 hover:border-[#D4AF37] transition-all cursor-pointer text-left space-y-2 group"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl">{rt.icon}</span>
-                  <span className="text-[10px] font-mono text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
-                    3 Testemunhas
-                  </span>
-                </div>
-                <h3 className="font-title font-bold text-sm sm:text-base text-white group-hover:text-[#D4AF37] transition-colors">
-                  {rt.title}
-                </h3>
-                <div className="text-[11px] font-semibold text-amber-300">{rt.members}</div>
-                <p className="text-xs text-slate-400 leading-relaxed">{rt.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 5. IDEIAS DE PERGUNTAS PARA COMEÇAR A CONVERSAR */}
+        {/* 4. IDEIAS DE PERGUNTAS PARA COMEÇAR A CONVERSAR */}
         <div className="space-y-5">
           <div className="text-center space-y-1.5">
             <h2 className="font-title text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
