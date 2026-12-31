@@ -34,6 +34,7 @@ import {
 import type { BibleBook, BibleVerse, UserNote, UserBookmark, UserHighlight, HighlightColor } from '../../types';
 import { db, addReadingHistory } from '../../db/bibliaOnDb';
 import { speechService } from '../../services/speechService';
+import { completeDailyMission } from '../../services/dailyStreakService';
 import { BiblicalConcordanceModal } from '../study/BiblicalConcordanceModal';
 import { VerseCardGeneratorModal } from '../study/VerseCardGeneratorModal';
 import { VerseComparisonModal } from '../translations/VerseComparisonModal';
@@ -80,7 +81,11 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
   const [noteContent, setNoteContent] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isReadingAloud, setIsReadingAloud] = useState(false);
+  const [isContinuousAudio, setIsContinuousAudio] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<number>(1.0);
+  const autoPlayNextRef = React.useRef(false);
+  const continuousAudioRef = React.useRef(false);
+  continuousAudioRef.current = isContinuousAudio;
   const [activeTranslation, setActiveTranslation] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('biblia_on_translation') || 'TNM';
@@ -111,6 +116,7 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
   // Carregar dados locais e salvar histórico
   useEffect(() => {
     addReadingHistory(selectedBook.id, selectedBook.name, selectedChapter);
+    completeDailyMission('readChapter');
 
     // Carregar favoritos, notas e destaques do livro
     db.bookmarks.where('bookId').equals(selectedBook.id).toArray().then(setBookmarks);
@@ -207,15 +213,48 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const startReadingCurrentChapter = (versesToRead: BibleVerse[], bookName: string, chap: number) => {
+    const fullChapterText = versesToRead.map(v => `${v.verse}. ${v.text}`).join(' ');
+    const intro = `${bookName}, capítulo ${chap}. `;
+    setIsReadingAloud(true);
+    speechService.speak(intro + fullChapterText, playbackRate, () => {
+      if (continuousAudioRef.current) {
+        if (chap < selectedBook.chaptersCount) {
+          autoPlayNextRef.current = true;
+          setSelectedChapter(chap + 1);
+        } else {
+          const currentIdx = BIBLE_BOOKS.findIndex(b => b.id === selectedBook.id);
+          if (currentIdx >= 0 && currentIdx + 1 < BIBLE_BOOKS.length) {
+            autoPlayNextRef.current = true;
+            setSelectedBook(BIBLE_BOOKS[currentIdx + 1]);
+            setSelectedChapter(1);
+          } else {
+            setIsReadingAloud(false);
+          }
+        }
+      } else {
+        setIsReadingAloud(false);
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (autoPlayNextRef.current) {
+      autoPlayNextRef.current = false;
+      const timer = setTimeout(() => {
+        startReadingCurrentChapter(currentVerses, selectedBook.name, selectedChapter);
+      }, 350);
+      return () => clearTimeout(timer);
+    }
+  }, [selectedBook, selectedChapter]);
+
   const handleReadChapterAloud = () => {
     if (isReadingAloud) {
+      autoPlayNextRef.current = false;
       speechService.stop();
       setIsReadingAloud(false);
     } else {
-      const fullChapterText = currentVerses.map(v => `${v.verse}. ${v.text}`).join(' ');
-      const intro = `${selectedBook.name}, capítulo ${selectedChapter}. `;
-      speechService.speak(intro + fullChapterText, playbackRate, () => setIsReadingAloud(false));
-      setIsReadingAloud(true);
+      startReadingCurrentChapter(currentVerses, selectedBook.name, selectedChapter);
     }
   };
 
@@ -371,6 +410,18 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
                 >
                   {isReadingAloud ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-[#D4AF37]" />}
                   <span>{isReadingAloud ? 'Parar Áudio' : 'Ouvir Capítulo'}</span>
+                </button>
+
+                <button
+                  onClick={() => setIsContinuousAudio(prev => !prev)}
+                  className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer ${
+                    isContinuousAudio
+                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700 hover:text-[#D4AF37]'
+                  }`}
+                  title="Modo Podcast / Áudio Contínuo: avança automaticamente para o capítulo seguinte ao terminar"
+                >
+                  <span>🎧 Contínuo</span>
                 </button>
 
                 {/* Seletores rápidos de capítulo anterior e seguinte */}

@@ -184,6 +184,32 @@ export const VerseCardGeneratorModal: React.FC<VerseCardGeneratorModalProps> = (
     }
   };
 
+  const handleShareWhatsAppCard = async () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const shareText = `📖 *${verse.bookName} ${verse.chapter}:${verse.verse}* (${verse.translation})\n\n"${verse.text}"\n\n✨ Leia e estude no BIBLIA ON:\nhttps://biblia-on.vercel.app`;
+
+    canvas.toBlob(async (blob) => {
+      if (blob) {
+        try {
+          const file = new File([blob], `biblia-on-${verse.bookName}-${verse.chapter}-${verse.verse}.png`, { type: 'image/png' });
+          if (typeof navigator !== 'undefined' && 'share' in navigator && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `${verse.bookName} ${verse.chapter}:${verse.verse} — BIBLIA ON`,
+              text: shareText
+            });
+            return;
+          }
+        } catch {
+          // Usuário cancelou ou fallback para WhatsApp Web
+        }
+      }
+      handleDownload();
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+    }, 'image/png');
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
       <div className="relative w-full max-w-2xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 flex flex-col max-h-[92vh] overflow-y-auto">
@@ -249,19 +275,27 @@ export const VerseCardGeneratorModal: React.FC<VerseCardGeneratorModalProps> = (
         {/* Botões de Ação */}
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <button
+            onClick={handleShareWhatsAppCard}
+            className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-md transition-all cursor-pointer"
+          >
+            <Share2 className="w-4 h-4" />
+            <span>WhatsApp / Status (1 Clique)</span>
+          </button>
+
+          <button
             onClick={handleDownload}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#1E3E62] hover:bg-[#28507d] text-[#D4AF37] font-semibold text-xs flex items-center justify-center space-x-2 border border-[#D4AF37]/50 shadow-md transition-all"
+            className="flex-1 py-3 px-4 rounded-xl bg-[#1E3E62] hover:bg-[#28507d] text-[#D4AF37] font-semibold text-xs flex items-center justify-center space-x-2 border border-[#D4AF37]/50 shadow-md transition-all cursor-pointer"
           >
             <Download className="w-4 h-4" />
-            <span>Descarregar Imagem PNG</span>
+            <span>Descarregar PNG</span>
           </button>
 
           <button
             onClick={handleCopyImage}
-            className="flex-1 py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold text-xs flex items-center justify-center space-x-2 border border-slate-300 dark:border-slate-700 transition-all"
+            className="flex-1 py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold text-xs flex items-center justify-center space-x-2 border border-slate-300 dark:border-slate-700 transition-all cursor-pointer"
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            <span>{copied ? 'Copiada para a Área de Transferência!' : 'Copiar Imagem'}</span>
+            <span>{copied ? 'Copiada!' : 'Copiar Imagem'}</span>
           </button>
         </div>
       </div>

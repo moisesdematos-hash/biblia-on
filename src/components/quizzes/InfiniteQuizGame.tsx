@@ -22,6 +22,7 @@ import {
   type InfiniteQuizStats,
   type QuizDifficulty
 } from '../../services/infiniteQuizService';
+import { completeDailyMission } from '../../services/dailyStreakService';
 
 export const InfiniteQuizGame: React.FC = () => {
   const seenRef = useRef<Set<string>>(loadSeenQuestionIds());
@@ -72,6 +73,7 @@ export const InfiniteQuizGame: React.FC = () => {
     };
     setStats(updatedStats);
     saveInfiniteQuizStats(updatedStats);
+    completeDailyMission('quiz');
   };
 
   const handleResetHistory = () => {

@@ -12,11 +12,20 @@ import {
   Volume2,
   ShieldCheck,
   Smartphone,
-  X
+  X,
+  Flame,
+  BookOpen,
+  Trophy
 } from 'lucide-react';
 import type { ActiveTab } from '../layout/Navbar';
 import { readerCounterService, type GlobalPresenceStats } from '../../services/readerCounterService';
 import { pwaService, type PWAState } from '../../services/pwaService';
+import {
+  getDailyStreakState,
+  getDailyPersona,
+  getDailyChapterSuggestion,
+  type DailyStreakState
+} from '../../services/dailyStreakService';
 import { LegalModal, type LegalTab } from '../legal/LegalModal';
 import {
   BIBLICAL_PERSONAS,
@@ -79,6 +88,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       clearInterval(timer);
       window.removeEventListener('pagehide', handleLeave);
       unsubPwa();
+    };
+  }, []);
+
+  const [streakState, setStreakState] = useState<DailyStreakState>(() => getDailyStreakState());
+  const dailyPersona = useMemo(() => getDailyPersona(), []);
+  const dailyChapter = useMemo(() => getDailyChapterSuggestion(), []);
+
+  useEffect(() => {
+    const refreshStreak = () => setStreakState(getDailyStreakState());
+    window.addEventListener('biblia-on-streak-updated', refreshStreak);
+    window.addEventListener('focus', refreshStreak);
+    return () => {
+      window.removeEventListener('biblia-on-streak-updated', refreshStreak);
+      window.removeEventListener('focus', refreshStreak);
     };
   }, []);
 
@@ -406,6 +429,126 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
         </div>
+
+        {/* 2B. OFENSIVA DIÁRIA ("STREAK") & MISSÃO DO DIA */}
+        {(() => {
+          const completedCount =
+            (streakState.missions.readChapter ? 1 : 0) +
+            (streakState.missions.quiz ? 1 : 0) +
+            (streakState.missions.personaChat ? 1 : 0);
+          const progressPct = Math.round((completedCount / 3) * 100);
+          const allDone = completedCount === 3;
+
+          return (
+            <div className="rounded-3xl bg-gradient-to-br from-[#0B192C] via-[#132945] to-[#0B192C] border border-[#D4AF37]/50 p-5 sm:p-7 shadow-xl space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1 text-left">
+                  <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                    <Flame className="w-3.5 h-3.5 text-orange-400 fill-current" />
+                    <span>Ofensiva Diária • Missão de Hoje (3 min)</span>
+                  </div>
+                  <h2 className="font-title text-lg sm:text-2xl font-extrabold text-white">
+                    {allDone ? '🎉 Missão Diária Concluída!' : 'Mantenha o seu ritmo bíblico diário'}
+                  </h2>
+                </div>
+
+                <div className="flex items-center space-x-3 shrink-0">
+                  <div className="px-4 py-2 rounded-2xl bg-slate-900/90 border border-orange-500/40 flex items-center space-x-2.5">
+                    <Flame className={`w-6 h-6 ${streakState.currentStreak > 0 ? 'text-orange-400 fill-current animate-pulse' : 'text-slate-500'}`} />
+                    <div className="text-left">
+                      <div className="text-base sm:text-lg font-extrabold text-white leading-none">
+                        {streakState.currentStreak} {streakState.currentStreak === 1 ? 'dia' : 'dias'}
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        Recorde: {streakState.bestStreak} {streakState.bestStreak === 1 ? 'dia' : 'dias'}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-[#D4AF37]/40 text-center">
+                    <div className="text-sm font-extrabold text-[#D4AF37] leading-none">{completedCount}/3</div>
+                    <div className="text-[10px] text-slate-400 mt-0.5">Hoje</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Barra de Progresso */}
+              <div className="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                <div
+                  className="h-full bg-gradient-to-r from-orange-400 via-[#D4AF37] to-emerald-400 transition-all duration-500"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+
+              {/* 3 Missões Clicáveis */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('explorer', { bookId: dailyChapter.bookId, chapter: dailyChapter.chapter })}
+                  className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                    streakState.missions.readChapter
+                      ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
+                      : 'bg-slate-900/75 border-slate-700/80 hover:border-[#D4AF37] text-white'
+                  }`}
+                >
+                  <div className="flex items-center space-x-3 min-w-0">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${streakState.missions.readChapter ? 'bg-emerald-500/20 text-emerald-400' : 'bg-[#1E3E62] text-[#D4AF37]'}`}>
+                      {streakState.missions.readChapter ? <CheckCircle2 className="w-5 h-5" /> : <BookOpen className="w-4 h-4" />}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold truncate">
+                        1. Ler {dailyChapter.bookName} {dailyChapter.chapter}
+                      </div>
+                      <div className="text-[11px] text-slate-400 truncate">{dailyChapter.theme}</div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('quizzes')}
+                  className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                    streakState.missions.quiz
+                      ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
+                      : 'bg-slate-900/75 border-slate-700/80 hover:border-[#D4AF37] text-white'
+                  }`}
+                >
+                  <div className="flex items-center space-x-3 min-w-0">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${streakState.missions.quiz ? 'bg-emerald-500/20 text-emerald-400' : 'bg-[#1E3E62] text-amber-300'}`}>
+                      {streakState.missions.quiz ? <CheckCircle2 className="w-5 h-5" /> : <Trophy className="w-4 h-4" />}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold truncate">2. Desafio Relâmpago</div>
+                      <div className="text-[11px] text-slate-400 truncate">Responder a 1 pergunta no Quiz</div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openCharacterChat(dailyPersona.id)}
+                  className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                    streakState.missions.personaChat
+                      ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
+                      : 'bg-slate-900/75 border-slate-700/80 hover:border-[#D4AF37] text-white'
+                  }`}
+                >
+                  <div className="flex items-center space-x-3 min-w-0">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-base ${streakState.missions.personaChat ? 'bg-emerald-500/20 text-emerald-400' : 'bg-[#1E3E62] text-[#D4AF37]'}`}>
+                      {streakState.missions.personaChat ? <CheckCircle2 className="w-5 h-5" /> : <span>{dailyPersona.avatarSymbol}</span>}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold truncate">3. Personagem do Dia</div>
+                      <div className="text-[11px] text-slate-400 truncate">{dailyPersona.name}</div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                </button>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* 3. GALERIA INTERATIVA DE PERSONAGENS BÍBLICAS (PESQUISA + CATEGORIAS) */}
         <div className="space-y-6">

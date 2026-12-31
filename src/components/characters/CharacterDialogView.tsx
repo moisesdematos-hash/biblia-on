@@ -28,6 +28,7 @@ import {
   type PersonaArchetype
 } from '../../data/biblicalPersonasData';
 import { speechService } from '../../services/speechService';
+import { completeDailyMission } from '../../services/dailyStreakService';
 import {
   contemplativeAudioService,
   SOUNDSCAPE_PRESETS,
@@ -930,6 +931,7 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
   const handleSendMessage = (textToSend?: string, overrideMembers?: BiblicalPersona[]) => {
     const q = (textToSend || inputQuery).trim();
     if (!q) return;
+    completeDailyMission('personaChat');
 
     const userMsg: DialogMessage = {
       id: `usr_${Date.now()}`,
@@ -1673,6 +1675,30 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
 
             {/* Barra de Ações Compacta & Sem Poluição Visual */}
             <div className="flex items-center space-x-1 sm:space-x-1.5 shrink-0">
+              {/* Botão Ouvir História (Podcast do Personagem) */}
+              <button
+                onClick={() => {
+                  const storyId = `story_${selectedPersona.id}`;
+                  const storyText = `${selectedPersona.name}. ${selectedPersona.title}. Período histórico: ${selectedPersona.historicalPeriod}. ${selectedPersona.biographyContext} Temas principais: ${selectedPersona.keyThemes.join('. ')}.`;
+                  handleSpeak(storyId, storyText);
+                }}
+                className={`px-2 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 border transition-all cursor-pointer ${
+                  isSpeakingId === `story_${selectedPersona.id}`
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60 animate-pulse'
+                    : 'border-transparent text-slate-400 hover:text-[#D4AF37] hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+                title="Ouvir a história e biografia desta personagem em estilo podcast"
+              >
+                {isSpeakingId === `story_${selectedPersona.id}` ? (
+                  <VolumeX className="w-4 h-4 text-rose-400" />
+                ) : (
+                  <Volume2 className="w-4 h-4 text-emerald-400" />
+                )}
+                <span className="text-[10px] font-mono hidden xl:inline">
+                  {isSpeakingId === `story_${selectedPersona.id}` ? 'Parar' : 'História'}
+                </span>
+              </button>
+
               {/* Botão Teatro Bíblico Ao Vivo */}
               <button
                 onClick={() => setShowTheaterModal(true)}
