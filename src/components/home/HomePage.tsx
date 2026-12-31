@@ -290,13 +290,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </span>
             <Users className="w-3.5 h-3.5 text-emerald-500" />
             <span>
-              {globalStats.onlineNow !== null || globalStats.uniqueReaders !== null
-                ? `${(globalStats.onlineNow ?? 1).toLocaleString()} Online Agora • ${
-                    globalStats.uniqueReaders !== null
-                      ? `${globalStats.uniqueReaders.toLocaleString()} Leitores Diferentes`
-                      : `${(globalStats.globalTotal ?? 0).toLocaleString()} Visitas`
-                  }`
-                : 'Comunidade Global • Estudo Bíblico Gratuito'}
+              {(globalStats.onlineNow ?? 1).toLocaleString()} Online Agora •{' '}
+              {globalStats.uniqueReaders !== null
+                ? `${globalStats.uniqueReaders.toLocaleString()} Leitores Diferentes`
+                : 'A sincronizar leitores...'}
             </span>
           </div>
         </div>
