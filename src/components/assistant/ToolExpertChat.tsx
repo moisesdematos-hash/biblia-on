@@ -57,7 +57,7 @@ export const ToolExpertChat: React.FC<ToolExpertChatProps> = ({
     {
       id: 'welcome_expert',
       sender: 'assistant',
-      text: `Olá! Sou o **Especialista do BIBLIA ON**, atualizado com toda a composição atual da plataforma.\n\nPosso guiar-te pela **Bíblia (66 Livros com Áudio Contínuo e troca automática TNM/NBV/ARC/NVI)**, pelas **197 Figuras Bíblicas** (com história narrada e proteção cronológica), pelo **Laboratório Vivo** (Tribunal Bíblico, Edição do Ano, Simulador "E Se...?" e Jornadas Bíblicas), pelos **Historiadores & Concílio de Niceia (325 EC)**, pela **Ofensiva Diária**, pelos **Desafios Infinitos** e pelos **Cartões WhatsApp 1-Clique**.\n\nComo posso ajudar-te hoje?`,
+      text: `Olá! Sou o **Especialista do BIBLIA ON**, capacitado com **domínio completo da Bíblia (66 Livros)** e atualizado com toda a plataforma.\n\nPodes fazer-me **qualquer pergunta bíblica, doutrinal, histórica ou profética** (sobre Jeová, Jesus Cristo, o Reino, Apocalipse, a alma, a ressurreição ou história das religiões) — ou pedir orientação sobre o **Laboratório Vivo**, as **197 Figuras Bíblicas**, a **Bíblia com Áudio Contínuo**, os **Historiadores & Niceia** e os **Desafios Infinitos**.\n\nComo posso ajudar-te hoje?`,
       actions: [
         { label: 'Laboratório Vivo', tab: 'lab', icon: 'Scale' },
         { label: 'Jesus & Figuras (197)', tab: 'personas', icon: 'Tv' },
@@ -66,10 +66,10 @@ export const ToolExpertChat: React.FC<ToolExpertChatProps> = ({
         { label: 'Desafios Infinitos', tab: 'quizzes', icon: 'Infinity' }
       ],
       suggestedFollowUps: [
-        'O que posso fazer no Laboratório Vivo (Tribunal, Edição do Ano, E Se, Jornadas)?',
-        'Como funciona a Ofensiva Diária, o Áudio Contínuo e os Cartões WhatsApp?',
-        'Como conversar com Josefo e os protagonistas de Niceia?',
-        'Como funciona o Quiz Difícil e o botão Gerar Novo Jogo?'
+        'O que a Bíblia ensina sobre o nome de Deus, Jesus e o Reino?',
+        'Como a Bíblia explica a alma, a morte e a ressurreição?',
+        'O que simbolizam Babilónia a Grande e a Grande Multidão em Apocalipse?',
+        'O que posso fazer no Laboratório Vivo (Tribunal, Edição do Ano, E Se, Jornadas)?'
       ],
       timestamp: Date.now()
     }

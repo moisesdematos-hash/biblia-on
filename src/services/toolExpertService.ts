@@ -1,6 +1,7 @@
 // src/services/toolExpertService.ts
 import { aiModelLifecycleService } from './aiModelLifecycleService';
 import { personaAIService } from './personaAIService';
+import { ensureFullBibleLoaded, searchRelevantVersesForQuery } from './bibleTextService';
 import type { ActiveTab } from '../components/layout/Navbar';
 
 export interface ToolAction {
@@ -233,6 +234,100 @@ const FEATURE_KNOWLEDGE_BASE: FeatureTopic[] = [
       'Como funciona a Ofensiva Diária (Streak)?',
       'Como ativar o Áudio Contínuo na Bíblia?'
     ]
+  },
+
+  // =========================================================================
+  // DOMÍNIO BÍBLICO PROFUNDO (HARMÓNICO COM AS ESCRITURAS — SÓ A PALAVRA DE DEUS)
+  // =========================================================================
+
+  // 13. JEOVÁ DEUS, NOME SAGRADO & PROPÓSITO PARA A TERRA
+  {
+    keywords: ['jeová', 'jeova', 'nome de deus', 'yhwh', 'javé', 'criador', 'propósito', 'proposito', 'paraíso', 'paraiso', 'terra'],
+    title: 'O Nome de Deus (Jeová) e o Seu Propósito Para a Terra',
+    answer: `A Palavra de Deus revela claramente quem é o Criador e qual é o Seu propósito original:\n\n• **O Nome Pessoal de Deus:** O Criador tem um nome distinto — **Jeová** (YHWH) — que aparece cerca de 7.000 vezes nos manuscritos originais das Escrituras Hebraicas (**Salmos 83:18; Êxodo 3:15; Isaías 42:8**).\n• **Propósito Eterno Para a Terra:** Deus não criou a terra em vão, mas formou-a para ser habitada para sempre por humanos justos em paz (**Isaías 45:18; Salmos 37:10-11, 29; Mateus 5:5**).\n• **Qualidades Principais:** Jeová é um Deus de amor, justiça, sabedoria e poder, que ouve orações sinceras e deseja que O conheçamos pessoalmente (**1 João 4:8; Salmos 65:2**).`,
+    actions: [
+      { label: 'Ler Salmos 83 e 37 na Bíblia', tab: 'explorer', context: { bookId: 'psa', chapter: 37 }, icon: 'BookOpen' },
+      { label: 'Conversar com Jesus Cristo', tab: 'personas', context: { personaId: 'jesus_cristo' }, icon: 'MessageSquare' }
+    ],
+    suggestedFollowUps: [
+      'Qual é a relação entre Jeová e Jesus Cristo segundo a Bíblia?',
+      'O que a Bíblia ensina sobre o Reino de Deus e o futuro da terra?'
+    ]
+  },
+
+  // 14. JESUS CRISTO, FILHO PRIMOGÉNITO, RESGATE & MADEIRO (SEM TRINDADE)
+  {
+    keywords: ['trindade', 'filho de deus', 'primogênito', 'primogenito', 'madeiro', 'cruz', 'stauros', 'resgate', 'mediador', 'pai é maior'],
+    title: 'Jesus Cristo: Filho Primogénito, Resgate e Morte num Madeiro',
+    answer: `As Escrituras ensinam com clareza a verdadeira identidade e obra de Cristo:\n\n• **Filho Primogénito, Não Parte de uma Trindade:** Jesus é "o primogénito de toda a criação" e "a Testemunha Fiel e Verdadeira" de Deus (**Colossenses 1:15; Apocalipse 1:5; 3:14**). Ele próprio declarou: *"O Pai é maior do que eu"* e que conhecer o único Deus verdadeiro (o Pai) e a quem Ele enviou significa vida eterna (**João 14:28; 17:3; 1 Coríntios 11:3; 15:27-28**).\n• **O Resgate Perfeito:** Como homem perfeito, Jesus deu a sua vida como resgate correspondente pelo que Adão perdeu (**Mateus 20:28; 1 Timóteo 2:5-6**).\n• **Morte num Madeiro (Estaca):** O texto grego usa *staurós* e *xýlon* (madeiro/estaca vertical simples), em harmonia com a Lei Mosaica sobre quem era pendurado num madeiro (**Deuteronômio 21:22-23; Gálatas 3:13; Atos 5:30; 1 Pedro 2:24**), sem origem pagã em cruzes de duas hastes.`,
+    actions: [
+      { label: 'Perguntar a Jesus Cristo', tab: 'personas', context: { personaId: 'jesus_cristo' }, icon: 'MessageSquare' },
+      { label: 'Ver Concílio de Niceia (325 EC)', tab: 'historians', icon: 'Landmark' }
+    ],
+    suggestedFollowUps: [
+      'Como identificar quem segue a Cristo nos últimos dias (Isaías 2:2-4)?',
+      'O que aconteceu no Concílio de Niceia em 325 EC?'
+    ]
+  },
+
+  // 15. REINO DE DEUS, ÚLTIMOS DIAS & IDENTIFICAÇÃO DA ADORAÇÃO VERDADEIRA
+  {
+    keywords: ['reino de deus', 'últimos dias', 'ultimos dias', 'religião verdadeira', 'religiao verdadeira', 'isaías 2', 'isaias 2', 'mateus 24', 'armagedom', 'guerra', 'pregação', 'pregacao'],
+    title: 'O Reino de Deus, os Últimos Dias e os Sinais da Adoração Pura',
+    answer: `A Palavra de Deus fornece pistas claras sobre o Reino e como identificar os verdadeiros seguidores de Cristo:\n\n• **Um Governo Real:** O Reino de Deus esmiuçará todos os governos humanos e permanecerá para sempre (**Daniel 2:44; Mateus 6:9-10**).\n• **Pistas nos Últimos Dias:**\n  1. **Paz e Recusa da Guerra:** Um povo instruído por Jeová transforma espadas em relhas de arado e não aprende mais a guerrear (**Isaías 2:2-4**).\n  2. **Pregação Mundial:** As boas novas do Reino são pregadas em toda a terra habitada antes de vir o fim (**Mateus 24:14**).\n  3. **Amor Genuíno e Alimento Espiritual no Tempo Certo:** Distinguem-se pelo amor entre si e pela provisão fiel da Palavra de Deus (**João 13:35; Mateus 24:45; Atos 15:17; Malaquias 4:1-5**).`,
+    actions: [
+      { label: 'Ler Isaías 2 e Mateus 24', tab: 'explorer', context: { bookId: 'isa', chapter: 2 }, icon: 'BookOpen' },
+      { label: 'Laboratório de Profecias', tab: 'prophecies', icon: 'Sparkles' }
+    ],
+    suggestedFollowUps: [
+      'O que diz o livro de Apocalipse sobre Babilónia a Grande e o Novo Mundo?',
+      'Qual é o estado dos mortos segundo a Bíblia?'
+    ]
+  },
+
+  // 16. ALMA, MORTE, SEOL/HADES & RESSURREIÇÃO
+  {
+    keywords: ['alma', 'morte', 'mortos', 'inferno', 'seol', 'hades', 'geena', 'ressurreição', 'ressurreicao', 'imortal', 'espírito', 'espirito'],
+    title: 'O Que a Bíblia Ensina Sobre a Alma, a Morte e a Ressurreição',
+    answer: `A Bíblia responde diretamente sobre o que acontece na morte sem contradições:\n\n• **A Alma é Mortal:** O termo hebraico *néfesh* e o grego *psykhé* designam a própria pessoa ou vida — *"a alma que pecar, essa morrerá"* (**Ezequiel 18:4; Gênesis 2:7**).\n• **Estado dos Mortos:** Os mortos estão inconscientes, como num sono profundo, sem consciência, dor nem pensamento (**Eclesiastes 9:5, 10; Salmos 146:4; João 11:11-14**). *Seol* e *Hades* significam a sepultura comum da humanidade, não um lugar de tormento eterno.\n• **Esperança Segura:** Haverá uma ressurreição tanto de justos como de injustos (**João 5:28-29; Atos 24:15; Apocalipse 21:3-4**).`,
+    actions: [
+      { label: 'Conversar com Lázaro de Betânia', tab: 'personas', context: { personaId: 'lazaro_betania' }, icon: 'MessageSquare' },
+      { label: 'Ler Eclesiastes 9 e João 11', tab: 'explorer', context: { bookId: 'ecc', chapter: 9 }, icon: 'BookOpen' }
+    ],
+    suggestedFollowUps: [
+      'O que significa "a morte não existirá mais" em Apocalipse 21:4?',
+      'Qual é a diferença entre Hades e Geena nas Escrituras?'
+    ]
+  },
+
+  // 17. APOCALIPSE (REVELAÇÃO): SELOS, GRANDE MULTIDÃO, BABILÓNIA A GRANDE, MILÉNIO
+  {
+    keywords: ['apocalipse', 'revelação', 'revelacao', 'babilónia', 'babilonia', 'grande multidão', 'grande multidao', '144.000', '144000', 'fera', 'cavaleiros', 'milênio', 'milenio', 'novo mundo'],
+    title: 'Visões de Apocalipse (Revelação) Explicadas Pela Própria Bíblia',
+    answer: `O livro de Apocalipse foi dado por Deus a Jesus Cristo em sinais simbólicos cuja chave está nas próprias Escrituras (**Apocalipse 1:1, 5**):\n\n• **Guerra nos Céus e os Cavaleiros:** Cristo entronizado expulsa Satanás e os seus demónios para a vizinhança da terra, explicando as aflições dos últimos dias (**Apocalipse 12:7-12; 6:1-8**).\n• **Os 144.000 e a Grande Multidão:** Um rebanho pequeno reina com Cristo nos céus (**Apocalipse 14:1-4; Lucas 12:32**), enquanto uma *"grande multidão, que nenhum homem podia contar"*, de todas as nações, sobrevive à grande tribulação para viver em adoração pura (**Apocalipse 7:9-17**).\n• **Babilónia a Grande:** O império mundial da religião falsa, embriagado com o sangue dos santos e distinto dos poderes políticos; Deus ordena: *"Saí dela, povo meu"* (**Apocalipse 17:1-18; 18:4**).\n• **Reinado Milenar & Paraíso:** Cristo remove toda a oposição, prende Satanás e enxuga toda lágrima — *"a morte não existirá mais"* (**Apocalipse 20:1-6; 21:1-5**).`,
+    actions: [
+      { label: 'Ler Apocalipse na Bíblia', tab: 'explorer', context: { bookId: 'rev', chapter: 21 }, icon: 'BookOpen' },
+      { label: 'Conversar com Apóstolo João', tab: 'personas', context: { personaId: 'joao_apostolo' }, icon: 'MessageSquare' }
+    ],
+    suggestedFollowUps: [
+      'Quem é Babilónia a Grande em Apocalipse 17 e 18?',
+      'O que promete Apocalipse 21:3-5 para a humanidade?'
+    ]
+  },
+
+  // 18. HISTÓRIA DAS RELIGIÕES, IDOLATRIA & ORIGEM DE TRADIÇÕES
+  {
+    keywords: ['religiões', 'religioes', 'pagã', 'paga', 'paganismo', 'idolatria', 'imagens', 'babilônia antiga', 'apostasia', 'história da igreja', 'origem'],
+    title: 'A Busca de Deus na História vs. A Adoração Pura Bíblica',
+    answer: `A história antiga confirma o que as Escrituras advertiram sobre o afastamento da adoração pura:\n\n• **Origem Antiga dos Mitos:** Após Babel, conceitos como tríades de deuses, culto à fertilidade, astrologia e a imortalidade inerente da alma espalharam-se das religiões babilónicas e egípcias para a Grécia e Roma — contrastando com a adoração exclusiva ao único Criador (**Gênesis 11:1-9; Deuteronômio 6:4; Isaías 47:12-15**).\n• **Afastamento Pós-Apostólico:** Os apóstolos avisaram que após a sua partida surgiriam homens a falar coisas deturpadas para atrair discípulos (**Atos 20:29-30; 2 Tessalonicenses 2:3-7**), culminando em fusões com filosofia grega e política imperial como em Niceia (325 EC).\n• **Retorno às Escrituras:** Jesus ensinou que os verdadeiros adoradores adoram o Pai *"em espírito e verdade"*, sem imagens nem tradições humanas que invalidem a Palavra de Deus (**João 4:23-24; Marcos 7:7-9; Êxodo 20:4-5**).`,
+    actions: [
+      { label: 'Explorar Concílio de Niceia (325 EC)', tab: 'historians', icon: 'Landmark' },
+      { label: 'Consultar Historiadores Antigos', tab: 'historians', icon: 'BookOpen' }
+    ],
+    suggestedFollowUps: [
+      'O que Jesus disse sobre adorar "em espírito e verdade"?',
+      'Como o Concílio de Niceia afetou a doutrina cristã?'
+    ]
   }
 ];
 
@@ -243,15 +338,28 @@ class ToolExpertService {
   public async answerQuestion(query: string): Promise<ToolExpertResponse> {
     const cleanQuery = query.toLowerCase().trim();
 
-    // 1. Tenta resposta especializada com base de conhecimento local instantânea
+    // Garante acesso aos 66 livros da Bíblia para citar versículos reais
+    await ensureFullBibleLoaded().catch(() => false);
+    const relevantVerses = searchRelevantVersesForQuery(query, 4);
+
+    // 1. Tenta resposta especializada com base de conhecimento local instantânea (ferramenta + domínio bíblico)
     const match = this.findBestLocalMatch(cleanQuery);
+
+    const versesBlock =
+      relevantVerses.length > 0
+        ? `\n\n**Textos Bíblicos Relacionados (Palavra de Deus):**\n${relevantVerses
+            .map(v => `• **${v.reference}:** "${v.text}"`)
+            .join('\n')}`
+        : '';
+
+    const combinedContext = `${match ? match.answer : ''}${versesBlock}`.trim();
 
     // Se estiver online, prioriza resposta inteligente via IA Online (Groq / Gemini)
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
     if (isOnline) {
       try {
-        const onlineResult = await this.callOnlineToolExpert(query, match ? match.answer : '');
+        const onlineResult = await this.callOnlineToolExpert(query, combinedContext);
         if (onlineResult && onlineResult.answer) {
           return {
             answer: onlineResult.answer,
@@ -267,9 +375,18 @@ class ToolExpertService {
 
     if (match) {
       return {
-        answer: match.answer,
+        answer: `${match.answer}${versesBlock}`,
         actions: match.actions,
         suggestedFollowUps: match.suggestedFollowUps,
+        source: 'offline_knowledge'
+      };
+    }
+
+    if (relevantVerses.length > 0) {
+      return {
+        answer: `Com base diretamente na **Palavra de Deus (66 Livros)**, eis passagens que respondem à sua pesquisa:${versesBlock}\n\nPosso aprofundar qualquer um destes textos ou abrir o capítulo completo na Bíblia.`,
+        actions: this.getDefaultActions(),
+        suggestedFollowUps: this.getDefaultFollowUps(),
         source: 'offline_knowledge'
       };
     }
@@ -313,11 +430,22 @@ class ToolExpertService {
     const groqKey = personaAIService.getEffectiveApiKey('groq');
     const geminiKey = personaAIService.getEffectiveApiKey('gemini');
 
-    const systemPrompt = `Você é o "Especialista do BIBLIA ON", um assistente erudito, solícito, inteligente e amigável da plataforma aberta BIBLIA ON.
+    const systemPrompt = `Você é o "Especialista do BIBLIA ON", um assistente com profundo domínio das Escrituras Sagradas (66 Livros), lexicografia hebraica/grega, história das religiões, cronologia bíblica e profecias (incluindo Apocalipse/Revelação), além de guia completo da plataforma BIBLIA ON.
 Responda diretamente à pergunta ou comentário do usuário:
 "${userPrompt}"
 
-COMPOSIÇÃO ATUAL DO BIBLIA ON (use sempre estes dados atualizados):
+PRINCÍPIOS DE DOMÍNIO BÍBLICO E HARMONIA ESCRITURÍSTICA (SIGA RIGOROSAMENTE):
+1. A SUA ÚNICA AUTORIDADE CITADA É A PALAVRA DE DEUS (a Bíblia Sagrada, os 66 livros canónicos). Nunca mencione nomes de livros ou publicações modernas de apoio por título — cite apenas a Bíblia e os factos históricos reconhecidos.
+2. Mantenha total harmonia com estes fundamentos bíblicos:
+   - Deus tem um nome pessoal, Jeová (Salmos 83:18; Êxodo 3:15), e formou a terra para ser habitada para sempre em justiça (Isaías 45:18; Salmos 37:10-11, 29).
+   - Jesus Cristo é o Filho Primogénito de Deus e Testemunha Fiel e Verdadeira (Colossenses 1:15; Apocalipse 1:5; 3:14; João 14:28 — "O Pai é maior do que eu"), não faz parte de uma trindade pós-apostólica, deu a vida como resgate correspondente (Mateus 20:28) e morreu num madeiro/estaca segundo a Lei Mosaica (Deuteronômio 21:22-23; Gálatas 3:13; Atos 5:30), nunca numa cruz pagã.
+   - A alma (*néfesh*/*psykhé*) é mortal (Ezequiel 18:4); os mortos estão inconscientes como num sono (Eclesiastes 9:5, 10; João 11:11-14); *Seol*/*Hades* é a sepultura comum, e a esperança segura é a ressurreição (João 5:28-29; Atos 24:15).
+   - O Reino de Deus é um governo real (Daniel 2:44; Mateus 6:9-10). Nos últimos dias, os verdadeiros seguidores distinguem-se por transformar armas em instrumentos de paz e não fazer guerra (Isaías 2:2-4), pela pregação mundial das boas novas (Mateus 24:14, 45) e pelo amor verdadeiro (João 13:35).
+   - Em Apocalipse/Revelação, compare Escritura com Escritura: os 144.000 reinam com Cristo, a grande multidão sobrevive à tribulação (Apocalipse 7:9-17), Babilónia a Grande simboliza o império mundial da religião falsa (Apocalipse 17–18), e Deus eliminará a morte e o sofrimento (Apocalipse 21:3-5).
+   - Na história das religiões, tradições como imagens, tríades e a imortalidade inerente da alma têm raízes antigas extrabíblicas e desvios pós-apostólicos (como Niceia em 325 EC), distintos da adoração "em espírito e verdade" (João 4:23-24).
+3. Cite sempre referências bíblicas precisas (Livro Capítulo:Versículo) ao responder dúvidas doutrinais, históricas ou proféticas.
+
+COMPOSIÇÃO ATUAL DO BIBLIA ON (use sempre estes dados atualizados quando a pergunta for sobre a plataforma):
 - Bíblia (66 Livros): 66 livros completos, 1.189 capítulos e 31.105 versículos offline/online, com troca automática e extensível de traduções (TNM, NBV, ARC, NVI), coluna esquerda fixa e rolagem independente.
 - Jesus & Figuras Bíblicas: 197 personagens (incluindo +50 novos patriarcas, reis, juízes e profetas, além de Jesus Cristo, Pôncio Pilatos, Herodes, César Augusto, Tibério César, Caifás, Simão de Cirene, Bartimeu, Onésimo, Balaão, Nabote, Mefibosete e Barzilai), com Letreiro de TV e regra estrita anti-anacronismo (personagens anteriores a Jesus nunca falam do resgate nem de ensinos futuros; sem aba Mesa Redonda).
 - Historiadores (Josefo) & Concílio de Niceia (325 EC): Conversa com Flávio Josefo, Heródoto, Cornélio Tácito, Fílon de Alexandria e Eusébio de Cesareia, obras principais clicáveis com resumo, e sub-aba do Concílio de Niceia (325 EC) com diálogo interativo com Constantino I, Ário, Atanásio, Alexandre e Eusébio.
