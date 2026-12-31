@@ -13,7 +13,9 @@ import {
   Gavel,
   ArrowRight,
   Compass,
-  MapPin
+  MapPin,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import {
   BIBLICAL_TRIALS,
@@ -44,7 +46,21 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
   // 1. Tribunal Bíblico
   const [selectedTrial, setSelectedTrial] = useState<BiblicalTrial>(BIBLICAL_TRIALS[0]);
   const [askedQuestions, setAskedQuestions] = useState<Record<string, boolean>>({});
+  const [collapsedWitnesses, setCollapsedWitnesses] = useState<Record<string, boolean>>({});
   const [selectedVerdictId, setSelectedVerdictId] = useState<string | null>(null);
+
+  const toggleAllTrialLines = (open: boolean) => {
+    const nextQ: Record<string, boolean> = {};
+    const nextW: Record<string, boolean> = {};
+    selectedTrial.witnesses.forEach((w) => {
+      nextW[`${selectedTrial.id}_${w.personaId}`] = !open;
+      w.crossExamQA.forEach((_, idx) => {
+        nextQ[`${selectedTrial.id}_${w.personaId}_${idx}`] = open;
+      });
+    });
+    setCollapsedWitnesses(nextW);
+    setAskedQuestions(nextQ);
+  };
 
   // 2. Edição Histórica do Ano
   const [selectedYear, setSelectedYear] = useState<YearChronicle>(YEAR_CHRONICLES[0]);
@@ -226,16 +242,37 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
 
             {/* Testemunhas & Interrogatório Cruzado */}
             <div className="space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Testemunhas em Audiência (Clique nas Perguntas para Interrogar)
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Testemunhas em Audiência (Clique nas Perguntas para Abrir / Fechar)
+                </h3>
+                <div className="flex items-center space-x-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleAllTrialLines(true)}
+                    className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/40 text-[11px] font-bold cursor-pointer transition-colors"
+                  >
+                    + Abrir Todas as Conversas
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleAllTrialLines(false)}
+                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 text-[11px] font-bold cursor-pointer transition-colors"
+                  >
+                    − Fechar Todas
+                  </button>
+                </div>
+              </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {selectedTrial.witnesses.map((w) => (
+                {selectedTrial.witnesses.map((w) => {
+                  const witnessKey = `${selectedTrial.id}_${w.personaId}`;
+                  const isWitnessCollapsed = Boolean(collapsedWitnesses[witnessKey]);
+                  return (
                   <div
                     key={w.personaId}
                     className="rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 space-y-4"
                   >
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center space-x-3">
                         <div className="w-11 h-11 rounded-full bg-[#1E3E62] border border-[#D4AF37]/60 flex items-center justify-center text-2xl shrink-0">
                           {w.avatar}
@@ -247,53 +284,74 @@ export const UnthinkableLabView: React.FC<UnthinkableLabViewProps> = ({
                           </span>
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => openPersonaInterview(w.personaId)}
-                        className="px-2.5 py-1.5 rounded-xl bg-[#1E3E62] hover:bg-[#28507d] text-[#D4AF37] text-[11px] font-semibold flex items-center space-x-1 cursor-pointer shrink-0"
-                        title={`Abrir diálogo completo com ${w.name}`}
-                      >
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        <span>Entrevistar</span>
-                      </button>
+                      <div className="flex items-center space-x-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCollapsedWitnesses(prev => ({ ...prev, [witnessKey]: !prev[witnessKey] }))
+                          }
+                          className="px-2 py-1.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-semibold flex items-center space-x-1 cursor-pointer"
+                          title={isWitnessCollapsed ? 'Abrir linha de conversa desta testemunha' : 'Fechar linha de conversa desta testemunha'}
+                        >
+                          {isWitnessCollapsed ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
+                          <span>{isWitnessCollapsed ? 'Abrir' : 'Fechar'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openPersonaInterview(w.personaId)}
+                          className="px-2.5 py-1.5 rounded-xl bg-[#1E3E62] hover:bg-[#28507d] text-[#D4AF37] text-[11px] font-semibold flex items-center space-x-1 cursor-pointer"
+                          title={`Abrir diálogo completo com ${w.name}`}
+                        >
+                          <MessageSquare className="w-3.5 h-3.5" />
+                          <span>Entrevistar</span>
+                        </button>
+                      </div>
                     </div>
 
-                    <blockquote className="text-xs sm:text-sm italic text-slate-700 dark:text-slate-200 border-l-2 border-[#D4AF37] pl-3 py-0.5">
-                      "{w.openingStatement}"
-                    </blockquote>
+                    {!isWitnessCollapsed && (
+                      <>
+                        <blockquote className="text-xs sm:text-sm italic text-slate-700 dark:text-slate-200 border-l-2 border-[#D4AF37] pl-3 py-0.5">
+                          "{w.openingStatement}"
+                        </blockquote>
 
-                    <div className="space-y-2.5">
-                      {w.crossExamQA.map((qa, idx) => {
-                        const qKey = `${selectedTrial.id}_${w.personaId}_${idx}`;
-                        const isAsked = Boolean(askedQuestions[qKey]);
-                        return (
-                          <div key={qKey} className="space-y-2">
-                            <button
-                              type="button"
-                              onClick={() => setAskedQuestions(prev => ({ ...prev, [qKey]: true }))}
-                              className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                                isAsked
-                                  ? 'bg-[#1E3E62]/40 border-[#D4AF37]/50 text-[#D4AF37]'
-                                  : 'bg-white dark:bg-[#0B192C] border-slate-300 dark:border-slate-700 hover:border-[#D4AF37] text-slate-800 dark:text-slate-200'
-                              }`}
-                            >
-                              <span>⚖️ Perguntar: "{qa.question}"</span>
-                              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                            </button>
-                            {isAsked && (
-                              <div className="p-3.5 rounded-xl bg-white dark:bg-[#0B192C] border border-[#D4AF37]/30 text-xs text-slate-700 dark:text-slate-200 space-y-1.5 animate-in fade-in duration-200">
-                                <p className="leading-relaxed">"{qa.answer}"</p>
-                                <div className="text-[10px] font-mono text-[#D4AF37]">
-                                  Base Bíblica: {qa.scriptureRef}
-                                </div>
+                        <div className="space-y-2.5">
+                          {w.crossExamQA.map((qa, idx) => {
+                            const qKey = `${selectedTrial.id}_${w.personaId}_${idx}`;
+                            const isAsked = Boolean(askedQuestions[qKey]);
+                            return (
+                              <div key={qKey} className="space-y-2">
+                                <button
+                                  type="button"
+                                  onClick={() => setAskedQuestions(prev => ({ ...prev, [qKey]: !prev[qKey] }))}
+                                  className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                                    isAsked
+                                      ? 'bg-[#1E3E62]/40 border-[#D4AF37]/50 text-[#D4AF37]'
+                                      : 'bg-white dark:bg-[#0B192C] border-slate-300 dark:border-slate-700 hover:border-[#D4AF37] text-slate-800 dark:text-slate-200'
+                                  }`}
+                                >
+                                  <span>⚖️ Perguntar: "{qa.question}"</span>
+                                  <span className="inline-flex items-center space-x-1 text-[10px] font-mono shrink-0">
+                                    <span>{isAsked ? 'Fechar' : 'Abrir'}</span>
+                                    {isAsked ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                                  </span>
+                                </button>
+                                {isAsked && (
+                                  <div className="p-3.5 rounded-xl bg-white dark:bg-[#0B192C] border border-[#D4AF37]/30 text-xs text-slate-700 dark:text-slate-200 space-y-1.5 animate-in fade-in duration-200">
+                                    <p className="leading-relaxed">"{qa.answer}"</p>
+                                    <div className="text-[10px] font-mono text-[#D4AF37]">
+                                      Base Bíblica: {qa.scriptureRef}
+                                    </div>
+                                  </div>
+                                )}
                               </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
+                            );
+                          })}
+                        </div>
+                      </>
+                    )}
                   </div>
-                ))}
+                );
+                })}
               </div>
             </div>
 

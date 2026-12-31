@@ -330,6 +330,183 @@ export const BIBLICAL_TRIALS: BiblicalTrial[] = [
     ],
     actualOutcome: 'Embora reconhecido inocente, o apelo de Paulo garantiu a sua viagem oficial até Roma sob escolta, onde deu testemunho na própria capital do Império.',
     scriptureRefs: ['Atos 25:1–26:32']
+  },
+  {
+    id: 'trial_daniel_leoes',
+    title: 'Daniel diante dos Sátrapas e do Rei Dario',
+    eraLabel: 'c. 538 a.C.',
+    location: 'Palácio de Babilónia (Sob Domínio Medo-Persa)',
+    summary: 'Invejosos da integridade de Daniel, os sátrapas convencem o Rei Dario a assinar uma lei irrevogável proibindo qualquer petição a deuses ou homens por trinta dias, exceto ao rei.',
+    applicableLaws: [
+      'Lei dos Medos e Persas (Daniel 6:8, 12): Um decreto real selado não pode ser revogado nem pelo próprio rei.',
+      'Primeiro Mandamento (Êxodo 20:3; Daniel 6:10): A devoção exclusiva pertence somente a Jeová.'
+    ],
+    witnesses: [
+      {
+        personaId: 'daniel',
+        name: 'Profeta Daniel',
+        role: 'Acusado',
+        avatar: '🦁',
+        openingStatement: 'Mesmo sabendo que o decreto fora assinado, continuei a ajoelhar-me três vezes ao dia com as janelas abertas na direção de Jerusalém, orando e dando graças ao meu Deus, como sempre fizera.',
+        crossExamQA: [
+          {
+            question: 'Por que não oraste apenas em segredo durante trinta dias para evitar a cova dos leões?',
+            answer: 'Mudar o meu hábito público de oração por medo humano teria parecido negar a minha lealdade a Jeová diante dos oficiais. Obedecer a Deus vale mais do que preservar a vida física.',
+            scriptureRef: 'Daniel 6:10'
+          },
+          {
+            question: 'O que aconteceu dentro da cova durante a noite?',
+            answer: 'O meu Deus enviou o Seu anjo e fechou a boca dos leões, e eles não me fizeram mal nenhum, porque fui achado inocente diante Dele e também diante do rei.',
+            scriptureRef: 'Daniel 6:22'
+          }
+        ]
+      },
+      {
+        personaId: 'dario_medo',
+        name: 'Rei Dario, o Medo',
+        role: 'Juiz',
+        avatar: '👑',
+        openingStatement: 'Fui enganado pela bajulação dos príncipes. Passei a noite inteira sem dormir e em jejum, esperando que o Deus a quem Daniel serve continuamente o livrasse.',
+        crossExamQA: [
+          {
+            question: 'O que fizeste ao amanhecer quando encontraste Daniel vivo?',
+            answer: 'Mandei tirá-lo imediatamente da cova, ordenei que os acusadores maliciosos fossem lançados nela e promulguei um decreto em todo o reino para que se respeitasse o Deus vivo de Daniel.',
+            scriptureRef: 'Daniel 6:23-27'
+          }
+        ]
+      }
+    ],
+    verdictQuestion: 'Como julgas a atitude de Daniel diante de uma lei humana que colide com a lei de Deus?',
+    verdictOptions: [
+      {
+        id: 'daniel_inocente',
+        label: 'Daniel é inocente — a lei divina tem primazia sobre decretos humanos injustos',
+        isBiblicallySound: true,
+        feedback: 'Exato! Daniel manteve integridade pacífica sem conspirar contra o rei, e Jeová vindicou-o milagrosamente.'
+      },
+      {
+        id: 'daniel_desobediente',
+        label: 'Daniel deveria ter suspendido as orações por 30 dias',
+        isBiblicallySound: false,
+        feedback: 'Incorreto: Quando uma lei humana proíbe a adoração ao Criador, o servo fiel não negocia a sua consciência.'
+      }
+    ],
+    actualOutcome: 'Nenhum ferimento foi encontrado em Daniel porque confiou no seu Deus; os sátrapas conspiradores caíram na própria armadilha.',
+    scriptureRefs: ['Daniel 6:1-28']
+  },
+  {
+    id: 'trial_elias_carmelo',
+    title: 'O Desafio no Monte Carmelo: Jeová vs. Baal',
+    eraLabel: 'c. 920 a.C.',
+    location: 'Cume do Monte Carmelo, Reino de Israel',
+    summary: 'Após três anos e meio de seca, o profeta Elias convoca o Rei Acabe, 450 profetas de Baal e todo o povo para decidir publicamente quem é o Deus verdadeiro.',
+    applicableLaws: [
+      'Pacto da Lei (Deuteronômio 13:1-5; 18:20): Falsa profecia e incitação à idolatria são crimes capitais em Israel.'
+    ],
+    witnesses: [
+      {
+        personaId: 'elias',
+        name: 'Profeta Elias',
+        role: 'Acusação',
+        avatar: '🔥',
+        openingStatement: 'Até quando claudicareis entre duas opiniões diferentes? Se Jeová é o verdadeiro Deus, segui-O; mas se é Baal, segui-o!',
+        crossExamQA: [
+          {
+            question: 'Por que mandaste encharcar o teu altar com doze talhas de água antes de orar?',
+            answer: 'Para eliminar qualquer dúvida ou truque humano. Quando o fogo de Jeová desceu, consumiu o holocausto, a lenha, as pedras, o pó e lambeu até a água na vala!',
+            scriptureRef: '1 Reis 18:33-38'
+          }
+        ]
+      },
+      {
+        personaId: 'acabe',
+        name: 'Rei Acabe',
+        role: 'Testemunha',
+        avatar: '⚠️',
+        openingStatement: 'Os 450 profetas de Baal clamaram da manhã até à tarde e cortaram-se com facas, mas não houve voz nem resposta alguma.',
+        crossExamQA: [
+          {
+            question: 'Qual foi a reação do povo ao ver o fogo cair do céu?',
+            answer: 'Todo o povo caiu com o rosto por terra e exclamou: "Jeová é o verdadeiro Deus! Jeová é o verdadeiro Deus!" — e logo depois veio uma grande chuva.',
+            scriptureRef: '1 Reis 18:39-45'
+          }
+        ]
+      }
+    ],
+    verdictQuestion: 'Que prova encerrou o julgamento no Monte Carmelo?',
+    verdictOptions: [
+      {
+        id: 'jeova_unico_deus',
+        label: 'Jeová respondeu com fogo e chuva, provando que Baal é um ídolo sem vida',
+        isBiblicallySound: true,
+        feedback: 'Exato! A prova pública diante de toda a nação desmascarou o culto a Baal e confirmou Jeová como o único Deus verdadeiro.'
+      },
+      {
+        id: 'ambos_iguais',
+        label: 'Israel podia misturar o culto a Jeová com o de Baal',
+        isBiblicallySound: false,
+        feedback: 'Incorreto: Elias condenou exatamente essa dupla opinião; Jeová exige devoção exclusiva.'
+      }
+    ],
+    actualOutcome: 'Os falsos profetas de Baal foram executados no ribeiro Quisom conforme a Lei Mosaica, e Jeová encerrou a seca enviando chuva abundante.',
+    scriptureRefs: ['1 Reis 18:17-46']
+  },
+  {
+    id: 'trial_ester_hama',
+    title: 'O Banquete do Juízo: Rainha Ester vs. Hamã',
+    eraLabel: 'c. 474 a.C.',
+    location: 'Palácio Real de Susã, Pérsia',
+    summary: 'No segundo banquete preparado por Ester, a rainha revela ao Rei Assuero que o primeiro-ministro Hamã tramou o extermínio dela e de todo o seu povo.',
+    applicableLaws: [
+      'Lei Imperial Persa (Ester 4:11; 8:8): Ninguém entra perante o rei sem ser chamado, e um decreto selado não pode ser anulado — apenas contrabalançado por novo decreto.'
+    ],
+    witnesses: [
+      {
+        personaId: 'ester',
+        name: 'Rainha Ester',
+        role: 'Acusação',
+        avatar: '👑',
+        openingStatement: 'Se achei favor aos teus olhos, ó rei, seja-me dada a minha própria vida e a do meu povo! Porque fomos vendidos para sermos destruídos, mortos e aniquilados.',
+        crossExamQA: [
+          {
+            question: 'Por que esperaste até ao segundo banquete para acusar Hamã?',
+            answer: 'Precisava de sabedoria e do tempo de Deus. Na noite entre os dois banquetes, o rei perdeu o sono e descobriu nos registos que Mardoqueu lhe salvara a vida!',
+            scriptureRef: 'Ester 5:4–6:11'
+          }
+        ]
+      },
+      {
+        personaId: 'assuero_persia',
+        name: 'Rei Assuero (Xerxes I)',
+        role: 'Juiz',
+        avatar: '💍',
+        openingStatement: 'Quem é esse, e onde está aquele que se atreveu a fazer tal coisa? Ao saber que era o perverso Hamã, levantei-me furioso para o jardim.',
+        crossExamQA: [
+          {
+            question: 'Como resolveste o decreto anterior que não podia ser revogado?',
+            answer: 'Entreguei o meu anel de selar a Mardoqueu e autorizei um segundo decreto permitindo aos judeus reunir-se e defender as suas vidas em todas as 127 províncias.',
+            scriptureRef: 'Ester 8:2-11'
+          }
+        ]
+      }
+    ],
+    verdictQuestion: 'Qual foi o ponto de viragem decisivo neste processo?',
+    verdictOptions: [
+      {
+        id: 'coragem_sabedoria',
+        label: 'A coragem de Ester aliada à providência divina na noite de insónia do rei',
+        isBiblicallySound: true,
+        feedback: 'Exato! Ester arriscou a vida após três dias de jejum, e Deus orquestrou os acontecimentos para livrar o Seu povo.'
+      },
+      {
+        id: 'forca_mardoqueu',
+        label: 'Uma revolta armada secreta de Mardoqueu contra Susã',
+        isBiblicallySound: false,
+        feedback: 'Incorreto: Mardoqueu era leal ao rei (chegou a denunciar uma conspiração contra ele) e agiu dentro da legalidade e da fé.'
+      }
+    ],
+    actualOutcome: 'Hamã foi executado na mesma forca que preparara para Mardoqueu, e os judeus celebraram o grande livramento.',
+    scriptureRefs: ['Ester 4:1–9:32']
   }
 ];
 
@@ -505,6 +682,89 @@ export const YEAR_CHRONICLES: YearChronicle[] = [
       }
     ],
     interviewPersonaIds: ['paulo', 'febe', 'lucas', 'timoteo', 'agabo', 'filhas_filipe']
+  },
+  {
+    id: 'year_1513ac',
+    yearLabel: '1513 a.C.',
+    editionNumber: 'Edição da Libertação do Egito',
+    headline: 'Dez Pragas Atingem os Deuses do Egito; Israel Atravessa o Mar Vermelho',
+    subheadline: 'Nação recém-liberta recebe a Lei no Monte Sinai e inaugura a Páscoa',
+    politicalPowers: [
+      { region: 'Egito', ruler: 'Faraó do Êxodo' },
+      { region: 'Israel no Deserto', ruler: 'Moisés (Mediador do Pacto)' }
+    ],
+    livingProphetsAndWitnesses: ['Moisés', 'Sumo Sacerdote Arão', 'Profetisa Miriã', 'Josué', 'Calebe'],
+    booksBeingWritten: ['Gênesis', 'Êxodo (início)', 'Jó (concluído por Moisés em Midiã)'],
+    dispatches: [
+      {
+        tag: 'PÁSCOA & ÊXODO',
+        title: 'Sangue nos umbrais protege os primogénitos em Gósen',
+        summary: 'Após a décima praga, o Faraó deixa partir centenas de milhares de israelitas; dias depois, o seu exército perece no Mar Vermelho.',
+        scriptureRef: 'Êxodo 12–14'
+      },
+      {
+        tag: 'SINAI',
+        title: 'Dez Mandamentos gravados em tábuas de pedra',
+        summary: 'Jeová estabelece o pacto da Lei com Israel junto ao monte Horebe e ordena a construção do tabernáculo.',
+        scriptureRef: 'Êxodo 19–20'
+      }
+    ],
+    interviewPersonaIds: ['moises', 'arao', 'miria', 'farao_exodo', 'josue']
+  },
+  {
+    id: 'year_455ac',
+    yearLabel: '455 a.C.',
+    editionNumber: 'Edição da Reconstrução de Jerusalém',
+    headline: 'Muralhas de Jerusalém Reerguidas em 52 Dias Sob Liderança de Neemias',
+    subheadline: 'Decreto de Artaxerxes no 20.º ano marca o início da contagem profética das 70 semanas',
+    politicalPowers: [
+      { region: 'Império Persa', ruler: 'Rei Artaxerxes I' },
+      { region: 'Província de Judá', ruler: 'Governador Neemias' }
+    ],
+    livingProphetsAndWitnesses: ['Neemias', 'Esdras', 'Malaquias (contemporâneo do período)'],
+    booksBeingWritten: ['Neemias', 'Crónicas', 'Malaquias'],
+    dispatches: [
+      {
+        tag: 'MURALHAS',
+        title: 'Construtores trabalham com uma mão na obra e a outra na arma',
+        summary: 'Apesar das ameaças de Sambalate e Tobias, os portões e muros de Jerusalém ficam prontos em apenas cinquenta e dois dias.',
+        scriptureRef: 'Neemias 2–6'
+      },
+      {
+        tag: 'LEITURA DA LEI',
+        title: 'Esdras lê o Livro da Lei desde a alvorada até ao meio-dia',
+        summary: 'O povo chora de arrependimento e depois celebra com grande alegria a Festa das Barracas.',
+        scriptureRef: 'Neemias 8:1-18'
+      }
+    ],
+    interviewPersonaIds: ['neemias', 'esdras', 'artaxerxes', 'malaquias']
+  },
+  {
+    id: 'year_70dc',
+    yearLabel: '70 d.C.',
+    editionNumber: 'Edição do Juízo Sobre Jerusalém',
+    headline: 'Legiões de Tito Cercam e Destroem Jerusalém; Cristãos Fogem Para Pela',
+    subheadline: 'Cumpre-se ponto por ponto o aviso dado por Jesus em Mateus 24 e Lucas 21',
+    politicalPowers: [
+      { region: 'Império Romano', ruler: 'Imperador Vespasiano & General Tito' }
+    ],
+    livingProphetsAndWitnesses: ['Apóstolo João (em Éfeso)', 'Flávio Josefo (testemunha ocular do cerco)'],
+    booksBeingWritten: ['Preparação final do período apostólico antes do Evangelho de João e Apocalipse'],
+    dispatches: [
+      {
+        tag: 'MATEUS 24 CUMPRIDO',
+        title: 'Cristãos recordam o aviso de fugir para os montes após a retirada de Céstio Galo',
+        summary: 'Nenhuma congregação cristã pereceu na cidade sitiada porque obedeceu à instrução profética de Jesus dada quase 40 anos antes.',
+        scriptureRef: 'Lucas 21:20-24; Mateus 24:15-16'
+      },
+      {
+        tag: 'TEMPLO',
+        title: 'Não fica pedra sobre pedra no segundo Templo',
+        summary: 'O historiador Flávio Josefo documenta a fome extrema e o incêndio do santuário durante o cerco romano.',
+        scriptureRef: 'Marcos 13:1-2'
+      }
+    ],
+    interviewPersonaIds: ['joao_apostolo', 'lucas']
   }
 ];
 
@@ -602,6 +862,63 @@ export const WHAT_IF_SCENARIOS: WhatIfScenario[] = [
     actualBiblicalRecord: 'Ester jejuou, apresentou-se com sabedoria ao rei, expôs a trama de Hamã em dois banquetes e salvou todo o seu povo em 127 províncias.',
     spiritualLesson: 'Quem sabe se não foi precisamente para um momento como este que chegaste à tua posição? Deus cumpre o Seu propósito — cabe a nós escolher fazer parte dele com coragem.',
     scriptureRefs: ['Ester 4:1-17', 'Ester 7:1-10']
+  },
+  {
+    id: 'whatif_davi_engedi',
+    title: 'A Caverna de En-Gedi (c. 1080 a.C.)',
+    historicalContext: 'Saul entrou sozinho numa caverna em En-Gedi onde Davi e os seus homens estavam escondidos. Os companheiros de Davi disseram que era a oportunidade perfeita para matar o rei.',
+    protagonistPersonaId: 'davi',
+    protagonistName: 'Rei Davi',
+    protagonistAvatar: '👑',
+    crossroadsQuestion: 'E se Davi tivesse cedido aos seus homens e matado Saul na caverna?',
+    alternativeChoiceLabel: 'E se Davi tivesse tomado o trono pela força ali mesmo?',
+    alternativeChain: [
+      'Davi teria derramado o sangue do ungido de Jeová pelas próprias mãos, manchando a sua consciência e o início do seu reinado.',
+      'As tribos leais a Saul e Benjamim provavelmente teriam desencadeado uma guerra civil sangrenta muito mais longa contra Davi.',
+      'Ele não teria demonstrado a submissão exemplar ao tempo de Jeová que inspirou os seus salmos.'
+    ],
+    actualChoiceLabel: 'Decisão Real de Davi (Cortar apenas a ponta do manto e esperar por Deus)',
+    actualBiblicalRecord: 'Davi impediu os seus homens com palavras firmes e só sentiu remorso por ter cortado a borda do manto de Saul. Até Saul chorou e reconheceu a justiça de Davi.',
+    spiritualLesson: 'Nunca forces uma bênção prometida por Deus usando métodos que violam os princípios Dele — espera pelo tempo de Jeová.',
+    scriptureRefs: ['1 Samuel 24:1-22']
+  },
+  {
+    id: 'whatif_asa_siria',
+    title: 'A Velhice do Rei Asa (c. 941 a.C.)',
+    historicalContext: 'Baasa de Israel fortificava Ramá contra Judá. Em vez de orar como fizera contra um milhão de etíopes, o idoso Rei Asa esvaziou os tesouros do Templo para pagar ao rei da Síria.',
+    protagonistPersonaId: 'asa_rei',
+    protagonistName: 'Rei Asa',
+    protagonistAvatar: '🛡️',
+    crossroadsQuestion: 'E se o Rei Asa tivesse orado a Jeová diante de Baasa tal como orou diante de Zerá?',
+    alternativeChoiceLabel: 'E se Asa tivesse confiado em Deus em vez de subornar Ben-Hadade da Síria?',
+    alternativeChain: [
+      'Como o vidente Hanani explicou, Jeová teria entregue nas mãos de Asa tanto o exército de Israel como o da Síria.',
+      'Os tesouros do Templo não teriam sido entregues a um rei pagão.',
+      'Judá teria desfrutado de paz contínua em vez de enfrentar guerras nos últimos anos de Asa.'
+    ],
+    actualChoiceLabel: 'Decisão Real de Asa (Aliança com a Síria e prisão do vidente Hanani)',
+    actualBiblicalRecord: 'Asa comprou a ajuda da Síria, mas foi repreendido por Hanani ("Agiste tolamente... os olhos de Jeová percorrem toda a terra") e passou a ter guerras constantes.',
+    spiritualLesson: 'Vitórias passadas não garantem o futuro se deixarmos de depender de Jeová nas provações da maturidade.',
+    scriptureRefs: ['2 Crônicas 16:1-12']
+  },
+  {
+    id: 'whatif_pedro_cornelio',
+    title: 'O Terraço de Jope e Cesareia (36 d.C.)',
+    historicalContext: 'Pedro teve a visão do lençol com animais impuros e recebeu mensageiros do centurião romano Cornélio. Pela tradição judaica, entrar na casa de um gentio era impensável.',
+    protagonistPersonaId: 'pedro',
+    protagonistName: 'Apóstolo Pedro',
+    protagonistAvatar: '⛵',
+    crossroadsQuestion: 'E se Pedro tivesse recusado acompanhar os mensageiros até à casa de Cornélio?',
+    alternativeChoiceLabel: 'E se Pedro tivesse mantido a barreira tradicional contra os gentios?',
+    alternativeChain: [
+      'Ele teria desobedecido à direção direta do espírito santo que lhe ordenou ir sem hesitar.',
+      'A abertura oficial da congregação cristã aos gentios incircuncisos teria encontrado ainda mais resistência em Jerusalém.',
+      'Pedro não teria testemunhado pessoalmente o derramamento do espírito sobre Cornélio e a sua família.'
+    ],
+    actualChoiceLabel: 'Decisão Real de Pedro (Obedecer à visão e declarar que "Deus não é parcial")',
+    actualBiblicalRecord: 'Pedro viajou a Cesareia, pregou sobre Jesus a Cornélio e viu o espírito santo cair sobre eles, batizando os primeiros gentios incircuncisos.',
+    spiritualLesson: 'O preconceito cultural nunca pode fechar a porta a quem teme a Deus e pratica a justiça — Deus não é parcial.',
+    scriptureRefs: ['Atos 10:1-48', 'Atos 11:1-18']
   }
 ];
 
