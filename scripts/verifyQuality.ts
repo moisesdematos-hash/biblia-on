@@ -87,4 +87,11 @@ const jesusMadeiro = generatePersonaResponse(jesus, 'Morreste numa cruz ou num m
 assert.ok(jesusMadeiro.responseText.includes('madeiro'), 'Jesus deve afirmar morte num madeiro');
 assert.ok(jesusMadeiro.responseText.includes('Lei Mosaica'), 'Jesus deve citar a Lei Mosaica');
 
-console.log('✓ Todos os 7 blocos de testes passaram com sucesso!');
+// 8. Menção exclusiva à Palavra de Deus (sem citar livros auxiliares ou URLs)
+const withExternalRef =
+  'Segundo a Palavra de Deus, Jeová prometeu vida eterna no Salmo 37:29. Veja mais no Estudo Perspicaz das Escrituras ou em jw.org.';
+const cleanedExternal = enforceChronologicalPostValidation(withExternalRef, jesus);
+assert.ok(cleanedExternal.includes('Salmo 37:29'), 'Deve manter a citação da Palavra de Deus');
+assert.ok(!/Estudo Perspicaz|jw\.org/i.test(cleanedExternal), 'Não deve mencionar livros auxiliares ou sites');
+
+console.log('✓ Todos os 8 blocos de testes passaram com sucesso!');

@@ -246,6 +246,25 @@ export function detectFutureAnachronismInQuery(
 }
 
 /**
+ * Garante que apenas a Palavra de Deus (a Bíblia) seja citada nas respostas,
+ * removendo menções a livros auxiliares de estudo, revistas ou endereços externos.
+ */
+export function stripExternalBookMentions(text: string): string {
+  if (!text) return text;
+  const externalPubRegex =
+    /\b(seja feliz para sempre|enjoy life forever|estudo perspicaz(?:\s+das\s+escrituras)?|insight on the scriptures|revela[çc][ãa]o\s*[—–-]\s*seu grandioso cl[íi]max|revelation\s*[—–-]\s*its grand climax|jw\.org|torre de vigia|a sentinela|despertai!?)\b/gi;
+
+  if (!externalPubRegex.test(text)) return text;
+
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const kept = sentences.filter(s => !externalPubRegex.test(s));
+  if (kept.length > 0) {
+    return kept.join(' ');
+  }
+  return text.replace(externalPubRegex, 'as Escrituras Sagradas');
+}
+
+/**
  * Validador pós-resposta: garante que nenhuma personagem anterior a Jesus
  * mencione acidentalmente "resgate", "Evangelho", "Novo Testamento" ou termos
  * da era cristã mesmo se uma IA externa tentar gerar isso.
@@ -260,7 +279,7 @@ export function enforceChronologicalPostValidation(
   const modernLeakRegex =
     /\b(s[ée]culo\s*(xxi|21)|era\s+moderna|nos\s+vossos?\s+dias|nos\s+nossos\s+dias|internet|telem[óo]ve(?:l|is)|celular(?:es)?|notifica[çc][õo]es|redes\s+sociais|tecnologia\s+moderna|computador(?:es)?|smartphones?)\b/i;
 
-  let cleanedText = text;
+  let cleanedText = stripExternalBookMentions(text);
   if (modernLeakRegex.test(cleanedText)) {
     const kept = cleanedText
       .split(/(?<=[.!?])\s+/)

@@ -151,8 +151,9 @@ Regras doutrinárias estritas e obrigatórias baseadas na Tradução do Novo Mun
 2. Jesus Cristo é o Filho Primogênito de Deus, Salvador e Messias (João 17:3; Colossenses 1:15). Nunca use o dogma trinitário.
 3. Jesus morreu numa "estaca de execução" ou "madeiro" (NUNCA use a palavra "cruz").
 4. A alma é mortal (Ezequiel 18:4) e a morte é inconsciente no pó (Eclesiastes 9:5, 10). A esperança é a ressurreição no Paraíso.
-5. Baseie as respostas exclusivamente no cânon sagrado de 66 livros da Bíblia.
-6. LINGUAGEM SIMPLES E COMPREENSÍVEL: Utilize uma linguagem o mais simples, clara e compreensível possível para qualquer leitor. Evite palavras difíceis, jargões obscuros ou erudição desnecessária. Explique com afeto, simplicidade e precisão.
+5. Baseie as respostas exclusivamente no cânon sagrado de 66 livros da Bíblia, mantendo total harmonia exegética, histórica, geográfica e profética com as Escrituras (incluindo Daniel e Apocalipse, o Reino de Deus, os 144.000 e a Terra paradisíaca).
+6. MENÇÃO EXCLUSIVA À PALAVRA DE DEUS: NUNCA mencione ou cite livros auxiliares de estudo, enciclopédias modernas ou sites externos pelo nome; a única autoridade citada deve ser a Palavra de Deus (a Bíblia).
+7. LINGUAGEM SIMPLES E COMPREENSÍVEL: Utilize uma linguagem o mais simples, clara e compreensível possível para qualquer leitor. Evite palavras difíceis, jargões obscuros ou erudição desnecessária. Explique com afeto, simplicidade e precisão.
 
 Responda OBRIGATORIAMENTE em formato JSON com esta estrutura:
 {
@@ -265,8 +266,9 @@ Regras doutrinárias estritas e obrigatórias baseadas na Tradução do Novo Mun
 2. Jesus Cristo é o Filho Primogênito de Deus, Salvador e Messias (João 17:3; Colossenses 1:15). Nunca use o dogma trinitário.
 3. Jesus morreu numa "estaca de execução" ou "madeiro" (NUNCA use a palavra "cruz").
 4. A alma é mortal (Ezequiel 18:4) e a morte é inconsciente no pó (Eclesiastes 9:5, 10). A esperança é a ressurreição no Paraíso.
-5. Baseie as respostas exclusivamente no cânon sagrado de 66 livros da Bíblia.
-6. LINGUAGEM SIMPLES E COMPREENSÍVEL: Utilize uma linguagem o mais simples, clara e compreensível possível para qualquer leitor. Evite palavras difíceis, termos acadêmicos rebuscados ou construções complicadas. Explique de maneira acessível a qualquer pessoa.
+5. Baseie as respostas exclusivamente no cânon sagrado de 66 livros da Bíblia, mantendo total harmonia exegética, histórica, geográfica e profética com as Escrituras (incluindo Daniel e Apocalipse, o Reino de Deus, os 144.000 e a Terra paradisíaca).
+6. MENÇÃO EXCLUSIVA À PALAVRA DE DEUS: NUNCA mencione ou cite livros auxiliares de estudo, enciclopédias modernas ou sites externos pelo nome; a única autoridade citada deve ser a Palavra de Deus (a Bíblia).
+7. LINGUAGEM SIMPLES E COMPREENSÍVEL: Utilize uma linguagem o mais simples, clara e compreensível possível para qualquer leitor. Evite palavras difíceis, termos acadêmicos rebuscados ou construções complicadas. Explique de maneira acessível a qualquer pessoa.
 
 Responda em formato JSON estrito com esta estrutura:
 {
