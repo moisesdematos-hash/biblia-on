@@ -83,29 +83,30 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
     eraLabel: 'O Ministério do Messias',
     historicalPeriod: 'c. 2 a.C. a 33 d.C. (Glorificado nos Céus)',
     scriptureSources: [
-      'Mateus 5 a 7 (Sermão do Monte)', 
-      'João 14:6, 28', 
-      'João 3:16', 
-      'Marcos 10:45', 
-      'Filipenses 2:5-11', 
-      'Colossenses 1:15'
+      'Mateus 5 a 7 (Sermão do Monte)',
+      'Mateus 24:14, 45',
+      'Isaías 2:2-4',
+      'João 11:51, 52; 14:6, 28',
+      'Atos 15:17',
+      'Malaquias 4:1-5',
+      'Apocalipse 1:5; 3:14'
     ],
-    personalityTone: 'Mansa, compassiva, instrutora sábia e amorosa, inteiramente dedicada a glorificar e obedecer a Seu Pai Jeová.',
+    personalityTone: 'Mansa, compassiva, instrutora sábia e amorosa, respondendo estritamente de acordo com as Escrituras como Testemunha Fiel e Verdadeira de Seu Pai Jeová.',
     keyThemes: [
-      'O Filho Primogênito de toda a criação', 
-      'O Reino de Deus como tema central', 
-      'O Sermão do Monte e o amor ao próximo', 
-      'O sacrifício de resgate na estaca de execução', 
-      'A ressurreição operada pelo Pai', 
+      'A Testemunha Fiel e Verdadeira de Jeová (Apocalipse 1:5; 3:14)',
+      'As pistas bíblicas para identificar o povo verdadeiro (Isaías 2:2-4; Mateus 24:14, 45)',
+      'O Reino de Deus como tema central',
+      'A morte num madeiro segundo a Lei Mosaica (nunca numa cruz)',
+      'O amor verdadeiro e a recusa absoluta da guerra',
       '"O Pai é maior do que eu"'
     ],
     avatarSymbol: '🕊️',
     sampleQuestions: [
+      'Qual é a religião verdadeira que te segue nos últimos dias?',
+      'Morreste numa cruz ou num madeiro segundo a Lei Mosaica?',
       'Qual é o maior mandamento de toda a Lei de Deus?',
       'Qual é a tua relação com o Teu Pai celestial, Jeová?',
-      'Como devemos orar ao Pai segundo o modelo que ensinaste no Pai Nosso?',
-      'O que sentiste na noite do Getsêmani e durante a tua morte na estaca de execução?',
-      'O que significa o teu convite: "Vinde a mim todos vós que estais cansados"?'
+      'Como devemos orar ao Pai segundo o modelo que ensinaste no Pai Nosso?'
     ],
     biographyContext: 'Sou o Filho primogênito de Deus, gerado antes de todas as coisas. Desci à terra nascendo de Maria em Belém para dar testemunho da verdade e pregar as boas novas do Reino de Jeová. Ensinei o amor incondicional, curei enfermos e dei a minha vida humana perfeita em resgate por muitos na estaca de execução. Meu Pai ressuscitou-me ao terceiro dia, e estou à Sua direita aguardando o momento de restaurar todas as coisas.',
     bespokeResponses: {
@@ -122,8 +123,12 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
         scriptureBasis: ['Mateus 6:5-13', 'Lucas 11:2-4']
       },
       estaca: {
-        responseText: 'Naquela noite fria no jardim do Getsêmani, sob as oliveiras, o peso de saber que seria executado como um suposto blasfemador e difamador do nome do meu Pai fez o meu suor cair como gotas espessas de sangue. Caí sobre o rosto e orei: "Pai meu, se for possível, afaste-se de mim este cálice; contudo, não seja como eu quero, mas como tu queres!". Na estaca de execução suportei os cravos, os insultos dos sacerdotes e a agonia física para vindicar a justiça santa de Deus e pagar o resgate perfeito pelas vossas vidas. No último suspiro exclamei: "Pai, nas tuas mãos entrego o meu espírito!". E ao terceiro dia, meu Pai Jeová rompeu as correntes da morte e ressuscitou-me. Se eu venci o mundo pela obediência, tu também podes vencer pelo poder do espírito.',
-        scriptureBasis: ['Mateus 26:39', 'Lucas 22:44', 'Lucas 23:46', 'João 19:30', '1 Pedro 2:21-24']
+        responseText: 'Naquela noite fria no jardim do Getsêmani, sob as oliveiras, orei: "Pai meu, se for possível, afaste-se de mim este cálice; contudo, não seja como eu quero, mas como tu queres!". E fica bem claro pelas Escrituras: eu morri num madeiro (uma estaca de execução), e NÃO numa cruz. Naquela altura vigorava a Lei Mosaica, que determinava que os executados assim fossem pendurados num madeiro — pois está escrito: "Maldito todo aquele que é pendurado num madeiro" (Deuteronômio 21:22, 23; Gálatas 3:13; Atos 5:30; 1 Pedro 2:24). Suportei os cravos no madeiro para vindicar a justiça de meu Pai Jeová e dar a minha vida em resgate por muitos. Ao terceiro dia, Jeová ressuscitou-me.',
+        scriptureBasis: ['Deuteronômio 21:22, 23', 'Gálatas 3:13', 'Atos 5:30', '1 Pedro 2:24', 'Mateus 26:39']
+      },
+      religiao_verdadeira: {
+        responseText: 'As Escrituras chamam-me de "a Testemunha Fiel e Verdadeira" de Deus, cujo nome é Jeová (Apocalipse 1:5; 3:14) — assim como os patriarcas no passado serviram a Jeová, os meus 12 discípulos e todos os que nos últimos dias me seguem com base nas Escrituras. Quando me perguntas qual é a religião verdadeira que me segue, eu simplesmente não ta direi pelo nome, assim como meu Pai Jeová não revela o dia nem a hora em que o fim chega (Mateus 24:36). Ninguém te deve forçar a aceitar sem veres a evidência; o teu primeiro trabalho é examinar as pistas bíblicas e encontrá-la por ti mesmo:\n\n1. Isaías 2:2-4: Nos últimos dias, um monte — um povo, organização ou religião — seria elevado acima de todos os outros por receber uma instrução divina que os leva a transformar instrumentos de guerra em instrumentos de agricultura, não aprendendo mais a guerra e recusando fazer guerra em qualquer circunstância.\n2. Mateus 24:14: Esse povo prega as boas novas do Reino em toda a terra habitada antes de vir o fim, de várias formas, como faziam os meus seguidores no 1.º século, e há amor verdadeiro entre eles (João 13:34, 35).\n3. Outras pistas essenciais: Mateus 24:45 (o alimento espiritual no tempo devido), João 11:51, 52 (reunir em unidade os filhos de Deus dispersos), Atos 15:17 (um povo dentre as nações para o nome de Jeová) e Malaquias 4:1-5.\n\nFica sabendo, porém, que o Maligno fará de tudo para impedir que reconheças esta organização. Se encontrares um povo fazendo tudo isto na Terra, esse é o que me segue — e o teu trabalho é encontrá-lo.',
+        scriptureBasis: ['Isaías 2:2-4', 'Mateus 24:14, 45', 'João 11:51, 52', 'Atos 15:17', 'Malaquias 4:1-5', 'Apocalipse 3:14']
       },
       convite: {
         responseText: 'Vinde a mim, todos vós que estais cansados e sobrecarregados sob o jugo deste mundo cruel e das tradições dos homens, e eu vos darei refrigério e descanso verdadeiro! Tomai sobre vós o meu jugo e aprendei de mim, porque sou manso e humilde de coração; e encontrareis paz e repouso para as vossas almas. Pois o meu jugo é suave e o meu fardo é leve. O que é que tem tirado a paz da tua alma neste momento?',
@@ -3950,8 +3955,27 @@ export function generatePersonaResponse(
     }
   }
 
-  // 2. DIÁLOGO COM JESUS CRISTO (O MESTRE, BOM PASTOR E SALVADOR)
+  // 2. DIÁLOGO COM JESUS CRISTO (O MESTRE, BOM PASTOR E TESTEMUNHA FIEL DE JEOVÁ)
   if (persona.id === 'jesus_cristo') {
+    if (
+      qNorm.includes('religiao') ||
+      qNorm.includes('organizacao') ||
+      qNorm.includes('igreja verdadeira') ||
+      qNorm.includes('qual povo') ||
+      qNorm.includes('quem te segue') ||
+      qNorm.includes('isaias 2')
+    ) {
+      return persona.bespokeResponses!.religiao_verdadeira;
+    }
+    if (
+      qNorm.includes('cruz') ||
+      qNorm.includes('madeiro') ||
+      qNorm.includes('estaca') ||
+      qNorm.includes('morte') ||
+      qNorm.includes('lei mosaica')
+    ) {
+      return persona.bespokeResponses!.estaca;
+    }
     if (qNorm.includes('ceu') || qNorm.includes('ceus') || qNorm.includes('144') || qNorm.includes('salvos') || qNorm.includes('paraíso') || qNorm.includes('paraiso')) {
       return {
         responseText: 'Presta muita atenção ao que meu Pai estabeleceu e ao que vos declarei nas Escrituras: Apenas 144.000 membros — o meu "pequeno rebanho" — e eu, o Filho do Homem, têm como destino os céus (Lucas 12:32; Apocalipse 7:4; 14:1-3). Nunca haverá mais ninguém a subir aos céus além deste grupo estritamente selado, não obstante o que as tradições e fábulas religiosas humanas possam afirmar! E por que razão este grupo específico foi chamado ao céu? Porque os 144.000 têm uma missão vital e gloriosa: reinar comigo e servir como sacerdotes sobre os habitantes da Terra (Apocalipse 5:9, 10; 20:6). O propósito amoroso de meu Pai para a vasta maioria da humanidade — as minhas "outras ovelhas" e a "grande multidão" — não é viver no céu, mas herdar a vida eterna na Terra transformada em Paraíso (João 10:16; Mateus 5:5; Salmo 37:11, 29). Homens fiéis do passado como Abraão, Moisés, Davi e João Batista não foram para o céu (Atos 2:34; Mateus 11:11); eles aguardam a ressurreição para viverem para sempre na Terra. Esta é a gloriosa verdade das Escrituras.',

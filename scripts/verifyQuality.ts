@@ -1,6 +1,6 @@
 // scripts/verifyQuality.ts
 import assert from 'node:assert/strict';
-import { BIBLICAL_PERSONAS } from '../src/data/biblicalPersonasData';
+import { BIBLICAL_PERSONAS, generatePersonaResponse } from '../src/data/biblicalPersonasData';
 import {
   enforceChronologicalPostValidation,
   detectFutureAnachronismInQuery
@@ -73,4 +73,18 @@ const nbv = applyTranslationToVerses(sample, 'NBV');
 assert.equal(nbv[0].translation, 'NBV');
 assert.ok(!nbv[0].text.includes('Jeová'), 'NBV deve adaptar o texto automaticamente');
 
-console.log('✓ Todos os 6 blocos de testes passaram com sucesso!');
+// 7. Respostas bíblicas de Jesus (religião verdadeira por pistas & madeiro pela Lei Mosaica)
+const jesusRel = generatePersonaResponse(jesus, 'Qual é a religião verdadeira?');
+assert.ok(jesusRel.responseText.includes('Isaías 2:2-4'), 'Jesus deve dar Isaías 2:2-4 como pista');
+assert.ok(jesusRel.responseText.includes('Mateus 24:14'), 'Jesus deve citar Mateus 24:14');
+assert.ok(jesusRel.responseText.includes('Mateus 24:45'), 'Jesus deve citar Mateus 24:45');
+assert.ok(jesusRel.responseText.includes('João 11:51, 52'), 'Jesus deve citar João 11:51, 52');
+assert.ok(jesusRel.responseText.includes('Atos 15:17'), 'Jesus deve citar Atos 15:17');
+assert.ok(jesusRel.responseText.includes('Malaquias 4:1-5'), 'Jesus deve citar Malaquias 4:1-5');
+assert.ok(jesusRel.responseText.includes('Maligno'), 'Jesus deve alertar sobre o Maligno');
+
+const jesusMadeiro = generatePersonaResponse(jesus, 'Morreste numa cruz ou num madeiro?');
+assert.ok(jesusMadeiro.responseText.includes('madeiro'), 'Jesus deve afirmar morte num madeiro');
+assert.ok(jesusMadeiro.responseText.includes('Lei Mosaica'), 'Jesus deve citar a Lei Mosaica');
+
+console.log('✓ Todos os 7 blocos de testes passaram com sucesso!');
