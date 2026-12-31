@@ -1309,12 +1309,46 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
         <div className="flex items-center justify-between text-[11px] text-slate-300">
           <p className="flex items-center space-x-1.5">
             <span className="text-[#D4AF37] font-bold">💡 Dica de TV:</span>
-            <span>O letreiro corre continuamente. Passa o rato ou toca por cima para pausar e clica em qualquer personagem para falar com ela!</span>
+            <span>O letreiro corre continuamente. Passa o rato ou toca por cima para pausar e clica em qualquer personagem ou módulo para abrir!</span>
           </p>
         </div>
 
-        {/* MODO 1: LETREIRO CONTÍNUO DE TELEVISÃO (MARQUEE INFINITO E 100% CLICÁVEL) */}
-        {tickerMode === 'tv' ? (
+        {/* MODO 1: LETREIRO CONTÍNUO DE TELEVISÃO (MARQUEE INFINITO E 100% CLICÁVEL: PERSONAGENS + MÓDULOS) */}
+        {tickerMode === 'tv' ? (() => {
+          const tickerModules: Array<{ id: string; label: string; icon: string; tab: string; context?: any }> = [
+            { id: 'mod_explorer', label: 'Bíblia (66 Livros)', icon: '📖', tab: 'explorer' },
+            { id: 'mod_tribunal', label: 'Tribunal Bíblico', icon: '⚖️', tab: 'lab', context: { subTab: 'tribunal' } },
+            { id: 'mod_chronicle', label: 'Edição do Ano', icon: '🕰️', tab: 'lab', context: { subTab: 'chronicle' } },
+            { id: 'mod_whatif', label: 'Simulador "E Se...?"', icon: '🧬', tab: 'lab', context: { subTab: 'whatif' } },
+            { id: 'mod_journey', label: 'Jornadas Bíblicas', icon: '🧭', tab: 'lab', context: { subTab: 'journey' } },
+            { id: 'mod_historians', label: 'Historiadores & Niceia', icon: '🏛️', tab: 'historians' },
+            { id: 'mod_quizzes', label: 'Desafios Infinitos', icon: '♾️', tab: 'quizzes' },
+            { id: 'mod_codex', label: 'O Codex Vivo', icon: '🌌', tab: 'codex' },
+            { id: 'mod_atlas', label: 'Atlas & Mapas', icon: '🗺️', tab: 'atlas' },
+            { id: 'mod_genealogy', label: 'Árvore Genealógica', icon: '🌿', tab: 'genealogy' },
+            { id: 'mod_lexicon', label: 'Léxico Original', icon: '🔎', tab: 'lexicon' },
+            { id: 'mod_prophecies', label: 'Profecias', icon: '🔮', tab: 'prophecies' },
+            { id: 'mod_plans', label: 'Planos de Leitura', icon: '📚', tab: 'plans' },
+            { id: 'mod_library', label: 'Minhas Notas', icon: '🔖', tab: 'library' },
+            { id: 'mod_assistant', label: 'Especialista Bíblico', icon: '🤖', tab: 'tool_assistant' }
+          ];
+
+          type TickerEntry =
+            | { kind: 'persona'; persona: BiblicalPersona }
+            | { kind: 'module'; mod: (typeof tickerModules)[number] };
+
+          const mixedItems: TickerEntry[] = [];
+          let modCursor = 0;
+          mostRequestedList.forEach((p, i) => {
+            mixedItems.push({ kind: 'persona', persona: p });
+            // A cada 4 personagens, intercala um módulo clicável da plataforma
+            if ((i + 1) % 4 === 0 && tickerModules.length > 0) {
+              mixedItems.push({ kind: 'module', mod: tickerModules[modCursor % tickerModules.length] });
+              modCursor += 1;
+            }
+          });
+
+          return (
           <div 
             className="relative overflow-hidden py-1 rounded-xl bg-[#07111E]/90 border border-[#D4AF37]/30 group"
           >
@@ -1326,8 +1360,27 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
               className={`tv-ticker-track ${isTickerPaused ? 'tv-ticker-paused' : ''} flex items-center space-x-2.5 py-1 px-2`}
               style={{ '--ticker-duration': tickerDuration } as React.CSSProperties}
             >
-              {/* Duplicamos a lista de personagens para gerar um looping contínuo suave estilo televisão */}
-              {[...mostRequestedList, ...mostRequestedList].map((p, idx) => {
+              {/* Duplicamos a lista mista para gerar um looping contínuo suave estilo televisão */}
+              {[...mixedItems, ...mixedItems].map((entry, idx) => {
+                if (entry.kind === 'module') {
+                  const m = entry.mod;
+                  return (
+                    <button
+                      key={`${m.id}_ticker_${idx}`}
+                      onClick={() => onNavigate?.(m.tab, m.context)}
+                      className="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 border cursor-pointer select-none active:scale-95 bg-gradient-to-r from-emerald-950/90 to-[#1E3E62]/90 text-emerald-200 border-emerald-500/50 hover:border-[#D4AF37] hover:text-[#D4AF37] hover:scale-105"
+                      title={`Abrir módulo ${m.label}`}
+                    >
+                      <span className="text-base leading-none">{m.icon}</span>
+                      <span className="tracking-wide">{m.label}</span>
+                      <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        Módulo
+                      </span>
+                    </button>
+                  );
+                }
+
+                const p = entry.persona;
                 const isSelected = selectedPersona.id === p.id;
                 return (
                   <button
@@ -1354,7 +1407,8 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
               })}
             </div>
           </div>
-        ) : (
+          );
+        })() : (
           /* MODO 2: GRADE ESTÁTICA COM SCROLL HORIZONTAL */
           <div className="flex items-center space-x-2 overflow-x-auto pb-2 scrollbar-thin">
             {mostRequestedList.map(p => {
