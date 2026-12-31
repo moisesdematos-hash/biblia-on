@@ -686,6 +686,75 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           )}
         </div>
 
+        {/* 3B. LABORATÓRIO VIVO: TRIBUNAL, EDIÇÃO DO ANO & SIMULADOR E SE */}
+        <div className="space-y-4">
+          <div className="text-center space-y-1.5">
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-bold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Laboratório Vivo • Experiências Exclusivas</span>
+            </div>
+            <h2 className="font-title text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              Explore a Bíblia Como Nunca Antes
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate('lab', { subTab: 'tribunal' })}
+              className="p-5 rounded-2xl bg-gradient-to-br from-[#0B192C] to-[#1E3E62] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-left transition-all cursor-pointer space-y-2.5 group shadow-lg"
+            >
+              <div className="text-2xl">⚖️</div>
+              <div className="font-title font-bold text-base text-white group-hover:text-[#D4AF37] transition-colors">
+                Tribunal Bíblico Interativo
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Interrogue testemunhas em julgamentos como Jesus diante de Pilatos, Nabote vs. Acabe e Salomão, examine as leis e dê o seu veredicto.
+              </p>
+              <div className="text-[11px] font-bold text-[#D4AF37] flex items-center space-x-1 pt-1">
+                <span>Entrar na Audiência</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('lab', { subTab: 'chronicle' })}
+              className="p-5 rounded-2xl bg-gradient-to-br from-[#0B192C] to-[#1E3E62] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-left transition-all cursor-pointer space-y-2.5 group shadow-lg"
+            >
+              <div className="text-2xl">🕰️</div>
+              <div className="font-title font-bold text-base text-white group-hover:text-[#D4AF37] transition-colors">
+                Edição Histórica do Ano
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Escolha um ano (1000 a.C., 740 a.C., 607 a.C., 539 a.C., 33 d.C., 56 d.C.) e veja reis, profetas vivos, livros escritos e manchetes em sincronia.
+              </p>
+              <div className="text-[11px] font-bold text-[#D4AF37] flex items-center space-x-1 pt-1">
+                <span>Abrir Primeira Página</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('lab', { subTab: 'whatif' })}
+              className="p-5 rounded-2xl bg-gradient-to-br from-[#0B192C] to-[#1E3E62] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-left transition-all cursor-pointer space-y-2.5 group shadow-lg"
+            >
+              <div className="text-2xl">🧬</div>
+              <div className="font-title font-bold text-base text-white group-hover:text-[#D4AF37] transition-colors">
+                Simulador "E Se...?"
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Teste encruzilhadas históricas de Roboão, Jonas, Acaz, Zedequias e Ester e compare lado a lado com o registo bíblico real.
+              </p>
+              <div className="text-[11px] font-bold text-[#D4AF37] flex items-center space-x-1 pt-1">
+                <span>Simular Encruzilhada</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </button>
+          </div>
+        </div>
+
         {/* 4. IDEIAS DE PERGUNTAS PARA COMEÇAR A CONVERSAR */}
         <div className="space-y-5">
           <div className="text-center space-y-1.5">

@@ -27,6 +27,7 @@ const TranslationComparator = lazy(() => import('./components/translations/Trans
 const LivingCodexView = lazy(() => import('./components/codex/LivingCodexView').then(m => ({ default: m.LivingCodexView })));
 const CharacterDialogView = lazy(() => import('./components/characters/CharacterDialogView').then(m => ({ default: m.CharacterDialogView })));
 const HistoriansView = lazy(() => import('./components/historians/HistoriansView').then(m => ({ default: m.HistoriansView })));
+const UnthinkableLabView = lazy(() => import('./components/lab/UnthinkableLabView').then(m => ({ default: m.UnthinkableLabView })));
 const ToolExpertChat = lazy(() => import('./components/assistant/ToolExpertChat').then(m => ({ default: m.ToolExpertChat })));
 
 // Indicador elegante de carregamento sob demanda
@@ -62,6 +63,7 @@ export const App: React.FC = () => {
   const [chatInitialQuery, setChatInitialQuery] = useState<string>('');
   const [explorerTarget, setExplorerTarget] = useState<{ bookId?: string; chapter?: number }>({});
   const [selectedPersonaTarget, setSelectedPersonaTarget] = useState<string | undefined>(undefined);
+  const [labSubTabTarget, setLabSubTabTarget] = useState<'tribunal' | 'chronicle' | 'whatif'>('tribunal');
   const [isFloatingExpertOpen, setIsFloatingExpertOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -103,6 +105,9 @@ export const App: React.FC = () => {
     }
     if (targetTab === 'personas' && context?.personaId) {
       setSelectedPersonaTarget(context.personaId);
+    }
+    if (targetTab === 'lab' && context?.subTab) {
+      setLabSubTabTarget(context.subTab);
     }
     setActiveTab(targetTab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -159,6 +164,14 @@ export const App: React.FC = () => {
 
             {/* Conversa com Historiadores Antigos (Josefo, Heródoto, Tácito, etc.) */}
             {activeTab === 'historians' && <HistoriansView />}
+
+            {/* Laboratório Vivo: Tribunal Bíblico, Edição do Ano e Simulador E Se */}
+            {activeTab === 'lab' && (
+              <UnthinkableLabView
+                initialSubTab={labSubTabTarget}
+                onNavigate={handleNavigate}
+              />
+            )}
 
             {activeTab === 'explorer' && (
               <BibleExplorer
