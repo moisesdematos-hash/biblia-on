@@ -1,5 +1,7 @@
 // src/services/personaAIService.ts
 import type { BiblicalPersona } from '../data/biblicalPersonasData';
+import { JESUS_TOPIC_QA_BANK } from '../data/jesusDeepQA';
+import { FEATURED_PERSONA_QA_BANK, buildGenericTopicQAs } from '../data/personaDeepQA';
 import { auditBiblicalContent } from './aiService';
 import { aiModelLifecycleService } from './aiModelLifecycleService';
 import {
@@ -611,8 +613,14 @@ class PersonaAIService {
       }
     }
 
-    // Motor Heurístico Local TNM com Alta Fidelidade e Humanidade
-    let responseText = this.sanitizeGrammarAndTheology(localBespokeText, persona);
+    // Motor Heurístico Local TNM com Alta Fidelidade e Aprofundamento Progressivo (todas as 197 personagens)
+    const matchedTopic =
+      this.matchJesusOfflineTopic(persona, userMessage, history) ||
+      this.matchGenericPersonaOfflineTopic(persona, userMessage, history, localBespokeText, scriptureBasis);
+    const chosenText = matchedTopic ? matchedTopic.responseText : localBespokeText;
+    const chosenScriptures = matchedTopic ? matchedTopic.scriptureBasis : scriptureBasis;
+
+    let responseText = this.sanitizeGrammarAndTheology(chosenText, persona);
     if (anachronismCheck.isAnachronistic && anachronismCheck.chronologicalNote) {
       responseText = `${anachronismCheck.chronologicalNote}\n\nAinda assim, partilho contigo o que vivi na minha própria época: ${responseText}`;
     }
@@ -622,14 +630,642 @@ class PersonaAIService {
     }
     
     // Mantém a resposta estritamente situada na época da própria personagem (sem alusões ao século XXI)
+    const guidedReplies = this.buildGuidedOfflineReplies(persona, userMessage, history, matchedTopic?.slug, matchedTopic?.nextDepthAvailable);
     return {
       responseText,
       modernEraQuestion: '',
       fullResponseWithQuestion: responseText,
-      scriptureBasis,
-      suggestedUserReplies: [],
+      scriptureBasis: chosenScriptures,
+      suggestedUserReplies: guidedReplies,
       engineUsed: 'motor_heuristico_local'
     };
+  }
+
+  /**
+   * Para Jesus Cristo no modo offline, identifica o tema real da mensagem livre do usuário
+   * e entrega camadas progressivas (1ª resposta → aprofundamento com exemplo → aplicação prática)
+   * quando o usuário continua explorando o mesmo tema.
+   */
+  private matchJesusOfflineTopic(
+    persona: BiblicalPersona,
+    userMessage: string,
+    history: { sender: 'user' | 'persona'; text: string }[] = []
+  ): { slug: string; responseText: string; scriptureBasis: string[]; nextDepthAvailable: boolean } | null {
+    if (persona.id !== 'jesus_cristo' || !persona.bespokeResponses) return null;
+    const norm = (s: string) =>
+      s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    const topicKeywords: { slug: string; keywords: string[] }[] = [
+      { slug: 'ansiedade', keywords: ['ansios', 'ansiedad', 'preocup', 'medo', 'panico', 'nervos', 'angusti', 'paz', 'dormir', 'estress', 'sobrecarreg', 'cansad'] },
+      { slug: 'perdao', keywords: ['perdo', 'magoa', 'rancor', 'culp', 'arrepend', 'ofend', 'traic', 'odio'] },
+      { slug: 'morte', keywords: ['morr', 'morte', 'luto', 'saudad', 'falec', 'ressurreic', 'tumulo', 'perdi meu', 'perdi minha', 'lazaro', 'inferno', 'alma'] },
+      { slug: 'reino', keywords: ['reino', 'novo mundo', 'paraiso', 'profeci', 'fim dos tempos', 'governo de deus'] },
+      { slug: 'familia', keywords: ['famili', 'casament', 'espos', 'marid', 'filho', 'filha', 'mae', 'pai e mae', 'divorci', 'lar'] },
+      { slug: 'fe', keywords: ['duvid', 'desanim', 'desist', 'fraco', 'fraca', 'fe ', 'minha fe', 'confiar', 'nao aguenta', 'tempestad'] },
+      { slug: 'dinheiro', keywords: ['dinheir', 'financ', 'divid', 'empreg', 'trabalh', 'desempreg', 'riquez', 'pobrez', 'salario', 'pao'] },
+      { slug: 'solidao', keywords: ['sozinh', 'solidao', 'abandon', 'rejeit', 'incompreend', 'ninguem me', 'amig'] },
+      { slug: 'amor', keywords: ['amar', 'inimig', 'proximo', 'caridad', 'compaix', 'bondad'] },
+      { slug: 'proposito', keywords: ['proposit', 'sentido da vida', 'por que estou', 'agradar a deus', 'servir', 'missao', 'vontade de deus'] },
+      { slug: 'oracao', keywords: ['orar', 'oracao', 'pai nosso', 'reza', 'falar com deus'] },
+      { slug: 'religiao_verdadeira', keywords: ['religiao verdadeira', 'qual religiao', 'igreja verdadeira', 'povo verdadeiro', 'ultimos dias'] },
+      { slug: 'estaca', keywords: ['cruz', 'madeiro', 'estaca', 'crucific', 'getsemani'] },
+      { slug: 'ceu', keywords: ['144', 'quem vai para o ceu', 'ir para o ceu', 'pequeno rebanho', 'outras ovelhas'] },
+      { slug: 'mandamento', keywords: ['maior mandamento', 'mandamento', 'lei de deus'] },
+      { slug: 'pai', keywords: ['trindad', 'jeova', 'teu pai', 'relacao com o pai', 'maior do que eu', 'unico deus'] },
+      { slug: 'convite', keywords: ['jugo', 'fardo', 'refrig', 'descans', 'vinde a mim'] },
+      { slug: 'sofrimento', keywords: ['sofriment', 'injustic', 'por que deus permite', 'tanta dor', 'maldad', 'dor no mundo'] },
+      { slug: 'doenca', keywords: ['doenc', 'doent', 'saud', 'cura', 'medic', 'hospital', 'cancer', 'deficienc', 'enferm'] },
+      { slug: 'pecado', keywords: ['pecad', 'tentac', 'vicio', 'fraquez', 'indign', 'tropec', 'recaid', 'errando'] },
+      { slug: 'esperanca', keywords: ['esperanc', 'futuro', 'guerr', 'crise', 'desesper', 'mundo pior', 'fim do mundo'] },
+      { slug: 'humildade', keywords: ['humild', 'orgulh', 'arrogant', 'invej', 'compar', 'vaidad', 'soberb'] },
+      { slug: 'batismo', keywords: ['batism', 'batiz', 'dedicac', 'seguir a jesus', 'seguir-te', 'discipulo'] },
+      { slug: 'juizo', keywords: ['julg', 'critic', 'fofoc', 'hipocri', 'cisco', 'apontar o dedo', 'conden'] }
+    ];
+
+    const detectSlug = (text: string): string | null => {
+      const n = norm(text);
+      for (const entry of topicKeywords) {
+        if (entry.keywords.some(kw => n.includes(kw))) return entry.slug;
+      }
+      return null;
+    };
+
+    const deepLayers: Record<string, { responseText: string; scriptureBasis: string[] }[]> = {
+      ansiedade: [
+        {
+          responseText: 'Quero aprofundar contigo com um episódio da minha própria vida: naquela noite na barca no mar da Galileia, uma tempestade violenta agitava as ondas enquanto eu dormia na popa. Os meus discípulos me acordaram em pânico: "Mestre, não te importas que estejamos perecendo?". Eu me levantei, repreendi o vento e disse ao mar: "Silêncio! Acalma-te!". E logo veio grande bonança. A paz que eu te dou não é a ausência imediata de ventos contrários, mas a certeza de que meu Pai está no comando mesmo dentro da barca.',
+          scriptureBasis: ['Marcos 4:37-40', 'João 14:27']
+        },
+        {
+          responseText: 'Para dar o próximo passo prático hoje, lembra-te do que aconteceu na casa de Marta e Maria: Marta estava agitada e distraída com muitos afazeres, enquanto Maria escolheu a boa parte sentando-se para ouvir a minha palavra. Quando a ansiedade apertar, para por alguns minutos: respira, lê um pequeno trecho das Escrituras e conta a Jeová em oração uma preocupação de cada vez, confiando que Ele cuida de ti.',
+          scriptureBasis: ['Lucas 10:38-42', 'Mateus 6:33, 34']
+        }
+      ],
+      perdao: [
+        {
+          responseText: 'Lembra-te da parábola do escravo impiedoso que eu contei a Pedro: um rei perdoou uma dívida impagável de dez mil talentos ao seu servo, mas logo depois esse mesmo servo recusou perdoar uma dívida minúscula ao seu companheiro. Quando meditamos no tamanho da misericórdia que meu Pai Jeová já nos estendeu, o nosso coração encontra forças para soltar a dívida do próximo sem nos tornarmos prisioneiros da amargura.',
+          scriptureBasis: ['Mateus 18:23-35', 'Lucas 6:37']
+        },
+        {
+          responseText: 'E como praticar isso quando a ferida ainda dói? Não esperes sentir vontade para dar o primeiro passo: começa entregando a pessoa em oração a Jeová, pede que Ele proteja o teu coração do ódio e, se for seguro e sábio, busca uma conversa calma e honesta. O perdão verdadeiro protege a tua paz e honra ao Pai.',
+          scriptureBasis: ['Mateus 5:23, 24', 'Mateus 5:44']
+        }
+      ],
+      morte: [
+        {
+          responseText: 'Quando a viúva de Naim saía da cidade chorando atrás do único filho, eu me enchi de compaixão ao vê-la e disse: "Para de chorar". Toquei no esquife e ordenei: "Jovem, eu te digo: levanta-te!". E entreguei o rapaz vivo à sua mãe. Isso não foi apenas um milagre isolado; foi um sinal real do poder que meu Pai me concedeu para devolver a vida aos que dormem na morte.',
+          scriptureBasis: ['Lucas 7:11-15', 'João 5:21']
+        },
+        {
+          responseText: 'Por isso, permite-te chorar com dignidade, mas não como quem não tem esperança. Guarda as boas lembranças, encontra apoio em irmãos sinceros e medita nas promessas de uma Terra sem lágrimas, dor nem luto. Aquele que está na memória de Jeová jamais é esquecido.',
+          scriptureBasis: ['João 5:28, 29', 'Apocalipse 21:4']
+        }
+      ],
+      oracao: [
+        {
+          responseText: 'Na parábola do amigo persistente à meia-noite e da viúva perante o juiz, ensinei que meu Pai não se cansa de ouvir quem persevera na oração. Ora com humildade como o cobrador de impostos no templo, que nem ousava levantar os olhos ao céu, e sim batia no peito pedindo misericórdia — esse homem voltou para casa mais justificado do que o orgulhoso.',
+          scriptureBasis: ['Lucas 18:1-14', 'Lucas 11:5-10']
+        },
+        {
+          responseText: 'Experimenta transformar a oração num diálogo vivo com Jeová: primeiro agradece pelas bênçãos simples do dia, depois pede perdão com sinceridade, apresenta as tuas necessidades e roga pelos que sofrem ao teu redor. Conclui sempre em meu nome, reconhecendo que sou o caminho até o Pai.',
+          scriptureBasis: ['João 14:13, 14', 'Mateus 6:6']
+        }
+      ],
+      fe: [
+        {
+          responseText: 'Pensa no pai aflito que me trouxe o filho doente e clamou com lágrimas: "Eu tenho fé! Ajuda-me onde preciso de fé!". Eu não o rejeitei pela dúvida que ainda lutava no peito dele; eu o acolhi e curei o menino. Sinceridade diante de Deus abre a porta para que a tua fé seja fortalecida.',
+          scriptureBasis: ['Marcos 9:23, 24', 'Mateus 17:20']
+        },
+        {
+          responseText: 'Lembra-te também de como ensinei os discípulos a construir a casa sobre a rocha: fé viva não é só ouvir as minhas palavras, mas colocá-las em prática nos pequenos gestos diários. Cada passo de obediência, por menor que pareça, torna as raízes do teu coração mais firmes.',
+          scriptureBasis: ['Mateus 7:24-27', 'Lucas 17:5, 6']
+        }
+      ],
+      reino: [
+        {
+          responseText: 'Para explicar o valor do Reino de Deus, contei a parábola do homem que encontrou um tesouro escondido no campo: cheio de alegria, vendeu tudo o que tinha e comprou aquele campo. Também comparei o Reino a uma semente de mostarda — pequena no começo, mas que cresce até abrigar as aves do céu.',
+          scriptureBasis: ['Mateus 13:31, 32, 44-46', 'Marcos 4:26-29']
+        },
+        {
+          responseText: 'Como mostrar hoje que valorizas esse Reino acima de tudo? Coloca os princípios de justiça, paz e verdade de meu Pai em primeiro lugar nas tuas escolhas, fala com mansidão dessa esperança a outros e recusa o espírito de divisão e violência deste mundo.',
+          scriptureBasis: ['Mateus 6:33', 'João 18:36']
+        }
+      ],
+      familia: [
+        {
+          responseText: 'Meu primeiro milagre foi num casamento em Caná da Galileia, mostrando a alegria e a honra que meu Pai atribui à família. E até mesmo no madeiro, no meio da maior dor, preocupei-me em garantir que a minha mãe Maria ficasse cuidada pelo discípulo João.',
+          scriptureBasis: ['João 2:1-11', 'João 19:26, 27']
+        },
+        {
+          responseText: 'Pratica no teu lar três gestos simples todos os dias: ouve antes de responder, reconhece o esforço dos que moram contigo e perdoa antes que o orgulho se instale. Um lar pacífico é um refúgio valioso para todos.',
+          scriptureBasis: ['Mateus 7:12', 'Marcos 10:42-45']
+        }
+      ],
+      dinheiro: [
+        {
+          responseText: 'No templo, observei os ricos depositando grandes somas no cofre, mas chamei os discípulos para apontar uma viúva pobre que deu duas moedas de muito pouco valor. Eu lhes disse que ela deu mais do que todos, porque deu com coração sincero e confiança total no cuidado de meu Pai.',
+          scriptureBasis: ['Marcos 12:41-44', 'Lucas 21:1-4']
+        },
+        {
+          responseText: 'Antes de tomares uma decisão financeira importante, pergunta a ti mesmo: "Isto vai trazer paz à minha família e aproximar-me de Jeová, ou vai apenas aumentar a minha ansiedade?". A verdadeira riqueza é um coração livre da ganância.',
+          scriptureBasis: ['Mateus 6:21, 24', 'Lucas 12:20, 21']
+        }
+      ],
+      solidao: [
+        {
+          responseText: 'Quando a multidão de Samaria rejeitou a minha mensagem, ou quando Zaqueu era desprezado por todos em Jericó, eu parei para vê-lo de verdade e o chamei pelo nome: "Zaqueu, desce depressa, pois hoje tenho de ficar na tua casa". Ninguém é invisível aos olhos do meu Pai.',
+          scriptureBasis: ['Lucas 19:1-10', 'João 4:7-14']
+        },
+        {
+          responseText: 'Quando te sentires só, não te feches inteiramente: abre o coração em oração a Jeová e dá um pequeno passo para visitar, ouvir ou ajudar alguém que também esteja sozinho. Muitas vezes, consolar outro coração alivia o peso do nosso.',
+          scriptureBasis: ['Mateus 25:35-40', 'João 16:32']
+        }
+      ],
+      amor: [
+        {
+          responseText: 'Quando um perito na Lei quis saber quem era o seu próximo, contei a parábola do bom samaritano: dois homens religiosos passaram de largo ao ver o ferido na estrada, mas um samaritano desprezado parou, cuidou das feridas e arcou com os gastos. O amor verdadeiro prova-se em ações concretas.',
+          scriptureBasis: ['Lucas 10:25-37', 'Mateus 5:46, 47']
+        },
+        {
+          responseText: 'Pensa hoje numa pessoa difícil de amar ao teu redor. Não precisas aprovar o erro dela, mas escolhe responder com calma, recusar a vingança e desejar sinceramente o bem. Assim refletes a paciência do meu Pai.',
+          scriptureBasis: ['Mateus 5:38-45', 'João 13:35']
+        }
+      ],
+      proposito: [
+        {
+          responseText: 'Na última noite antes de morrer, tirei o manto, cingi-me com uma toalha e lavei os pés empoeirados dos meus discípulos. Depois lhes disse: "Eu vos dei o exemplo, para que façais assim como eu vos fiz". Grandeza aos olhos de Jeová nunca é dominar, mas servir com humildade.',
+          scriptureBasis: ['João 13:1-17', 'Lucas 22:26, 27']
+        },
+        {
+          responseText: 'Escolhe uma atitude simples nesta semana — ensinar algo útil, consolar alguém cansado ou trabalhar com honestidade exemplar — e faze-a de todo o coração, como se fosse para o próprio Pai Celestial.',
+          scriptureBasis: ['Mateus 5:16', 'João 15:8']
+        }
+      ],
+      pai: [
+        {
+          responseText: 'Em toda a minha vida na terra, fiz questão de dar glória ao Pai: quando curou-se um doente ou ensinei uma verdade, eu apontava para Jeová dizendo: "O que ensino não é meu, mas pertence àquele que me enviou". A minha maior alegria sempre foi imitar o caráter amoroso do meu Pai.',
+          scriptureBasis: ['João 7:16', 'João 8:28, 29']
+        },
+        {
+          responseText: 'Para te aproximares cada vez mais de Jeová, observa como Ele age comigo nos Evangelhos: paciente, justo, misericordioso e próximo dos humildes. Tudo o que fiz com mansidão foi o reflexo exato do coração do Pai.',
+          scriptureBasis: ['João 14:9', 'João 17:3, 6']
+        }
+      ],
+      mandamento: [
+        {
+          responseText: 'Certa vez, resumindo toda a Lei e os Profetas em uma única regra prática, eu disse: "Todas as coisas que quereis que os homens vos façam, vós também deveis fazer-lhes". Essa regra de ouro guia até os menores gestos quando há dúvida sobre como agir.',
+          scriptureBasis: ['Mateus 7:12', 'Mateus 22:40']
+        },
+        {
+          responseText: 'Antes de falar ou julgar alguém hoje, faz este teste rápido: "Eu gostaria de ser tratado e compreendido desta mesma forma?". Amar a Deus e ao próximo começa exatamente nessas escolhas silenciosas.',
+          scriptureBasis: ['Lucas 6:31', 'Marcos 12:30, 31']
+        }
+      ],
+      estaca: [
+        {
+          responseText: 'Mesmo agonizando no madeiro de execução, não guardei ódio dos que me tratavam mal: orei pelo perdão dos que não sabiam o que faziam e consolei o homem arrependido ao meu lado com a promessa: "Eu te digo hoje: estarás comigo no Paraíso".',
+          scriptureBasis: ['Lucas 23:33, 34, 43', '1 Pedro 2:23, 24']
+        },
+        {
+          responseText: 'Que o meu sacrifício no madeiro nunca seja para ti apenas história antiga, mas motivo diário de gratidão: vive com dignidade, valoriza o resgate pago pela tua liberdade espiritual e trata os outros com a mesma misericórdia.',
+          scriptureBasis: ['Mateus 20:28', 'João 3:16']
+        }
+      ],
+      religiao_verdadeira: [
+        {
+          responseText: 'Eu avisei no Sermão do Monte: "Por seus frutos os reconhecereis". Árvore boa não produz fruto mau. Por isso, não te deixes impressionar apenas por títulos, roupas ou edifícios grandiosos — examina com cuidado os frutos reais de amor, paz e fidelidade à Palavra de Deus.',
+          scriptureBasis: ['Mateus 7:15-20', 'João 13:34, 35']
+        },
+        {
+          responseText: 'Como os moradores de Bereia mais tarde fizeram, compara cada ensinamento diretamente com as Escrituras Sagradas. A verdade nunca teme o exame honesto da Bíblia.',
+          scriptureBasis: ['Atos 17:11', 'João 17:17']
+        }
+      ],
+      ceu: [
+        {
+          responseText: 'No Sermão do Monte eu deixei claro o futuro da humanidade obediente: "Felizes os de temperamento brando, porque herdarão a terra". E meu Pai prometeu muito antes que os justos viverão para sempre na Terra em paz abundante.',
+          scriptureBasis: ['Mateus 5:5', 'Salmo 37:11, 29']
+        },
+        {
+          responseText: 'Seja qual for o papel que Jeová designou no Seu propósito, o mais importante agora é cultivar um coração humilde, leal e pronto para obedecer. Ele jamais falha em recompensar quem o busca de verdade.',
+          scriptureBasis: ['João 10:16', 'Apocalipse 21:3, 4']
+        }
+      ],
+      convite: [
+        {
+          responseText: 'Lembra-te da mulher samaritana junto ao poço de Jacó: ela carregava o peso da rejeição e vinha buscar água no calor do meio-dia. Eu lhe ofereci água viva — a verdade sobre meu Pai que mata a sede interior e traz renovação duradoura.',
+          scriptureBasis: ['João 4:6-14', 'João 7:37, 38']
+        },
+        {
+          responseText: 'Dar descanso à alma começa por entregar o que não podes controlar e caminhar passo a passo comigo. Não carregues amanhã os fardos que ainda nem chegaram: hoje é o dia de respirar e confiar.',
+          scriptureBasis: ['Mateus 11:28-30', 'Mateus 6:34']
+        }
+      ],
+      sofrimento: [
+        {
+          responseText: 'Quando meus discípulos me viram sofrer injustamente antes da execução, parecia o fim de toda esperança. Mas três dias depois meu Pai me levantou dos mortos — provando que a injustiça jamais terá a última palavra sobre quem é fiel.',
+          scriptureBasis: ['Lucas 24:1-8', 'João 16:20-22']
+        },
+        {
+          responseText: 'Quando a dor pesar hoje, não perguntes apenas "por que comigo?", mas "como posso permanecer perto de Jeová no meio disto?". Apoia-te em oração sincera e em pessoas compassivas ao teu redor.',
+          scriptureBasis: ['Mateus 5:4', 'Mateus 26:38, 39']
+        }
+      ],
+      doenca: [
+        {
+          responseText: 'Recorda-te da mulher que sofria com hemorragia havia doze anos: ela já tinha gasto tudo sem melhora, mas aproximou-se com fé silenciosa e tocou apenas na borda da minha roupa. Eu me voltei e lhe disse com ternura: "Filha, a tua fé te fez ficar boa. Vai em paz".',
+          scriptureBasis: ['Marcos 5:25-34', 'Lucas 8:43-48']
+        },
+        {
+          responseText: 'Enquanto aguardas a cura definitiva no Paraíso prometido, celebra cada pequena melhora, sê paciente com os teus limites físicos e lembra-te de que o teu valor aos olhos de meu Pai nunca diminui quando o corpo está fraco.',
+          scriptureBasis: ['Mateus 9:12', 'Lucas 12:6, 7']
+        }
+      ],
+      pecado: [
+        {
+          responseText: 'Na parábola do filho pródigo, o rapaz desperdiçou tudo longe de casa, mas "voltou ao seu juízo" e decidiu levantar-se e retornar ao pai. Mesmo quando ainda estava longe, o pai o avistou, teve compaixão e correu para abraçá-lo.',
+          scriptureBasis: ['Lucas 15:17-24', 'Mateus 9:13']
+        },
+        {
+          responseText: 'Para vencer uma tentação repetida, não confies apenas na força do momento: "Vigiai e orai continuamente". Afasta-te dos gatilhos, conta com o apoio de alguém maduro na fé e nunca deixes a vergonha te impedir de orar a Jeová.',
+          scriptureBasis: ['Mateus 26:41', 'Mateus 5:29, 30']
+        }
+      ],
+      esperanca: [
+        {
+          responseText: 'Na última noite com os meus discípulos, vi o rosto deles abatido de medo e lhes garanti: "Não se aflija o vosso coração. Exercei fé em Deus e exercei fé também em mim". Eu jamais deixo os meus sem direção no meio da escuridão.',
+          scriptureBasis: ['João 14:1, 18', 'Mateus 28:20']
+        },
+        {
+          responseText: 'Alimenta a tua esperança todos os dias: reduz o excesso de notícias que só geram pavor e reserva tempo para ler uma promessa bíblica de paz. Um coração cheio da Palavra de Deus enxerga além da tempestade atual.',
+          scriptureBasis: ['Mateus 12:21', 'Apocalipse 21:4, 5']
+        }
+      ],
+      humildade: [
+        {
+          responseText: 'Num jantar na casa de um fariseu, reparei como os convidados disputavam os melhores lugares. Ensinei então: escolhe sempre o lugar mais modesto, sem procurar destaque. A verdadeira dignidade não vem de títulos, mas de um espírito ensinável.',
+          scriptureBasis: ['Lucas 14:7-11', 'Mateus 20:26, 27']
+        },
+        {
+          responseText: 'Experimenta hoje elogiar sinceramente alguém sem tentar competir, reconhecer um erro sem dar desculpas e fazer uma boa ação em segredo, sem contar para ninguém. É assim que a humildade cria raízes profundas.',
+          scriptureBasis: ['Mateus 6:1-4', 'Mateus 11:29']
+        }
+      ],
+      batismo: [
+        {
+          responseText: 'Antes de alguém construir uma torre, senta-se e calcula o custo para ver se tem como terminá-la. Por isso, seguir-me não é impulso passageiro de emoção, mas decisão firme e consciente construída sobre o conhecimento das Escrituras.',
+          scriptureBasis: ['Lucas 14:27-30', 'João 17:3']
+        },
+        {
+          responseText: 'Começa dando passos reais hoje: lê os Evangelhos de ponta a ponta, conversa regularmente com Jeová em oração e alinha as tuas escolhas diárias com o que aprendes. O caminho estreito conduz à vida verdadeira.',
+          scriptureBasis: ['Mateus 7:13, 14', 'João 14:21']
+        }
+      ],
+      juizo: [
+        {
+          responseText: 'Quando os escribas murmuraram porque eu comia com pessoas desprezadas, eu contei as parábolas da ovelha perdida e da moeda perdida: há mais alegria no céu por uma pessoa que se arrepende do que por muitos que nunca sentiram necessidade de mudar.',
+          scriptureBasis: ['Lucas 15:1-10', 'Mateus 9:10-13']
+        },
+        {
+          responseText: 'Antes de comentar o erro de alguém, pergunta-te: "Isto vai ajudar a restaurar a pessoa ou só feri-la?". Troca o julgamento apressado pela oração silenciosa e pela empatia.',
+          scriptureBasis: ['João 7:24', 'Mateus 5:7']
+        }
+      ]
+    };
+
+    // 1. Verifica primeiro se o usuário escolheu ou digitou uma PERGUNTA ESPECÍFICA de aprofundamento do mesmo tema
+    const priorPersonaTexts = history.filter(m => m.sender === 'persona').map(m => norm(m.text));
+    const currentNorm = norm(userMessage);
+
+    for (const [slug, qaList] of Object.entries(JESUS_TOPIC_QA_BANK)) {
+      const exactOrKeywordQA = qaList.find(qa => {
+        const qNorm = norm(qa.question);
+        if (currentNorm === qNorm || (currentNorm.length > 15 && qNorm.includes(currentNorm))) return true;
+        return qa.keywords.some(kw => currentNorm.includes(kw));
+      });
+      if (exactOrKeywordQA) {
+        return {
+          slug,
+          responseText: exactOrKeywordQA.answer,
+          scriptureBasis: exactOrKeywordQA.scriptures,
+          nextDepthAvailable: true
+        };
+      }
+    }
+
+    const wantsMore = ['aprofund', 'mais sobre', 'exemplo', 'parabol', 'explica mais', 'outro angulo', 'continua', 'fala mais'].some(k => currentNorm.includes(k));
+
+    let matchedSlug = detectSlug(userMessage);
+    if (!matchedSlug && wantsMore) {
+      // Recupera o último tema detectado nas mensagens anteriores do usuário
+      for (let i = history.length - 1; i >= 0; i--) {
+        if (history[i].sender === 'user') {
+          const prevSlug = detectSlug(history[i].text);
+          if (prevSlug) {
+            matchedSlug = prevSlug;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!matchedSlug) return null;
+    const baseMatch = persona.bespokeResponses[matchedSlug];
+    if (!baseMatch) return null;
+
+    // Se o usuário pediu "aprofundar mais" no mesmo tema e houver Q&A específico ainda não respondido, usa ele!
+    const topicQAs = JESUS_TOPIC_QA_BANK[matchedSlug] || [];
+    if (wantsMore && topicQAs.length > 0) {
+      const unusedQA = topicQAs.find(qa => !priorPersonaTexts.some(p => p.includes(norm(qa.answer.slice(0, 60)))));
+      if (unusedQA) {
+        return {
+          slug: matchedSlug,
+          responseText: unusedQA.answer,
+          scriptureBasis: unusedQA.scriptures,
+          nextDepthAvailable: true
+        };
+      }
+    }
+
+    // Conta quantas vezes o usuário já tocou neste tema no histórico anterior
+    const priorTopicCount = history.filter(m => {
+      if (m.sender !== 'user') return false;
+      const s = detectSlug(m.text);
+      return s === matchedSlug;
+    }).length;
+
+    const layers = deepLayers[matchedSlug] || [];
+    if (priorTopicCount === 0 || layers.length === 0) {
+      return {
+        slug: matchedSlug,
+        responseText: baseMatch.responseText,
+        scriptureBasis: baseMatch.scriptureBasis,
+        nextDepthAvailable: layers.length > 0
+      };
+    }
+
+    const layerIndex = Math.min(priorTopicCount - 1, layers.length - 1);
+    const chosenLayer = layers[layerIndex];
+    return {
+      slug: matchedSlug,
+      responseText: chosenLayer.responseText,
+      scriptureBasis: chosenLayer.scriptureBasis,
+      nextDepthAvailable: priorTopicCount < layers.length
+    };
+  }
+
+  /**
+   * Motor universal de aprofundamento progressivo offline para TODAS as 197 personagens.
+   * Reconhece o tema (em bespokeResponses ou keyThemes), evita repetir respostas e
+   * entrega camadas crescentes (resposta base → contexto histórico → aplicação prática → próximo tema).
+   */
+  private matchGenericPersonaOfflineTopic(
+    persona: BiblicalPersona,
+    userMessage: string,
+    history: { sender: 'user' | 'persona'; text: string }[] = [],
+    fallbackText: string,
+    fallbackScriptures: string[]
+  ): { slug: string; responseText: string; scriptureBasis: string[]; nextDepthAvailable: boolean } | null {
+    const norm = (s: string) =>
+      s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+    const msgNorm = norm(userMessage);
+    const wantsMore = [
+      'aprofund', 'mais sobre', 'exemplo', 'parabol',
+      'explica mais', 'outro angulo', 'continua', 'fala mais',
+      'me conta mais', 'conta mais', 'aprofundar'
+    ].some(k => msgNorm.includes(k));
+
+    const bespokeEntries = persona.bespokeResponses ? Object.entries(persona.bespokeResponses) : [];
+    const themes = Array.isArray(persona.keyThemes) ? persona.keyThemes.filter(Boolean) : [];
+    const sources = Array.isArray(persona.scriptureSources) && persona.scriptureSources.length > 0
+      ? persona.scriptureSources
+      : fallbackScriptures;
+
+    // 1. Verifica correspondência direta com bespokeResponses da personagem
+    const findBespoke = (textNorm: string) => {
+      for (const [slug, val] of bespokeEntries) {
+        const slugWords = norm(slug).replace(/_/g, ' ').split(/\s+/).filter(w => w.length >= 4);
+        if (slugWords.some(w => textNorm.includes(w))) {
+          return { slug, responseText: val.responseText, scriptureBasis: val.scriptureBasis };
+        }
+      }
+      return null;
+    };
+
+    // 2. Verifica correspondência com algum tema em keyThemes
+    const findTheme = (textNorm: string): string | null => {
+      for (const theme of themes) {
+        const words = norm(theme).split(/[\s,.;:()"/]+/).filter(w => w.length >= 4);
+        if (words.some(w => textNorm.includes(w))) {
+          return theme;
+        }
+      }
+      return null;
+    };
+
+    const priorUserMessages = history.filter(m => m.sender === 'user');
+    const priorPersonaTexts = history.filter(m => m.sender === 'persona').map(m => norm(m.text));
+
+    // 0. Verifica se o usuário clicou/digitou uma pergunta específica do banco FEATURED ou genérico do mesmo tema
+    const featuredBank = FEATURED_PERSONA_QA_BANK[persona.id];
+    if (featuredBank) {
+      for (const [fSlug, qaList] of Object.entries(featuredBank)) {
+        const hit = qaList.find(qa => {
+          const qNorm = norm(qa.question);
+          return msgNorm === qNorm || (msgNorm.length > 15 && qNorm.includes(msgNorm)) || qa.keywords.some(kw => msgNorm.includes(kw));
+        });
+        if (hit) {
+          return {
+            slug: fSlug,
+            responseText: hit.answer,
+            scriptureBasis: hit.scriptures,
+            nextDepthAvailable: true
+          };
+        }
+      }
+    }
+
+    const activeTopicHint = themes[0] || 'a minha caminhada de fé';
+    const genericQAs = buildGenericTopicQAs(persona, activeTopicHint);
+    const genericHit = genericQAs.find(qa => {
+      const qNorm = norm(qa.question);
+      return msgNorm === qNorm || qa.keywords.some(kw => msgNorm.includes(kw));
+    });
+    if (genericHit) {
+      return {
+        slug: norm(activeTopicHint).slice(0, 24),
+        responseText: genericHit.answer,
+        scriptureBasis: genericHit.scriptures,
+        nextDepthAvailable: true
+      };
+    }
+
+    let directBespoke = findBespoke(msgNorm);
+    let activeTheme = findTheme(msgNorm);
+
+    // Se o usuário pediu para aprofundar sem repetir o assunto, recupera o último tema do histórico
+    if (!directBespoke && !activeTheme && wantsMore) {
+      for (let i = priorUserMessages.length - 1; i >= 0; i--) {
+        const prevNorm = norm(priorUserMessages[i].text);
+        if (!directBespoke) directBespoke = findBespoke(prevNorm);
+        if (!activeTheme) activeTheme = findTheme(prevNorm);
+        if (directBespoke || activeTheme) break;
+      }
+    }
+
+    // Se ainda não há tema específico e o usuário não pediu aprofundamento, usa o fluxo padrão da tela
+    if (!directBespoke && !activeTheme && !wantsMore) {
+      if (themes.length === 0 && bespokeEntries.length === 0) return null;
+      return {
+        slug: 'geral',
+        responseText: fallbackText,
+        scriptureBasis: fallbackScriptures.length > 0 ? fallbackScriptures : sources.slice(0, 2),
+        nextDepthAvailable: true
+      };
+    }
+
+    // Escolhe o slug e a lista de camadas dinâmicas para evitar repetições
+    const slug = directBespoke?.slug || (activeTheme ? norm(activeTheme).slice(0, 24) : 'geral');
+    const topicLabel = activeTheme || (directBespoke ? directBespoke.slug.replace(/_/g, ' ') : (themes[0] || 'a minha caminhada de fé'));
+    const primaryRef = (directBespoke?.scriptureBasis?.[0] || sources[0] || 'as Escrituras Sagradas');
+    const secondaryRef = (directBespoke?.scriptureBasis?.[1] || sources[1] || primaryRef);
+
+    const dynamicLayers: { responseText: string; scriptureBasis: string[] }[] = [];
+
+    if (directBespoke) {
+      dynamicLayers.push({
+        responseText: directBespoke.responseText,
+        scriptureBasis: directBespoke.scriptureBasis
+      });
+    }
+
+    // Camada de contexto histórico e pessoal da própria personagem
+    dynamicLayers.push({
+      responseText: `Para olhares mais fundo sobre "${topicLabel}", lembra-te do contexto em que vivi (${persona.historicalPeriod} — ${persona.eraLabel}): ${persona.biographyContext} Foi exatamente sob essas provações que aprendi a depender de Jeová, como ficou registado em ${primaryRef}.`,
+      scriptureBasis: [primaryRef]
+    });
+
+    // Camada de aplicação prática coerente com o tom da personagem
+    dynamicLayers.push({
+      responseText: `Se eu pudesse deixar-te uma aplicação bem prática sobre "${topicLabel}", seria esta: examina o teu coração diante de Jeová todos os dias, mantém a humildade mesmo nas pequenas decisões e volta sempre ao relato de ${secondaryRef}. Quando a pressão aumentar, lembra-te de que a fidelidade silenciosa no dia a dia pesa mais do que palavras grandiosas.`,
+      scriptureBasis: secondaryRef === primaryRef ? [primaryRef] : [primaryRef, secondaryRef]
+    });
+
+    // Camadas extras percorrendo os demais temas da personagem que ainda não foram explorados
+    for (const extraTheme of themes) {
+      if (norm(extraTheme) === norm(topicLabel)) continue;
+      dynamicLayers.push({
+        responseText: `Há ainda outro lado da minha história que se liga diretamente ao que perguntas: "${extraTheme}". Nos registros de ${sources[0] || 'minha vida nas Escrituras'}, essa experiência ensinou-me que Jeová jamais abandona quem persevera com coração íntegro. O que mais te chama a atenção nesse aspeto da minha trajetória?`,
+        scriptureBasis: sources.slice(0, 2)
+      });
+    }
+
+    // Seleciona a primeira camada que ainda NÃO foi enviada nesta conversa
+    const unusedLayer = dynamicLayers.find(layer => {
+      const snippet = norm(layer.responseText.slice(0, 70));
+      return !priorPersonaTexts.some(prev => prev.includes(snippet));
+    });
+
+    const chosen = unusedLayer || dynamicLayers[priorUserMessages.length % dynamicLayers.length];
+    const remainingCount = dynamicLayers.filter(layer => {
+      const snippet = norm(layer.responseText.slice(0, 70));
+      return !priorPersonaTexts.some(prev => prev.includes(snippet));
+    }).length;
+
+    return {
+      slug,
+      responseText: chosen.responseText,
+      scriptureBasis: chosen.scriptureBasis,
+      nextDepthAvailable: remainingCount > 1
+    };
+  }
+
+  /**
+   * Gera sugestões guiadas de continuação para diálogos 100% offline,
+   * priorizando aprofundamento no tema atual, perguntas da personagem e seus temas centrais.
+   */
+  private buildGuidedOfflineReplies(
+    persona: BiblicalPersona,
+    userMessage: string,
+    history: { sender: 'user' | 'persona'; text: string }[] = [],
+    currentSlug?: string,
+    nextDepthAvailable?: boolean
+  ): string[] {
+    const normalize = (s: string) =>
+      s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+    const askedSet = new Set<string>([
+      normalize(userMessage),
+      ...history.filter(m => m.sender === 'user').map(m => normalize(m.text))
+    ]);
+
+    const suggestions: string[] = [];
+    const addIfFresh = (candidate: string) => {
+      const trimmed = candidate.trim();
+      if (!trimmed) return;
+      const norm = normalize(trimmed);
+      if (askedSet.has(norm)) return;
+      if (suggestions.some(existing => normalize(existing) === norm)) return;
+      suggestions.push(trimmed);
+    };
+
+    // 0. Para Jesus, prioriza até 3 PERGUNTAS ESPECÍFICAS do MESMO tema ainda não feitas!
+    if (persona.id === 'jesus_cristo' && currentSlug && JESUS_TOPIC_QA_BANK[currentSlug]) {
+      for (const qa of JESUS_TOPIC_QA_BANK[currentSlug]) {
+        if (suggestions.length >= 3) break;
+        addIfFresh(qa.question);
+      }
+    }
+
+    // 0a. Para TODAS as outras 196 personagens, prioriza até 3 perguntas específicas do mesmo tema!
+    if (persona.id !== 'jesus_cristo') {
+      const featuredBank = FEATURED_PERSONA_QA_BANK[persona.id];
+      if (featuredBank) {
+        for (const qaList of Object.values(featuredBank)) {
+          for (const qa of qaList) {
+            if (suggestions.length >= 3) break;
+            addIfFresh(qa.question);
+          }
+          if (suggestions.length >= 3) break;
+        }
+      }
+      if (suggestions.length < 3) {
+        const topicLabel = (Array.isArray(persona.keyThemes) && persona.keyThemes[0]) || 'a minha caminhada de fé';
+        for (const qa of buildGenericTopicQAs(persona, topicLabel)) {
+          if (suggestions.length >= 3) break;
+          addIfFresh(qa.question);
+        }
+      }
+    }
+
+    // 0b. Se houver uma próxima camada de aprofundamento no tema atual, coloca como sugestão
+    if (suggestions.length < 3 && currentSlug && nextDepthAvailable) {
+      addIfFresh('Podes aprofundar mais sobre isso com um exemplo das Escrituras?');
+    }
+
+    // 1. Prioriza perguntas de exemplo naturais da personagem (sampleQuestions)
+    if (Array.isArray(persona.sampleQuestions)) {
+      for (const q of persona.sampleQuestions) {
+        if (suggestions.length >= 3) break;
+        addIfFresh(q);
+      }
+    }
+
+    // 2. Complementa com perguntas guiadas pelos temas centrais da personagem
+    if (Array.isArray(persona.keyThemes)) {
+      for (const theme of persona.keyThemes) {
+        if (suggestions.length >= 3) break;
+        addIfFresh(`O que a tua experiência com "${theme}" me ensina para hoje?`);
+      }
+    }
+
+    // 3. Fallback final baseado na fonte bíblica principal
+    if (suggestions.length < 3 && Array.isArray(persona.scriptureSources) && persona.scriptureSources.length > 0) {
+      addIfFresh(`Qual lição principal de ${persona.scriptureSources[0]} desejas que eu guarde no coração?`);
+    }
+
+    return suggestions.slice(0, 3);
   }
 
   /**

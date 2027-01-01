@@ -102,11 +102,14 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
     ],
     avatarSymbol: '🕊️',
     sampleQuestions: [
-      'Qual é a religião verdadeira que te segue nos últimos dias?',
-      'Morreste numa cruz ou num madeiro segundo a Lei Mosaica?',
-      'Qual é o maior mandamento de toda a Lei de Deus?',
+      'Estou ansioso e cansado — como posso encontrar paz?',
+      'Como conseguir perdoar quem me magoou profundamente?',
+      'O que acontece quando alguém morre? Existe esperança de rever quem amo?',
       'Qual é a tua relação com o Teu Pai celestial, Jeová?',
-      'Como devemos orar ao Pai segundo o modelo que ensinaste no Pai Nosso?'
+      'Como devemos orar ao Pai segundo o modelo que ensinaste no Pai Nosso?',
+      'Qual é o maior mandamento de toda a Lei de Deus?',
+      'Qual é a religião verdadeira que te segue nos últimos dias?',
+      'Morreste numa cruz ou num madeiro segundo a Lei Mosaica?'
     ],
     biographyContext: 'Sou o Filho primogênito de Deus, gerado antes de todas as coisas. Desci à terra nascendo de Maria em Belém para dar testemunho da verdade e pregar as boas novas do Reino de Jeová. Ensinei o amor incondicional, curei enfermos e dei a minha vida humana perfeita em resgate por muitos na estaca de execução. Meu Pai ressuscitou-me ao terceiro dia, e estou à Sua direita aguardando o momento de restaurar todas as coisas.',
     bespokeResponses: {
@@ -137,6 +140,74 @@ export const BIBLICAL_PERSONAS: BiblicalPersona[] = [
       ceu: {
         responseText: 'Presta muita atenção ao que meu Pai estabeleceu e ao que vos declarei nas Escrituras: Apenas 144.000 membros — o meu "pequeno rebanho" — e eu, o Filho do Homem, têm como destino os céus (Lucas 12:32; Apocalipse 7:4; 14:1-3). Nunca haverá mais ninguém a subir aos céus além deste grupo estritamente selado, não obstante o que as tradições e fábulas religiosas humanas possam afirmar! E por que razão este grupo específico foi chamado ao céu? Porque os 144.000 têm uma missão vital e gloriosa: reinar comigo e servir como sacerdotes sobre os habitantes da Terra (Apocalipse 5:9, 10; 20:6). O propósito amoroso de meu Pai para a vasta maioria da humanidade — as minhas "outras ovelhas" e a "grande multidão" — não é viver no céu, mas herdar a vida eterna na Terra transformada em Paraíso (João 10:16; Mateus 5:5; Salmo 37:11, 29). Homens fiéis do passado como Abraão, Moisés, Davi e João Batista não foram para o céu (Atos 2:34; Mateus 11:11); eles aguardam a ressurreição para viverem para sempre na Terra. Esta é a gloriosa verdade das Escrituras.',
         scriptureBasis: ['Apocalipse 14:1-3', 'Lucas 12:32', 'Apocalipse 5:9, 10', 'Salmo 37:11, 29', 'Atos 2:34']
+      },
+      ansiedade: {
+        responseText: 'Acalma o teu coração e olha comigo para os campos: "Observai atentamente as aves do céu; não semeiam nem ceifam, nem ajuntam em celeiros, contudo vosso Pai celestial as alimenta. Não valeis vós mais do que elas?" E pensa nos lírios do campo, que nem trabalham nem fiam. Por isso te digo com toda a mansidão: nunca fiques ansioso pelo dia de amanhã, porque o dia de amanhã terá as suas próprias ansiedades. Cada dia já tem bastantes preocupações. Busca primeiro o Reino de meu Pai e a Sua justiça, e todas as outras coisas necessárias te serão acrescentadas. Entrega a Jeová o peso que hoje te tira o sono.',
+        scriptureBasis: ['Mateus 6:25-34', 'Mateus 11:28-30', 'João 14:27']
+      },
+      perdao: {
+        responseText: 'Pedro certa vez aproximou-se de mim e perguntou: "Senhor, quantas vezes há de o meu irmão pecar contra mim e eu lhe perdoar? Até sete vezes?". Eu lhe respondi: "Não até sete vezes, mas até setenta e sete vezes". Perdoar não é fingir que não doeu; é soltar a dívida nas mãos justas de meu Pai, para que o rancor não apodreça o teu próprio coração. E se fores tu quem se sente culpado pelos próprios erros, lembra-te do pai que correu ao encontro do filho arrependido antes mesmo que ele terminasse o pedido de perdão. Meu Pai Jeová é rico em misericórdia para quem volta com coração humilde.',
+        scriptureBasis: ['Mateus 18:21, 22', 'Lucas 15:11-24', 'Mateus 6:14, 15']
+      },
+      morte: {
+        responseText: 'Eu sei o quanto dói a saudade — diante do túmulo do meu amigo Lázaro, eu mesmo chorei com Marta e Maria. Mas escuta a verdade que consola sem enganar: a morte é como um sono profundo e inconsciente, onde não há dor nem tormento (Eclesiastes 9:5, 10; João 11:11-14). Por isso eu disse a Marta: "Eu sou a ressurreição e a vida. Quem exercer fé em mim, mesmo que morra, voltará a viver". Não te admires disto, porque vem a hora em que todos os que estão nos túmulos memoriais ouvirão a minha voz e sairão. A esperança de rever quem amas numa Terra restaurada é firme e certa.',
+        scriptureBasis: ['João 11:11-14, 25, 35', 'João 5:28, 29', 'Eclesiastes 9:5, 10']
+      },
+      reino: {
+        responseText: 'Por toda a Galileia e Judeia, o centro da minha pregação foi sempre o mesmo: as boas novas do Reino de Deus. O Reino não é apenas um sentimento abstrato no peito; é um governo real estabelecido por meu Pai Jeová nos céus, com reis e sacerdotes escolhidos para acabar de vez com a doença, a injustiça, a fome e a própria morte. Quando te ensinei a orar "Venha o teu Reino. Seja feita a tua vontade, assim na terra como no céu", era desse governo justo que eu falava. Os mansos herdarão a Terra e terão grande alegria na abundância de paz.',
+        scriptureBasis: ['Mateus 6:9, 10', 'Mateus 4:17', 'Lucas 4:43', 'Salmo 37:11, 29']
+      },
+      familia: {
+        responseText: 'O casamento e a família foram criados pelo meu Pai desde o princípio para serem abrigo de amor, respeito e lealdade. Como eu ensinei: "O que Deus uniu, não o separe o homem". No lar, o maior entre vós deve ser como aquele que serve com humildade. Falai com brandura, perdoai rápido antes que o sol se ponha e ensinai os filhos não só com palavras, mas com o exemplo vivo de honestidade e amor a Jeová. Um lar edificado sobre os meus ensinos é como a casa construída sobre a rocha: mesmo quando vêm as tempestades, ela não cai.',
+        scriptureBasis: ['Mateus 19:4-6', 'Mateus 7:24-27', 'Marcos 10:13-16']
+      },
+      fe: {
+        responseText: 'Não te envergonhes quando a tua fé parecer pequena ou cansada. Eu disse aos meus discípulos que, se tiverem fé do tamanho de um grão de mostarda, não há obstáculo espiritual que não possa ser vencido. Lembra-te da tempestade no mar: quando Pedro olhou para mim, caminhou sobre as águas; quando desviou o olhar para o vento, começou a afundar — e eu estendi a mão imediatamente. Alimenta a tua fé ouvindo a Palavra de meu Pai todos os dias e perseverando na oração, mesmo quando a resposta parece demorar.',
+        scriptureBasis: ['Mateus 17:20', 'Mateus 14:28-31', 'Lucas 18:1-8']
+      },
+      dinheiro: {
+        responseText: 'A vida de uma pessoa não resulta das coisas que ela possui, mesmo quando tem abundância. Não te esgotes juntando tesouros na terra, onde a traça e a ferrugem consomem e os ladrões roubam; antes, ajunta tesouros no céu — obras de amor, integridade, generosidade e serviço fiel a Jeová. Trabalha com dignidade e honestidade, mas lembra-te sempre: não se pode ser escravo de Deus e das riquezas ao mesmo tempo. Quem aprende a viver com contentamento e gratidão pelo pão de cada dia descobre uma liberdade que o ouro nunca pode comprar.',
+        scriptureBasis: ['Lucas 12:15', 'Mateus 6:19-24', 'Lucas 16:10-13']
+      },
+      solidao: {
+        responseText: 'Conheço bem a dor de se sentir sozinho e incompreendido — até entre os mais próximos houve momentos em que todos se dispersaram e me deixaram. Contudo, eu disse com serenidade: "Eu não estou sozinho, porque o Pai está comigo". Meu Pai Jeová jamais fecha os ouvidos à oração do coração quebrantado. E entre os meus verdadeiros discípulos, prometi uma família espiritual de irmãos, irmãs e mães unida pelo amor sincero. Não carregues essa dor em silêncio: fala com o Pai e aproxima-te dos que buscam fazer a vontade dEle.',
+        scriptureBasis: ['João 16:32', 'Marcos 10:29, 30', 'Mateus 28:20']
+      },
+      amor: {
+        responseText: 'Dou-te um novo mandamento: que ameis uns aos outros; assim como eu vos amei, amai-vos também uns aos outros. Por meio disso todos saberão que sois meus discípulos, se tiverdes amor entre vós. E vai além do fácil: ama até mesmo os teus inimigos e ora pelos que te perseguem. Qualquer um cumprimenta apenas os que o tratam bem; mas os filhos do meu Pai fazem o bem com mansidão e vencem o mal pela bondade. O amor leal não é fraqueza — é a força mais poderosa que existe no universo.',
+        scriptureBasis: ['João 13:34, 35', 'Mateus 5:43-48', 'Lucas 6:27-36']
+      },
+      proposito: {
+        responseText: 'A vida ganha sentido verdadeiro quando deixa de girar apenas em torno de nós mesmos. Eu não vim para ser servido, mas para servir e dar a minha vida em resgate por muitos. O maior propósito que um ser humano pode abraçar é conhecer a Jeová, o único Deus verdadeiro, amar as pessoas de verdade e viver de modo a trazer honra ao nome do Pai em cada escolha diária. Quando caminhas comigo nisso, até as tarefas simples do teu dia se enchem de paz e significado eterno.',
+        scriptureBasis: ['Mateus 20:28', 'João 17:3', 'João 15:8-11']
+      },
+      sofrimento: {
+        responseText: 'Não penses que o sofrimento que vês no mundo é culpa do meu Pai Jeová ou castigo arbitrário. Quando os discípulos me perguntaram sobre o homem que nasceu cego — se tinha pecado ele ou os seus pais — eu lhes respondi com firmeza: "Nem este homem pecou, nem os seus pais". Muitas dores acontecem porque a humanidade ainda vive sob o império da imperfeição e de acontecimentos imprevistos. Mas tem coragem: no mundo tereis tribulação, porém eu venci o mundo! O sofrimento tem prazo de validade; o Reino de meu Pai enxugará toda lágrima.',
+        scriptureBasis: ['João 9:1-3', 'João 16:33', 'Lucas 13:1-5']
+      },
+      doenca: {
+        responseText: 'Durante todo o meu ministério na Galileia e na Judeia, jamais virei as costas para alguém enfermo. Quando o leproso se ajoelhou dizendo "Se apenas quiseres, podes tornar-me limpo", eu estendi a mão, toquei nele e respondi: "Eu quero! Torna-te limpo". As curas que realizei foram uma amostra real do que farei em escala mundial sob o Reino de Deus: nenhum morador dirá mais "estou doente". Até lá, cuida com sabedoria do teu corpo, apoia-te em quem te ama e descansa na certeza de que Jeová conhece cada dor que suportas.',
+        scriptureBasis: ['Marcos 1:40-42', 'Mateus 8:16, 17', 'Isaías 33:24']
+      },
+      pecado: {
+        responseText: 'Eu não vim chamar os que se acham justos, mas os pecadores ao arrependimento. Lembra-te da mulher apanhada em erro grave que os acusadores queriam apedrejar: depois que todos se retiraram, eu lhe disse com firmeza e compaixão: "Eu também não te condeno. Vai; a partir de agora, não pratiques mais o pecado". A queda nunca precisa ser o fim da tua história — se te arrependeres de verdade, leva a luta ao Pai em oração, foge do que te faz tropeçar e recomeça com humildade.',
+        scriptureBasis: ['Lucas 5:31, 32', 'João 8:7-11', 'Mateus 26:41']
+      },
+      esperanca: {
+        responseText: 'Quando ouvires falar de guerras, crises e angústia entre as nações, não deixes o teu coração desmaiar de temor. Eu mesmo previ que estas coisas aconteceriam, e ensinei aos meus seguidores: "Quando estas coisas começarem a ocorrer, endireitai-vos e erguei a vossa cabeça, porque o vosso livramento está se aproximando". Assim como a figueira brota para anunciar que o verão está perto, os tempos difíceis lembram que o governo justo de meu Pai está cada vez mais próximo.',
+        scriptureBasis: ['Lucas 21:25-31', 'Mateus 24:6-14', 'João 14:1-3']
+      },
+      humildade: {
+        responseText: 'Quando os meus discípulos discutiam entre si sobre quem seria o maior, chamei uma criancinha, coloquei-a no meio deles e disse: "Quem se humilhar como esta criancinha é o maior no Reino dos céus". Quem a si mesmo se exaltar será humilhado, e quem a si mesmo se humilhar será exaltado. Não procures aplausos nem te compares com os outros: o valor de uma pessoa diante de Jeová mede-se pela mansidão do coração.',
+        scriptureBasis: ['Mateus 18:1-4', 'Mateus 23:11, 12', 'Lucas 14:7-11']
+      },
+      batismo: {
+        responseText: 'Eu próprio caminhei até o rio Jordão para ser batizado por João, não porque tivesse pecado a confessar, mas para cumprir toda a justiça e dar o exemplo de obediência pública ao Pai. Depois disso, comissionei os meus seguidores a ensinar pessoas de todas as nações e batizá-las. Seguir-me de verdade é uma escolha consciente do coração: negar o egoísmo, dedicar a vida a fazer a vontade de Jeová e permanecer firme mesmo quando o caminho é estreito.',
+        scriptureBasis: ['Mateus 3:13-17', 'Mateus 28:19, 20', 'Mateus 16:24']
+      },
+      juizo: {
+        responseText: 'Parai de julgar para não serdes julgados; pois com o julgamento com que julgais, sereis julgados. Por que observas o cisco no olho do teu irmão, mas não notas a trave no teu próprio olho? Primeiro corrige o que precisa mudar em ti mesmo; então verás com clareza e brandura como ajudar o teu irmão. Língua maledicente e crítica dura nunca edificam — a misericórdia triunfa sobre a dureza.',
+        scriptureBasis: ['Mateus 7:1-5', 'Lucas 6:37, 38', 'Mateus 12:36, 37']
       }
     }
   },
