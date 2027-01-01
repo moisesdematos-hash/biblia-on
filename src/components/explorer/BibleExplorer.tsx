@@ -97,13 +97,13 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
   const [translationVersionTick, setTranslationVersionTick] = useState(0);
   const [isBibleLoaded, setIsBibleLoaded] = useState<boolean>(() => isFullBibleLoaded());
   const [isFocusMode, setIsFocusMode] = useState(false);
-  const [isGlobalSearchOpen, setIsGlobalSearchOpen] = useState(false);
+  const globalSearchInputRef = React.useRef<HTMLInputElement | null>(null);
   const [globalVerseQuery, setGlobalVerseQuery] = useState('');
   const [globalSearchTestament, setGlobalSearchTestament] = useState<'todos' | 'antigo' | 'novo'>('todos');
   const [highlightedJumpVerseKey, setHighlightedJumpVerseKey] = useState<string | null>(null);
 
   const globalSearchResults = React.useMemo(() => {
-    if (!isGlobalSearchOpen || globalVerseQuery.trim().length < 2) {
+    if (globalVerseQuery.trim().length < 2) {
       return { totalMatches: 0, items: [] as GlobalVerseSearchResult[] };
     }
     return searchAllVerses(globalVerseQuery, {
@@ -111,14 +111,14 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
       testament: globalSearchTestament,
       limit: 60
     });
-  }, [isGlobalSearchOpen, globalVerseQuery, activeTranslation, globalSearchTestament, isBibleLoaded, translationVersionTick]);
+  }, [globalVerseQuery, activeTranslation, globalSearchTestament, isBibleLoaded, translationVersionTick]);
 
   const handleJumpToSearchResult = (res: GlobalVerseSearchResult) => {
     const targetBook = BIBLE_BOOKS.find(b => b.id === res.bookId);
     if (!targetBook) return;
     setSelectedBook(targetBook);
     setSelectedChapter(res.chapter);
-    setIsGlobalSearchOpen(false);
+    setGlobalVerseQuery('');
     const jumpKey = `${res.bookId}-${res.chapter}-${res.verse}`;
     setHighlightedJumpVerseKey(jumpKey);
     setTimeout(() => {
@@ -397,16 +397,12 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
                 {/* Pesquisa Global nos 31.105 Versículos */}
                 <button
                   type="button"
-                  onClick={() => setIsGlobalSearchOpen(prev => !prev)}
-                  className={`inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer ${
-                    isGlobalSearchOpen
-                      ? 'bg-[#D4AF37] text-slate-950 border-white font-bold shadow-sm'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:text-[#D4AF37]'
-                  }`}
-                  title="Pesquisar palavras, frases ou referências em todos os 31.105 versículos"
+                  onClick={() => globalSearchInputRef.current?.focus()}
+                  className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer bg-amber-500/15 text-[#D4AF37] border-[#D4AF37]/50 hover:bg-[#D4AF37] hover:text-slate-950"
+                  title="Focar na pesquisa global dos 31.105 versículos"
                 >
                   <Search className="w-3.5 h-3.5" />
-                  <span>Pesquisar Versículos</span>
+                  <span>Pesquisar 31.105 Versículos</span>
                 </button>
 
                 {/* Modo Leitura Focada */}
@@ -498,74 +494,81 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
               </div>
             </div>
 
-            {/* Painel de Pesquisa Global nos 31.105 Versículos */}
-            {isGlobalSearchOpen && (
-              <div className="mb-5 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-[#D4AF37]/50 p-4 space-y-3 shrink-0 shadow-lg">
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-[#D4AF37] absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      autoFocus
-                      value={globalVerseQuery}
-                      onChange={(e) => setGlobalVerseQuery(e.target.value)}
-                      placeholder="Pesquisar nos 31.105 versículos (ex: Jeová, madeiro, ressurreição, Isaías 2:4)..."
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 focus:border-[#D4AF37] text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none"
-                    />
-                  </div>
-                  <div className="flex items-center space-x-1 bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 rounded-xl p-1 text-[11px]">
-                    {(['todos', 'antigo', 'novo'] as const).map((t) => (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => setGlobalSearchTestament(t)}
-                        className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
-                          globalSearchTestament === t
-                            ? 'bg-[#1E3E62] text-[#D4AF37]'
-                            : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                        }`}
-                      >
-                        {t === 'todos' ? 'Todos' : t === 'antigo' ? 'Hebraico' : 'Grego'}
-                      </button>
-                    ))}
-                  </div>
+            {/* Barra de Pesquisa Global Sempre Visível nos 31.105 Versículos */}
+            <div className="mb-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-[#D4AF37]/50 p-3 space-y-3 shrink-0 shadow-sm">
+              <div className="flex flex-col sm:flex-row gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-[#D4AF37] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    ref={globalSearchInputRef}
+                    type="text"
+                    value={globalVerseQuery}
+                    onChange={(e) => setGlobalVerseQuery(e.target.value)}
+                    placeholder="Pesquisar em todos os 31.105 versículos (ex: Jeová, madeiro, ressurreição, Isaías 2:4)..."
+                    className="w-full pl-9 pr-16 py-2 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 focus:border-[#D4AF37] text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none"
+                  />
+                  {globalVerseQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setGlobalVerseQuery('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 hover:text-[#D4AF37] cursor-pointer"
+                    >
+                      Limpar
+                    </button>
+                  )}
                 </div>
-
-                {globalVerseQuery.trim().length >= 2 && (
-                  <div className="space-y-2">
-                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                      {globalSearchResults.totalMatches === 0
-                        ? 'Nenhum versículo encontrado para essa pesquisa.'
-                        : `Encontrados ${globalSearchResults.totalMatches.toLocaleString()} versículo(s) (${activeTranslation})${
-                            globalSearchResults.totalMatches > globalSearchResults.items.length
-                              ? ` — a mostrar os primeiros ${globalSearchResults.items.length}`
-                              : ''
-                          }`}
-                    </div>
-                    {globalSearchResults.items.length > 0 && (
-                      <div className="max-h-64 overflow-y-auto space-y-2 pr-1">
-                        {globalSearchResults.items.map((item) => (
-                          <button
-                            key={item.reference}
-                            type="button"
-                            onClick={() => handleJumpToSearchResult(item)}
-                            className="w-full text-left p-3 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] transition-all cursor-pointer space-y-1"
-                          >
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-[#D4AF37]">{item.reference}</span>
-                              <span className="text-[10px] text-slate-400">Abrir no capítulo →</span>
-                            </div>
-                            <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-2">
-                              {item.text}
-                            </p>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
+                <div className="flex items-center space-x-1 bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 rounded-xl p-1 text-[11px] shrink-0">
+                  {(['todos', 'antigo', 'novo'] as const).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setGlobalSearchTestament(t)}
+                      className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
+                        globalSearchTestament === t
+                          ? 'bg-[#1E3E62] text-[#D4AF37]'
+                          : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      {t === 'todos' ? 'Todos' : t === 'antigo' ? 'Hebraico' : 'Grego'}
+                    </button>
+                  ))}
+                </div>
               </div>
-            )}
+
+              {globalVerseQuery.trim().length >= 2 && (
+                <div className="space-y-2">
+                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    {globalSearchResults.totalMatches === 0
+                      ? 'Nenhum versículo encontrado para essa pesquisa.'
+                      : `Encontrados ${globalSearchResults.totalMatches.toLocaleString()} versículo(s) (${activeTranslation})${
+                          globalSearchResults.totalMatches > globalSearchResults.items.length
+                            ? ` — a mostrar os primeiros ${globalSearchResults.items.length}`
+                            : ''
+                        }`}
+                  </div>
+                  {globalSearchResults.items.length > 0 && (
+                    <div className="max-h-64 overflow-y-auto space-y-2 pr-1">
+                      {globalSearchResults.items.map((item) => (
+                        <button
+                          key={item.reference}
+                          type="button"
+                          onClick={() => handleJumpToSearchResult(item)}
+                          className="w-full text-left p-3 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] transition-all cursor-pointer space-y-1"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold text-[#D4AF37]">{item.reference}</span>
+                            <span className="text-[10px] text-slate-400">Abrir no capítulo →</span>
+                          </div>
+                          <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-2">
+                            {item.text}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
 
             {/* Lista dos Capítulos para Escolha Rápida */}
             <div className="flex items-center space-x-1.5 overflow-x-auto pb-3 mb-4 shrink-0 scrollbar-thin">
