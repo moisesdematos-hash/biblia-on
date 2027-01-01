@@ -394,17 +394,6 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
 
               {/* Controles de Tradução, Áudio, Velocidade e Navegação de Capítulo */}
               <div className="flex flex-wrap items-center gap-2">
-                {/* Pesquisa Global nos 31.105 Versículos */}
-                <button
-                  type="button"
-                  onClick={() => globalSearchInputRef.current?.focus()}
-                  className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer bg-amber-500/15 text-[#D4AF37] border-[#D4AF37]/50 hover:bg-[#D4AF37] hover:text-slate-950"
-                  title="Focar na pesquisa global dos 31.105 versículos"
-                >
-                  <Search className="w-3.5 h-3.5" />
-                  <span>Pesquisar 31.105 Versículos</span>
-                </button>
-
                 {/* Modo Leitura Focada */}
                 <button
                   type="button"
@@ -494,7 +483,7 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
               </div>
             </div>
 
-            {/* Barra de Pesquisa Global Sempre Visível nos 31.105 Versículos */}
+            {/* Barra de Pesquisa Global Limpa (1 linha) */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -504,79 +493,80 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
                   globalSearchInputRef.current?.focus();
                 }
               }}
-              className="mb-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-[#D4AF37]/50 p-3 space-y-3 shrink-0 shadow-sm"
+              className="mb-3 shrink-0 space-y-2"
             >
-              <div className="flex flex-col sm:flex-row gap-2">
-                <div className="relative flex-1 flex items-center gap-2">
-                  <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-[#D4AF37] absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      ref={globalSearchInputRef}
-                      type="text"
-                      value={globalVerseQuery}
-                      onChange={(e) => setGlobalVerseQuery(e.target.value)}
-                      placeholder="Pesquisar em todos os 31.105 versículos (ex: Jeová, madeiro, ressurreição, Isaías 2:4)..."
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 focus:border-[#D4AF37] text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center space-x-1 shrink-0 cursor-pointer shadow-sm transition-colors"
-                    title="Pesquisar / Ir para o versículo (Enter)"
-                  >
-                    <span>↵ Enter</span>
-                  </button>
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-[#D4AF37] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    ref={globalSearchInputRef}
+                    type="text"
+                    value={globalVerseQuery}
+                    onChange={(e) => setGlobalVerseQuery(e.target.value)}
+                    placeholder="Pesquisar versículo ou palavra (ex: Jeová, madeiro, Isaías 2:4)..."
+                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/80 focus:border-[#D4AF37] text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none transition-colors"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-amber-400 text-slate-950 font-bold text-xs shrink-0 cursor-pointer transition-colors"
+                  title="Pesquisar (Enter)"
+                >
+                  ↵ Enter
+                </button>
+                {globalVerseQuery && (
                   <button
                     type="button"
-                    disabled={!globalVerseQuery}
                     onClick={() => setGlobalVerseQuery('')}
-                    className="px-3 py-2 rounded-xl bg-white dark:bg-[#0B192C] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-semibold text-xs shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                    title="Limpar pesquisa"
+                    className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold shrink-0 cursor-pointer transition-colors"
                   >
                     Limpar
                   </button>
-                </div>
-                <div className="flex items-center space-x-1 bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 rounded-xl p-1 text-[11px] shrink-0">
-                  {(['todos', 'antigo', 'novo'] as const).map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setGlobalSearchTestament(t)}
-                      className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors ${
-                        globalSearchTestament === t
-                          ? 'bg-[#1E3E62] text-[#D4AF37]'
-                          : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {t === 'todos' ? 'Todos' : t === 'antigo' ? 'Hebraico' : 'Grego'}
-                    </button>
-                  ))}
-                </div>
+                )}
               </div>
 
               {globalVerseQuery.trim().length >= 2 && (
-                <div className="space-y-2">
-                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                    {globalSearchResults.totalMatches === 0
-                      ? 'Nenhum versículo encontrado para essa pesquisa.'
-                      : `Encontrados ${globalSearchResults.totalMatches.toLocaleString()} versículo(s) (${activeTranslation})${
-                          globalSearchResults.totalMatches > globalSearchResults.items.length
-                            ? ` — a mostrar os primeiros ${globalSearchResults.items.length}`
-                            : ''
-                        }`}
+                <div className="rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-[#D4AF37]/40 p-3 space-y-2.5 shadow-md">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      {globalSearchResults.totalMatches === 0
+                        ? 'Nenhum versículo encontrado.'
+                        : `${globalSearchResults.totalMatches.toLocaleString()} versículo(s) (${activeTranslation})${
+                            globalSearchResults.totalMatches > globalSearchResults.items.length
+                              ? ` • a mostrar ${globalSearchResults.items.length}`
+                              : ''
+                          }`}
+                    </span>
+                    <div className="flex items-center space-x-1 text-[11px]">
+                      {(['todos', 'antigo', 'novo'] as const).map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => setGlobalSearchTestament(t)}
+                          className={`px-2 py-0.5 rounded-lg font-semibold cursor-pointer transition-colors ${
+                            globalSearchTestament === t
+                              ? 'bg-[#1E3E62] text-[#D4AF37]'
+                              : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                          }`}
+                        >
+                          {t === 'todos' ? 'Todos' : t === 'antigo' ? 'Hebraico' : 'Grego'}
+                        </button>
+                      ))}
+                    </div>
                   </div>
+
                   {globalSearchResults.items.length > 0 && (
-                    <div className="max-h-64 overflow-y-auto space-y-2 pr-1">
+                    <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
                       {globalSearchResults.items.map((item) => (
                         <button
                           key={item.reference}
                           type="button"
                           onClick={() => handleJumpToSearchResult(item)}
-                          className="w-full text-left p-3 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] transition-all cursor-pointer space-y-1"
+                          className="w-full text-left p-2.5 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] transition-all cursor-pointer space-y-0.5"
                         >
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-[#D4AF37]">{item.reference}</span>
-                            <span className="text-[10px] text-slate-400">Abrir no capítulo →</span>
+                            <span className="text-[10px] text-slate-400">Abrir →</span>
                           </div>
                           <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-2">
                             {item.text}
