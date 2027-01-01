@@ -259,6 +259,129 @@ export function searchRelevantVersesForQuery(
   return results;
 }
 
+export interface GlobalVerseSearchResult {
+  bookId: string;
+  bookName: string;
+  chapter: number;
+  verse: number;
+  text: string;
+  translation: string;
+  reference: string;
+}
+
+/**
+ * Pesquisa global em todos os 31.105 versículos da Bíblia na tradução ativa.
+ */
+export function searchAllVerses(
+  query: string,
+  options: {
+    translation?: string;
+    testament?: 'todos' | 'antigo' | 'novo';
+    limit?: number;
+  } = {}
+): { totalMatches: number; items: GlobalVerseSearchResult[] } {
+  const cleanQuery = query.trim();
+  if (!fullBibleCache || cleanQuery.length < 2) {
+    return { totalMatches: 0, items: [] };
+  }
+
+  const translation = options.translation || 'TNM';
+  const testament = options.testament || 'todos';
+  const limit = options.limit ?? 60;
+
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+  const normQuery = norm(cleanQuery);
+  const tokens = normQuery
+    .split(/\s+/)
+    .filter(t => t.length >= 2);
+
+  const items: GlobalVerseSearchResult[] = [];
+  let totalMatches = 0;
+
+  // Se for uma referência bíblica direta (ex: "João 3:16"), coloca no topo
+  const directMatch = lookupVerseByReference(cleanQuery);
+  if (directMatch) {
+    const parts = directMatch.reference.match(/:(\d+)$/);
+    const verseNum = parts ? parseInt(parts[1], 10) : 1;
+    const baseVerse: BibleVerse = {
+      id: `${directMatch.bookId}-${directMatch.chapter}-${verseNum}`,
+      bookId: directMatch.bookId,
+      bookName: BIBLE_BOOKS.find(b => b.id === directMatch.bookId)?.name || '',
+      chapter: directMatch.chapter,
+      verse: verseNum,
+      text: directMatch.text,
+      translation: 'TNM'
+    };
+    const [translated] = applyTranslationToVerses([baseVerse], translation);
+    items.push({
+      bookId: directMatch.bookId,
+      bookName: translated.bookName,
+      chapter: directMatch.chapter,
+      verse: verseNum,
+      text: translated.text,
+      translation,
+      reference: directMatch.reference
+    });
+    totalMatches += 1;
+  }
+
+  if (tokens.length === 0) {
+    return { totalMatches, items };
+  }
+
+  const customCache = translation !== 'TNM' ? translationCaches[translation] : undefined;
+  const meta = translation !== 'TNM' ? BIBLE_TRANSLATIONS.find(t => t.id === translation) : undefined;
+
+  for (const book of BIBLE_BOOKS) {
+    if (testament !== 'todos' && book.testament !== testament) continue;
+    const chapters = fullBibleCache[book.id];
+    if (!chapters) continue;
+
+    for (let cIdx = 0; cIdx < chapters.length; cIdx++) {
+      const verses = chapters[cIdx];
+      for (let vIdx = 0; vIdx < verses.length; vIdx++) {
+        let text = customCache?.[book.id]?.[cIdx]?.[vIdx] || verses[vIdx];
+        if (translation !== 'TNM' && !customCache?.[book.id]?.[cIdx]?.[vIdx] && meta?.transform) {
+          text = meta.transform({
+            id: `${book.id}-${cIdx + 1}-${vIdx + 1}`,
+            bookId: book.id,
+            bookName: book.name,
+            chapter: cIdx + 1,
+            verse: vIdx + 1,
+            text,
+            translation: 'TNM'
+          });
+        }
+
+        const normText = norm(text);
+        const matchesAll = tokens.every(t => normText.includes(t));
+        if (!matchesAll) continue;
+
+        totalMatches += 1;
+        const ref = `${book.name} ${cIdx + 1}:${vIdx + 1}`;
+        if (items.length < limit && !items.some(i => i.reference === ref)) {
+          items.push({
+            bookId: book.id,
+            bookName: book.name,
+            chapter: cIdx + 1,
+            verse: vIdx + 1,
+            text,
+            translation,
+            reference: ref
+          });
+        }
+      }
+    }
+  }
+
+  return { totalMatches, items };
+}
+
 /**
  * Verifica citações bíblicas no formato "Livro Capítulo:Versículo" presentes numa resposta de IA
  * contra os 66 livros, 1.189 capítulos e 31.105 versículos reais, removendo referências inexistentes.
