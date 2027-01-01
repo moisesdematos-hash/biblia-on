@@ -10,30 +10,26 @@ export interface ModelUpgradeEvent {
 
 // 1. Escada de Sucessão para Google Gemini (do mais novo/estável ao legado)
 export const GEMINI_SUCCESSION_LADDER: string[] = [
-  'gemini-2.0-flash',
-  'gemini-1.5-flash',
-  'gemini-1.5-flash-latest',
-  'gemini-2.0-flash-exp',
-  'gemini-1.5-pro',
-  'gemini-1.5-pro-latest',
-  'gemini-pro'
+  'gemini-3.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-flash-latest',
+  'gemini-pro-latest'
 ];
 
 // 2. Escada de Sucessão para Groq Cloud (Modelos chat ativos e estáveis)
 export const GROQ_SUCCESSION_LADDER: string[] = [
-  'llama-3.3-70b-versatile',
-  'qwen/qwen3-32b',
   'openai/gpt-oss-120b',
   'openai/gpt-oss-20b',
-  'llama-3.1-8b-instant'
+  'qwen/qwen3.8-27b',
+  'allam-2-7b'
 ];
 
 const PREFERRED_GROQ_CHAT_PREFIXES = [
-  'llama-3.3-70b',
-  'qwen/qwen3',
   'openai/gpt-oss-120b',
   'openai/gpt-oss-20b',
-  'llama-3.1-8b'
+  'qwen/qwen3.8',
+  'allam-2'
 ];
 
 class AIModelLifecycleService {
@@ -44,9 +40,24 @@ class AIModelLifecycleService {
   private lastNotice: ModelUpgradeEvent | null = null;
 
   constructor() {
-    this.activeGeminiModel = typeof window !== 'undefined'
-      ? (localStorage.getItem('biblia_on_gemini_active_model') || 'gemini-2.0-flash')
-      : 'gemini-2.0-flash';
+    let storedGemini = typeof window !== 'undefined'
+      ? (localStorage.getItem('biblia_on_gemini_active_model') || GEMINI_SUCCESSION_LADDER[0])
+      : GEMINI_SUCCESSION_LADDER[0];
+
+    // Migra automaticamente modelos Gemini descontinuados salvos no navegador
+    if (
+      storedGemini.includes('gemini-2.0') ||
+      storedGemini.includes('gemini-1.5') ||
+      storedGemini === 'gemini-pro' ||
+      storedGemini === 'gemini-2.5-flash'
+    ) {
+      storedGemini = GEMINI_SUCCESSION_LADDER[0];
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('biblia_on_gemini_active_model', storedGemini);
+      }
+    }
+
+    this.activeGeminiModel = storedGemini;
 
     let storedGroq = typeof window !== 'undefined'
       ? (localStorage.getItem('biblia_on_groq_active_model') || GROQ_SUCCESSION_LADDER[0])
@@ -54,12 +65,14 @@ class AIModelLifecycleService {
 
     // Migra automaticamente modelos legados/descontinuados salvos no navegador
     if (
+      storedGroq.includes('llama-3.3-70b') ||
       storedGroq.includes('llama-3.1-70b') ||
+      storedGroq.includes('llama-3.1-8b') ||
       storedGroq.includes('llama3-70b') ||
+      storedGroq.includes('qwen/qwen3-32b') ||
       storedGroq.includes('mixtral-8x7b') ||
       storedGroq.includes('gemma-7b') ||
-      storedGroq.includes('gemma2-9b') ||
-      storedGroq === 'qwen/qwen3.8-27b'
+      storedGroq.includes('gemma2-9b')
     ) {
       storedGroq = GROQ_SUCCESSION_LADDER[0];
       if (typeof window !== 'undefined') {
