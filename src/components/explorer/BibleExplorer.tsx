@@ -516,17 +516,8 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
                       value={globalVerseQuery}
                       onChange={(e) => setGlobalVerseQuery(e.target.value)}
                       placeholder="Pesquisar em todos os 31.105 versículos (ex: Jeová, madeiro, ressurreição, Isaías 2:4)..."
-                      className="w-full pl-9 pr-16 py-2 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 focus:border-[#D4AF37] text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 focus:border-[#D4AF37] text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none"
                     />
-                    {globalVerseQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setGlobalVerseQuery('')}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 hover:text-[#D4AF37] cursor-pointer"
-                      >
-                        Limpar
-                      </button>
-                    )}
                   </div>
                   <button
                     type="submit"
@@ -534,6 +525,15 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
                     title="Pesquisar / Ir para o versículo (Enter)"
                   >
                     <span>↵ Enter</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!globalVerseQuery}
+                    onClick={() => setGlobalVerseQuery('')}
+                    className="px-3 py-2 rounded-xl bg-white dark:bg-[#0B192C] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-semibold text-xs shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    title="Limpar pesquisa"
+                  >
+                    Limpar
                   </button>
                 </div>
                 <div className="flex items-center space-x-1 bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 rounded-xl p-1 text-[11px] shrink-0">
