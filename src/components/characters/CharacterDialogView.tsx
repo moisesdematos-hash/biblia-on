@@ -2760,6 +2760,32 @@ export const CharacterDialogView: React.FC<CharacterDialogViewProps> = ({ initia
             </div>
           )}
 
+          {/* Sugestões Contextuais de Aprofundamento no Mesmo Tema + Indicador de Progresso */}
+          {messages.length > 1 && aiConfig.showQuickReplies && suggestedReplies.length > 0 && !isGeneratingAI && (
+            <div className="mb-2 space-y-1.5 animate-in fade-in">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[10px] font-semibold text-[#D4AF37] uppercase tracking-wider flex items-center space-x-1">
+                  <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+                  <span>Aprofundar conversa</span>
+                </span>
+                <span className="text-[10px] font-medium text-slate-400">
+                  {messages.filter(m => m.sender === 'user').length} {messages.filter(m => m.sender === 'user').length === 1 ? 'pergunta explorada' : 'perguntas exploradas'}
+                </span>
+              </div>
+              <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 scrollbar-none">
+                {suggestedReplies.map((reply, idx) => (
+                  <button
+                    key={`${idx}-${reply.slice(0, 16)}`}
+                    onClick={() => handleSendMessage(reply)}
+                    className="whitespace-nowrap text-[11px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-[#1E3E62] text-slate-700 dark:text-slate-200 hover:text-[#D4AF37] border border-slate-200 dark:border-slate-700 hover:border-[#D4AF37] transition-all cursor-pointer shrink-0"
+                  >
+                    {reply}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Alerta Discreto do Microfone */}
           {micNotice && (
             <div className="flex items-center justify-between text-xs px-3 py-1.5 rounded-xl bg-amber-500/15 border border-[#D4AF37]/50 text-amber-200 animate-in fade-in mb-2">

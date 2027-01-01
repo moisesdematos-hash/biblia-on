@@ -558,15 +558,60 @@ class PersonaAIService {
   ): Promise<InteractivePersonaResponse> {
     const inquiry = this.getModernEraInquiry(persona);
     const effectiveKey = this.getEffectiveApiKey();
-    const shouldTryOnline = (this.config.mode === 'ia_online' || this.config.mode === 'hibrido') && Boolean(effectiveKey);
+    const shouldTryProxy = (this.config.mode === 'ia_online' || this.config.mode === 'hibrido') &&
+      typeof navigator !== 'undefined' && navigator.onLine;
+    const shouldTryDirectKey = shouldTryProxy && Boolean(effectiveKey);
     const anachronismCheck = detectFutureAnachronismInQuery(persona, userMessage);
 
-    // Se a IA Online estiver habilitada, tenta cascata de provedores: Groq Cloud -> Gemini
-    if (shouldTryOnline) {
+    // 0. Verifica cache local de respostas da IA (instantâneo e economiza cota gratuita)
+    if (!roundtableContext && history.length <= 2) {
+      const cached = this.getCachedPersonaReply(persona.id, userMessage);
+      if (cached) {
+        return {
+          responseText: cached.text,
+          modernEraQuestion: '',
+          fullResponseWithQuestion: cached.text,
+          scriptureBasis: cached.scriptures.length > 0 ? cached.scriptures : scriptureBasis,
+          suggestedUserReplies: this.buildGuidedOfflineReplies(persona, userMessage, history),
+          engineUsed: cached.engine
+        };
+      }
+    }
+
+    // Se a IA Online estiver habilitada, tenta cascata: Proxy /api/ai -> Groq direto -> Gemini direto
+    if (shouldTryProxy) {
+      // 1. Proxy serverless /api/ai (rate limit + Groq -> Gemini -> OpenRouter :free)
+      try {
+        const proxyResult = await this.callProxyAPI(persona, userMessage, history, roundtableContext, anachronismCheck);
+        if (proxyResult) {
+          const onlineResult = this.sanitizeGrammarAndTheology(proxyResult.text, persona);
+          const audited = auditBiblicalContent(onlineResult);
+          if (audited.passed) {
+            const engine: InteractivePersonaResponse['engineUsed'] =
+              proxyResult.provider === 'gemini' ? 'ia_online_gemini' : 'ia_online_groq';
+            if (!roundtableContext && history.length <= 2) {
+              this.saveCachedPersonaReply(persona.id, userMessage, onlineResult, scriptureBasis, engine);
+            }
+            return {
+              responseText: onlineResult,
+              modernEraQuestion: '',
+              fullResponseWithQuestion: onlineResult,
+              scriptureBasis,
+              suggestedUserReplies: this.buildGuidedOfflineReplies(persona, userMessage, history),
+              engineUsed: engine
+            };
+          }
+        }
+      } catch {
+        // Silencioso em dev local (vite dev sem serverless) — segue para fallback
+      }
+    }
+
+    if (shouldTryDirectKey) {
       const groqKey = this.getEffectiveApiKey('groq');
       const geminiKey = this.getEffectiveApiKey('gemini');
 
-      // 1. Prioridade Groq Cloud (Llama 3.3 70B)
+      // 2. Fallback direto Groq Cloud
       if (groqKey && groqKey.startsWith('gsk_')) {
         try {
           const rawResult = await this.callGroqAPI(persona, userMessage, history, inquiry.question, groqKey, 0, roundtableContext, anachronismCheck);
@@ -574,12 +619,15 @@ class PersonaAIService {
             const onlineResult = this.sanitizeGrammarAndTheology(rawResult, persona);
             const audited = auditBiblicalContent(onlineResult);
             if (audited.passed) {
+              if (!roundtableContext && history.length <= 2) {
+                this.saveCachedPersonaReply(persona.id, userMessage, onlineResult, scriptureBasis, 'ia_online_groq');
+              }
               return {
                 responseText: onlineResult,
                 modernEraQuestion: '',
                 fullResponseWithQuestion: onlineResult,
                 scriptureBasis: scriptureBasis,
-                suggestedUserReplies: [],
+                suggestedUserReplies: this.buildGuidedOfflineReplies(persona, userMessage, history),
                 engineUsed: 'ia_online_groq'
               };
             }
@@ -589,7 +637,7 @@ class PersonaAIService {
         }
       }
 
-      // 2. Fallback Google Gemini
+      // 3. Fallback direto Google Gemini
       if (geminiKey && geminiKey.length > 10) {
         try {
           const rawResult = await this.callGeminiAPI(persona, userMessage, history, inquiry.question, geminiKey, 0, roundtableContext, anachronismCheck);
@@ -597,12 +645,15 @@ class PersonaAIService {
             const onlineResult = this.sanitizeGrammarAndTheology(rawResult, persona);
             const audited = auditBiblicalContent(onlineResult);
             if (audited.passed) {
+              if (!roundtableContext && history.length <= 2) {
+                this.saveCachedPersonaReply(persona.id, userMessage, onlineResult, scriptureBasis, 'ia_online_gemini');
+              }
               return {
                 responseText: onlineResult,
                 modernEraQuestion: '',
                 fullResponseWithQuestion: onlineResult,
                 scriptureBasis: scriptureBasis,
-                suggestedUserReplies: [],
+                suggestedUserReplies: this.buildGuidedOfflineReplies(persona, userMessage, history),
                 engineUsed: 'ia_online_gemini'
               };
             }
@@ -1299,6 +1350,100 @@ class PersonaAIService {
     }
 
     return suggestions.slice(0, 3);
+  }
+
+  private getPersonaCacheKey(personaId: string, userMessage: string): string {
+    const norm = userMessage
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 140);
+    return `${personaId}::${norm}`;
+  }
+
+  private getCachedPersonaReply(
+    personaId: string,
+    userMessage: string
+  ): { text: string; scriptures: string[]; engine: 'ia_online_groq' | 'ia_online_gemini' } | null {
+    if (typeof window === 'undefined') return null;
+    try {
+      const raw = localStorage.getItem('biblia_on_persona_ai_cache_v1');
+      if (!raw) return null;
+      const store = JSON.parse(raw) as Record<string, { text: string; scriptures: string[]; engine: 'ia_online_groq' | 'ia_online_gemini'; ts: number }>;
+      const entry = store[this.getPersonaCacheKey(personaId, userMessage)];
+      if (!entry || !entry.text) return null;
+      // Validade de 14 dias
+      if (Date.now() - entry.ts > 14 * 24 * 60 * 60 * 1000) return null;
+      return { text: entry.text, scriptures: entry.scriptures || [], engine: entry.engine };
+    } catch {
+      return null;
+    }
+  }
+
+  private saveCachedPersonaReply(
+    personaId: string,
+    userMessage: string,
+    text: string,
+    scriptures: string[],
+    engine: 'ia_online_groq' | 'ia_online_gemini'
+  ): void {
+    if (typeof window === 'undefined') return;
+    try {
+      const raw = localStorage.getItem('biblia_on_persona_ai_cache_v1');
+      const store: Record<string, { text: string; scriptures: string[]; engine: 'ia_online_groq' | 'ia_online_gemini'; ts: number }> = raw ? JSON.parse(raw) : {};
+      store[this.getPersonaCacheKey(personaId, userMessage)] = { text, scriptures, engine, ts: Date.now() };
+      const keys = Object.keys(store);
+      if (keys.length > 100) {
+        keys
+          .sort((a, b) => (store[a]?.ts || 0) - (store[b]?.ts || 0))
+          .slice(0, keys.length - 100)
+          .forEach(k => delete store[k]);
+      }
+      localStorage.setItem('biblia_on_persona_ai_cache_v1', JSON.stringify(store));
+    } catch {
+      // Ignora quota cheia do navegador
+    }
+  }
+
+  /**
+   * Chama o proxy serverless /api/ai (Vercel) para usar as chaves protegidas no servidor
+   * com rate limit e cascata automática Groq -> Gemini -> OpenRouter (:free).
+   */
+  private async callProxyAPI(
+    persona: BiblicalPersona,
+    userMessage: string,
+    history: { sender: 'user' | 'persona'; text: string }[] = [],
+    roundtableContext?: RoundtableContext,
+    anachronismCheck?: AnachronismCheckResult
+  ): Promise<{ text: string; provider: string; model: string } | null> {
+    const systemPrompt = this.buildSystemInstruction(persona, roundtableContext, anachronismCheck, userMessage);
+    const messages = [
+      { role: 'system' as const, content: systemPrompt },
+      ...history.slice(-8).map(m => ({
+        role: m.sender === 'user' ? ('user' as const) : ('assistant' as const),
+        content: m.text
+      })),
+      { role: 'user' as const, content: userMessage }
+    ];
+
+    const res = await fetch('/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(12_000),
+      body: JSON.stringify({
+        messages,
+        temperature: 0.55,
+        maxTokens: 700,
+        responseFormat: 'text'
+      })
+    });
+
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data?.ok || typeof data.text !== 'string' || !data.text.trim()) return null;
+    return { text: data.text.trim(), provider: data.provider || 'groq', model: data.model || '' };
   }
 
   /**

@@ -449,6 +449,666 @@ export const FEATURED_PERSONA_QA_BANK: Record<string, Record<string, TopicFollow
         scriptures: ['Apocalipse 1:9', 'Apocalipse 21:3-5']
       }
     ]
+  },
+  adao: {
+    escolhas: [
+      {
+        question: 'Qual foi o maior erro que cometeste naquele dia no Éden?',
+        keywords: ['maior erro', 'eden', 'fruto'],
+        answer: 'Não fui enganado pela serpente; escolhi conscientemente agradar à minha companheira acima de obedecer a Jeová. Aprendi tarde demais que nenhuma lealdade humana pode ocupar o lugar do Criador.',
+        scriptures: ['Gênesis 3:6', '1 Timóteo 2:14']
+      },
+      {
+        question: 'O que sentiste ao perder o contato diário com Deus no jardim?',
+        keywords: ['perder', 'contato', 'medo', 'escondi'],
+        answer: 'Foi a primeira vez que o medo e a vergonha invadiram o meu peito. Onde antes havia alegria e paz, passei a esconder-me entre as árvores. Que a minha história te ensine a valorizar a amizade com Jeová acima de tudo.',
+        scriptures: ['Gênesis 3:8-10']
+      },
+      {
+        question: 'Que aviso deixas para as gerações que vieram depois de ti?',
+        keywords: ['aviso', 'geracoes', 'licao'],
+        answer: 'Não confundas independência de Deus com liberdade. A verdadeira vida e perfeição só existem sob o governo amoroso de quem te formou.',
+        scriptures: ['Gênesis 2:15-17', 'Romanos 5:12']
+      }
+    ]
+  },
+  eva: {
+    discernimento: [
+      {
+        question: 'Como a serpente começou a plantar a dúvida na tua mente?',
+        keywords: ['duvida', 'serpente', 'comecou'],
+        answer: 'Com uma pergunta sutil que fazia a ordem de Deus parecer injusta: "É realmente assim que Deus disse...?". Quando dei ouvidos ao questionamento em vez de encerrar a conversa, já estava caindo no engano.',
+        scriptures: ['Gênesis 3:1-5', '2 Coríntios 11:3']
+      },
+      {
+        question: 'O que te manteve viva de esperança fora do Éden?',
+        keywords: ['esperanca', 'descendente', 'promessa'],
+        answer: 'A promessa de Gênesis 3:15 sobre o Descendente que esmagaria a cabeça da serpente. Mesmo em meio à dor, agarrei-me à certeza de que Jeová não abandonara a humanidade para sempre.',
+        scriptures: ['Gênesis 3:15']
+      },
+      {
+        question: 'Que conselho dás diante de vozes enganosas hoje?',
+        keywords: ['vozes enganosas', 'hoje', 'conselho'],
+        answer: 'Confere tudo diretamente com a Palavra de Deus e não alimentes o desejo por aquilo que Ele sabiamente proibiu para a tua própria proteção.',
+        scriptures: ['Gênesis 3:6', '1 Timóteo 2:13, 14']
+      }
+    ]
+  },
+  isaque: {
+    paz: [
+      {
+        question: 'Por que cedeste os poços de água sem brigar com os filisteus?',
+        keywords: ['pocos', 'brigar', 'filisteus', 'paz'],
+        answer: 'Eu sabia que a bênção de Jeová não dependia de um único poço disputado com ódio. Ceder com mansidão trouxe paz à minha família — e logo Jeová nos deu Reobote, um espaço amplo e próspero.',
+        scriptures: ['Gênesis 26:17-22']
+      },
+      {
+        question: 'O que aprendeste naquele dia em que subiste ao monte Moriá com Abraão?',
+        keywords: ['moria', 'abraao', 'subiste'],
+        answer: 'A confiar plenamente na obediência do meu pai e na provisão fiel de Deus. Aquele altar gravou na minha alma que Jeová sempre vê o que precisamos.',
+        scriptures: ['Gênesis 22:6-14']
+      },
+      {
+        question: 'Como manter calma quando há conflitos em família?',
+        keywords: ['conflitos', 'calma', 'familia'],
+        answer: 'A oração silenciosa nos campos ao entardecer e a disposição para buscar a paz em vez da vingança ajudam a acalmar até os corações mais feridos.',
+        scriptures: ['Gênesis 24:63', 'Gênesis 26:28-31']
+      }
+    ]
+  },
+  jaco: {
+    transformacao: [
+      {
+        question: 'Como uma vida marcada por enganos mudou para se tornar "Israel"?',
+        keywords: ['engano', 'israel', 'mudou', 'luta'],
+        answer: 'Naquela noite à beira do Jaboque, lutei intensamente pela bênção de Deus e fui quebrantado no meu orgulho. A partir dali, aprendi a depender não da astúcia humana, mas da misericórdia de Jeová.',
+        scriptures: ['Gênesis 32:24-30']
+      },
+      {
+        question: 'O que te deu coragem para reencontrar o teu irmão Esaú?',
+        keywords: ['esau', 'reencontrar', 'medo'],
+        answer: 'Orei com humildade reconhecendo que não merecia tanta bondade e me aproximei com respeito sincero. Quando o meu coração mudou, Jeová preparou o coração do meu irmão para me abraçar em paz.',
+        scriptures: ['Gênesis 32:9-11', 'Gênesis 33:1-4']
+      },
+      {
+        question: 'Que lição aprendeste depois de esperar tanto por Raquel e reencontrar José?',
+        keywords: ['raquel', 'jose', 'esperar'],
+        answer: 'Que Deus conduz cada capítulo até mesmo quando o caminho parece tortuoso. No fim da vida pude dizer com gratidão: "O Deus que me pastoreou durante toda a minha existência".',
+        scriptures: ['Gênesis 48:15, 16']
+      }
+    ]
+  },
+  gideao: {
+    coragem: [
+      {
+        question: 'Por que duvidaste de ti mesmo quando o anjo te chamou de "valente e poderoso"?',
+        keywords: ['duvidaste', 'anjo', 'menor', 'fraqueza'],
+        answer: 'Porque a minha família era a menor de Manassés e eu me escondia no lagar para debulhar trigo. Mas aprendi que Jeová não escolhe quem já se sente forte — Ele fortalece quem está disposto a obedecer.',
+        scriptures: ['Juízes 6:11-16']
+      },
+      {
+        question: 'O que pensaste quando Jeová reduziu o exército para apenas trezentos homens?',
+        keywords: ['trezentos', '300', 'reduziu'],
+        answer: 'Ficou impossível achar que a vitória seria mérito nosso! Com tochas, cântaros e trombetas — não com força numérica — ficou provado que a salvação pertence unicamente a Jeová.',
+        scriptures: ['Juízes 7:2-7, 16-22']
+      },
+      {
+        question: 'Por que recusaste ser coroado rei depois da vitória?',
+        keywords: ['rei', 'coroado', 'recusaste'],
+        answer: 'Respondi com firmeza: "Eu não governarei sobre vós... Jeová é quem governará sobre vós". A maior honra é lembrar sempre a quem pertence a glória.',
+        scriptures: ['Juízes 8:22, 23']
+      }
+    ]
+  },
+  isaias: {
+    confianca: [
+      {
+        question: 'Como respondeste "Eis-me aqui! Envia-me!" mesmo sendo imperfeito?',
+        keywords: ['eis-me aqui', 'envia-me', 'imperfeito'],
+        answer: 'Depois que Jeová purificou os meus lábios na visão do templo, o medo deu lugar à gratidão. Deus não exige perfeição sem falhas para te usar; Ele purifica e envia quem se coloca à disposição.',
+        scriptures: ['Isaías 6:1-8']
+      },
+      {
+        question: 'Qual é a promessa que mais traz força a quem está cansado?',
+        keywords: ['cansado', 'forcas', 'aguias'],
+        answer: 'Escrevi por inspiração: "Os que esperam em Jeová recuperarão as forças. Elevar-se-ão com asas como águias; correrão e não ficarão exaustos".',
+        scriptures: ['Isaías 40:29-31', 'Isaías 41:10']
+      },
+      {
+        question: 'Por que falaste tanto sobre um tempo futuro de paz sem guerras?',
+        keywords: ['paz', 'sem guerras', 'espadas', 'arados'],
+        answer: 'Porque nos últimos dias, os que recebem a instrução de Jeová transformam espadas em arados e não aprendem mais a guerra. Essa profecia já está viva entre os verdadeiros servos de Deus.',
+        scriptures: ['Isaías 2:2-4', 'Isaías 11:6-9']
+      }
+    ]
+  },
+  ezequiel: {
+    fidelidade: [
+      {
+        question: 'Como mantiveste a coragem profetizando entre exilados na Babilônia?',
+        keywords: ['exilados', 'babilonia', 'coragem'],
+        answer: 'Jeová fortaleceu a minha determinação como um diamante mais duro que a pederneira. Minha missão era entregar fielmente o aviso, quer ouvissem quer não, deixando o resultado nas mãos dEle.',
+        scriptures: ['Ezequiel 2:4-7', 'Ezequiel 3:8, 9']
+      },
+      {
+        question: 'O que significa a visão do vale de ossos secos?',
+        keywords: ['ossos secos', 'vale', 'restauracao'],
+        answer: 'Mostra que mesmo quando uma situação parece completamente morta e sem saída, o espírito de Jeová tem poder absoluto para restaurar a vida e a esperança.',
+        scriptures: ['Ezequiel 37:1-14']
+      },
+      {
+        question: 'Qual é a verdade mais clara que ensinaste sobre a responsabilidade pessoal?',
+        keywords: ['responsabilidade', 'alma', 'pecado'],
+        answer: 'Cada pessoa responde diante de Jeová pelas próprias escolhas — "a alma que pecar é que morrerá" — e Deus não tem prazer na morte do mau, mas deseja que ele mude de caminho e viva.',
+        scriptures: ['Ezequiel 18:4, 20-23, 32']
+      }
+    ]
+  },
+  joao_batista: {
+    humildade: [
+      {
+        question: 'Como tiveste humildade para dizer "Ele tem de aumentar, mas eu tenho de diminuir"?',
+        keywords: ['aumentar', 'diminuir', 'humildade'],
+        answer: 'Porque eu nunca quis ser o centro das atenções. Eu era apenas a voz no deserto preparando o caminho para o Messias — a maior alegria do amigo do noivo é ouvir a voz do noivo.',
+        scriptures: ['João 3:28-30', 'João 1:23-29']
+      },
+      {
+        question: 'Por que batizaste Jesus mesmo sentindo-te indigno?',
+        keywords: ['batizaste', 'indigno', 'jordao'],
+        answer: 'Eu lhe disse que eu precisava ser batizado por ele, mas obedeci ao ouvir que assim convinha cumprir toda a justiça. Obediência humilde é sempre maior do que a nossa própria opinião.',
+        scriptures: ['Mateus 3:13-17']
+      },
+      {
+        question: 'Como lidar com a dúvida quando se está num momento muito escuro como a prisão?',
+        keywords: ['prisao', 'duvida', 'escuridao'],
+        answer: 'Mesmo ali enviei mensageiros diretamente a Jesus para confirmar os sinais. Ele respondeu com bondade apontando para as obras que cumpriam as Escrituras — dúvidas honestas resolvem-se olhando para as evidências.',
+        scriptures: ['Mateus 11:2-6']
+      }
+    ]
+  },
+  maria_madalena: {
+    devocao: [
+      {
+        question: 'O que te fez permanecer junto ao madeiro e ir ao túmulo bem cedo?',
+        keywords: ['tumulo', 'cedo', 'gratidao', 'lealdade'],
+        answer: 'A gratidão profunda por Jesus ter transformado a minha vida e me libertado do tormento. Quando muitos fugiram com medo, o amor leal me manteve firme até o alvorecer.',
+        scriptures: ['Lucas 8:2', 'João 19:25', 'João 20:1']
+      },
+      {
+        question: 'Como foi ouvir Jesus te chamar pelo nome diante do túmulo vazio?',
+        keywords: ['chamar pelo nome', 'maria', 'ressuscitado'],
+        answer: 'No meio das lágrimas eu nem o reconheci a princípio, até ele pronunciar uma única palavra: "Maria!". Naquele instante a dor virou alegria indescritível e corri para anunciar a ressurreição aos discípulos.',
+        scriptures: ['João 20:11-18']
+      },
+      {
+        question: 'Que mensagem deixas a quem já se sentiu preso ao passado?',
+        keywords: ['passado', 'liberdade', 'recomeco'],
+        answer: 'A misericórdia de Cristo nunca te resume ao que viveste antes. Quando ele te restaura, podes caminhar em gratidão e levar esperança a outros.',
+        scriptures: ['Lucas 8:1-3', 'João 20:17, 18']
+      }
+    ]
+  },
+  marta_betania: {
+    equilibrio: [
+      {
+        question: 'O que aprendeste quando Jesus disse que Maria escolheu a "boa parte"?',
+        keywords: ['boa parte', 'maria', 'afazeres', 'agitada'],
+        answer: 'Que servir e preparar a casa com amor tem valor, mas nada substitui parar para ouvir a Palavra. A agitação rouba a paz quando nos esquecemos de quem está sentado à nossa mesa.',
+        scriptures: ['Lucas 10:38-42']
+      },
+      {
+        question: 'Como mantiveste fé firme mesmo diante da morte do teu irmão Lázaro?',
+        keywords: ['lazaro', 'morte', 'ressurreicao'],
+        answer: 'Mesmo chorando, declarei a Jesus: "Eu sei que ele se levantará na ressurreição, no último dia". A minha fé nas promessas de Deus não desapareceu quando o meu coração doeu.',
+        scriptures: ['João 11:21-27']
+      },
+      {
+        question: 'Como equilibrar tarefas diárias com tempo espiritual hoje?',
+        keywords: ['equilibrar', 'rotina', 'tempo espiritual'],
+        answer: 'Reserva primeiro alguns minutos tranquilos para ler e orar antes que a correria tome conta do dia. Assim serves com alegria em vez de irritação.',
+        scriptures: ['Lucas 10:41, 42', 'João 12:1, 2']
+      }
+    ]
+  },
+  debora: {
+    lideranca: [
+      {
+        question: 'Como mantiveste calma e firmeza ao julgar Israel em tempos de opressão?',
+        keywords: ['julgar', 'calma', 'opressao', 'palmeira'],
+        answer: 'Eu me assentava sob a palmeira ouvindo o povo com justiça e sempre começava pela direção de Jeová. Autoridade verdadeira nasce do serviço justo e da coragem mansa.',
+        scriptures: ['Juízes 4:4-7']
+      },
+      {
+        question: 'Por que foste junto com Baraque quando ele pediu apoio?',
+        keywords: ['baraque', 'junto', 'apoio'],
+        answer: 'Quando alguém precisa de encorajamento para obedecer a Deus, a melhor ajuda é caminhar ao lado. A fé cresce quando um fortalece o outro.',
+        scriptures: ['Juízes 4:8, 9']
+      },
+      {
+        question: 'O que celebraste no cântico depois da vitória?',
+        keywords: ['cantico', 'vitoria', 'gratidao'],
+        answer: 'Louvei primeiramente a Jeová e a cada pessoa comum que se ofereceu de boa vontade — lembrando que grandes livramentos acontecem quando um povo age unido.',
+        scriptures: ['Juízes 5:1-3, 9']
+      }
+    ]
+  },
+  samuel: {
+    escuta: [
+      {
+        question: 'Como aprendeste a reconhecer a voz de Jeová ainda menino?',
+        keywords: ['menino', 'voz', 'fala', 'servo ouve'],
+        answer: 'Quando Eli me orientou, respondi com prontidão: "Fala, porque o teu servo está ouvindo". Ouvir a Deus começa com um coração humilde e disponível.',
+        scriptures: ['1 Samuel 3:1-10']
+      },
+      {
+        question: 'Qual foi o teu maior conselho sobre obediência?',
+        keywords: ['obediencia', 'sacrificios', 'melhor'],
+        answer: 'Disse ao rei Saul uma verdade eterna: "Obedecer é melhor do que um sacrifício". Aparências religiosas nunca substituem um coração que pratica o que Deus diz.',
+        scriptures: ['1 Samuel 15:22']
+      },
+      {
+        question: 'Como continuaste orando mesmo por um povo que te rejeitou?',
+        keywords: ['rejeitou', 'rei', 'continuaste orando'],
+        answer: 'Declarei: "Longe de mim pecar contra Jeová, deixando de orar por vós". Liderança espiritual nunca guarda mágoa; persevera em interceder pelo bem.',
+        scriptures: ['1 Samuel 12:19-23']
+      }
+    ]
+  },
+  eliseu: {
+    servico: [
+      {
+        question: 'Como aprendeste a não ter medo quando um exército cercou a cidade?',
+        keywords: ['exercito', 'dotan', 'cavalos de fogo', 'medo'],
+        answer: 'Quando o meu servo entrou em pânico, orei para que Jeová lhe abrisse os olhos e disse: "Não tenhas medo, pois os que estão connosco são mais do que os que estão com eles". Deus sempre vê além da ameaça.',
+        scriptures: ['2 Reis 6:15-17']
+      },
+      {
+        question: 'Por que começaste servindo em tarefas simples ao lado de Elias?',
+        keywords: ['tarefas simples', 'derramava agua', 'elias'],
+        answer: 'Fidelidade nas coisas pequenas prepara para responsabilidades maiores. Eu não busquei o manto por vaidade, mas por desejo sincero de servir a Jeová.',
+        scriptures: ['1 Reis 19:19-21', '2 Reis 2:9']
+      },
+      {
+        question: 'Que lição deixas ao curar Naamã com um pedido tão simples?',
+        keywords: ['naama', 'jordao', 'sete vezes'],
+        answer: 'Às vezes Jeová pede humildade em passos simples em vez de gestos grandiosos. Quando Naamã deixou o orgulho de lado, recebeu o milagre.',
+        scriptures: ['2 Reis 5:10-14']
+      }
+    ]
+  },
+  timoteo: {
+    juventude: [
+      {
+        question: 'Como venceste a timidez e a insegurança por seres jovem?',
+        keywords: ['timidez', 'jovem', 'inseguranca'],
+        answer: 'Paulo me lembrou: "Nunca deixes que alguém menospreze a tua juventude; torna-te exemplo". Um espírito de poder, amor e bom juízo vem de Jeová, não da idade.',
+        scriptures: ['1 Timóteo 4:12', '2 Timóteo 1:7']
+      },
+      {
+        question: 'O que te ajudou desde a infância a amar as Escrituras?',
+        keywords: ['infancia', 'mae', 'avo', 'escrituras'],
+        answer: 'O exemplo sincero da minha avó Loide e da minha mãe Eunice. A fé genuína transmitida com ternura dentro de casa cria raízes para a vida toda.',
+        scriptures: ['2 Timóteo 1:5', '2 Timóteo 3:14, 15']
+      },
+      {
+        question: 'Como permanecer firme sem perder a brandura ao ensinar outros?',
+        keywords: ['brandura', 'ensinar', 'firme'],
+        answer: 'O escravo do Senhor não precisa brigar; deve ser gentil com todos e paciente diante das dificuldades. A verdade sempre penetra mais fundo quando dita com respeito.',
+        scriptures: ['2 Timóteo 2:24, 25']
+      }
+    ]
+  },
+  lucas: {
+    investigacao: [
+      {
+        question: 'Por que pesquisaste cada detalhe com tanto cuidado ao escrever o Evangelho?',
+        keywords: ['pesquisaste', 'exatidao', 'detalhe'],
+        answer: 'Como médico, valorizava a precisão dos fatos. Investiguei tudo com exatidão desde o princípio para que tivesses plena certeza da verdade sobre Jesus.',
+        scriptures: ['Lucas 1:1-4']
+      },
+      {
+        question: 'O que mais te chamou a atenção no jeito de Jesus tratar os desprezados?',
+        keywords: ['desprezados', 'compaixao', 'parabolas'],
+        answer: 'A sua ternura pelos pobres, doentes, estrangeiros e arrependidos — por isso preservei parábolas como o bom samaritano, o filho pródigo e a viúva persistente.',
+        scriptures: ['Lucas 10:30-37', 'Lucas 15:11-24']
+      },
+      {
+        question: 'Como a tua lealdade a Paulo nos ensina sobre amizade verdadeira?',
+        keywords: ['lealdade', 'paulo', 'prisao'],
+        answer: 'Quando muitos o deixaram sozinho na prisão em Roma, permaneci ao lado dele até o fim. Amigos verdadeiros não somem quando o caminho aperta.',
+        scriptures: ['2 Timóteo 4:11', 'Colossenses 4:14']
+      }
+    ]
+  },
+  mateus_apostolo: {
+    mudanca: [
+      {
+        question: 'Como conseguiste deixar a coletoria de impostos imediatamente ao chamado de Jesus?',
+        keywords: ['coletoria', 'impostos', 'deixar tudo'],
+        answer: 'Quando Jesus olhou para mim e disse "Sê meu seguidor", percebi que nenhum ganho material se comparava à esperança do Reino. Levantei-me e deixei tudo para trás.',
+        scriptures: ['Mateus 9:9', 'Lucas 5:27, 28']
+      },
+      {
+        question: 'Por que preparaste um banquete para os teus antigos colegas conhecerem Jesus?',
+        keywords: ['banquete', 'antigos colegas', 'jantar'],
+        answer: 'Porque a maior alegria de quem é transformado é apresentar essa mesma misericórdia aos que ainda estão perdidos.',
+        scriptures: ['Lucas 5:29-32']
+      },
+      {
+        question: 'O que quiseste destacar ao registrar o Sermão do Monte?',
+        keywords: ['sermao do monte', 'ensinos'],
+        answer: 'Mostrar que a verdadeira felicidade não depende de riqueza ou fama, mas de um coração manso, pacificador e faminto da justiça de Deus.',
+        scriptures: ['Mateus 5:3-12']
+      }
+    ]
+  },
+  tome_apostolo: {
+    duvida: [
+      {
+        question: 'Por que pediste para ver as marcas nas mãos de Jesus antes de crer?',
+        keywords: ['marcas', 'duvida', 'ver para crer'],
+        answer: 'Eu amava profundamente o Mestre e tinha medo de ser iludido por uma falsa esperança. Jesus não condenou a minha sinceridade; deu-me a prova clara que meu coração precisava.',
+        scriptures: ['João 20:24-28']
+      },
+      {
+        question: 'Qual foi o momento em que mostraste coragem ao lado de Jesus?',
+        keywords: ['coragem', 'vamos tambem', 'lazaro'],
+        answer: 'Quando Jesus decidiu voltar à Judeia apesar do perigo de apedrejamento, fui eu quem disse aos outros: "Vamos também, para morrermos com ele".',
+        scriptures: ['João 11:16']
+      },
+      {
+        question: 'Que conselho dás a quem luta com dúvidas hoje?',
+        keywords: ['conselho', 'duvidas hoje'],
+        answer: 'Não escondas as tuas perguntas nem fujas da comunidade dos irmãos. Busca respostas honestas nas Escrituras com coração aberto.',
+        scriptures: ['João 20:29-31']
+      }
+    ]
+  },
+  estevao: {
+    firmeza: [
+      {
+        question: 'Como conseguiste perdoar os que te apedrejavam no último instante?',
+        keywords: ['apedrejavam', 'perdoar', 'ultimo instante'],
+        answer: 'Fixei o olhar no céu e recordei o próprio exemplo de Jesus no madeiro. Orei com paz: "Jeová, não lhes imputes este pecado". O ódio jamais vence quem está cheio de amor.',
+        scriptures: ['Atos 7:54-60']
+      },
+      {
+        question: 'De onde vinha tanta clareza ao defender as Escrituras diante do Sinédrio?',
+        keywords: ['sinedrio', 'defesa', 'clareza'],
+        answer: 'Eu conhecia a história do povo de Deus e confiava plenamente no espírito santo. Quando amamos a verdade de coração, ela brilha com coragem até sob pressão.',
+        scriptures: ['Atos 6:8-15', 'Atos 7:2-53']
+      },
+      {
+        question: 'Como uma vida breve pode deixar um impacto tão grande?',
+        keywords: ['impacto', 'breve', 'saulo'],
+        answer: 'Nunca subestimes o poder de um testemunho sereno e fiel: o próprio Saulo, que observava ali, jamais esqueceu o que viu naquele dia.',
+        scriptures: ['Atos 7:58', 'Atos 22:20']
+      }
+    ]
+  },
+  raabe: {
+    recomeco: [
+      {
+        question: 'Como decidiste arriscar tudo para proteger os espias de Israel?',
+        keywords: ['espias', 'arriscar', 'jerico'],
+        answer: 'Eu ouvi o que Jeová havia feito no mar Vermelho e convenci-me de que Ele é o único Deus verdadeiro nos céus e na terra. A fé verdadeira age, mesmo quando o risco é alto.',
+        scriptures: ['Josué 2:8-13', 'Hebreus 11:31']
+      },
+      {
+        question: 'Que esperança te trouxe o cordão escarlate na janela?',
+        keywords: ['cordao escarlate', 'janela', 'livramento'],
+        answer: 'A certeza de que Deus honra quem confia nEle — não só eu, mas toda a minha família foi poupada quando as muralhas de Jericó ruíram.',
+        scriptures: ['Josué 2:18-21', 'Josué 6:22-25']
+      },
+      {
+        question: 'E se eu sentir que o meu passado me impede de ser aceito por Deus?',
+        keywords: ['passado', 'impede', 'aceito'],
+        answer: 'Eu era uma mulher desprezada numa cidade condenada — e Jeová não só me salvou, como me colocou na linhagem do próprio Messias! O passado não prende quem escolhe mudar.',
+        scriptures: ['Mateus 1:5', 'Tiago 2:25']
+      }
+    ]
+  },
+  calebe: {
+    perseveranca: [
+      {
+        question: 'Por que deste um relatório cheio de fé quando dez espias viram apenas gigantes?',
+        keywords: ['relatorio', 'gigantes', 'dez espias'],
+        answer: 'Os gigantes eram reais, mas Jeová era infinitamente maior do que eles! Coragem nasce de comparar o problema com Deus, e não consigo mesmo.',
+        scriptures: ['Números 13:30', 'Números 14:6-9']
+      },
+      {
+        question: 'Como mantiveste o entusiasmo durante quarenta anos esperando no deserto?',
+        keywords: ['quarenta anos', 'entusiasmo', 'deserto'],
+        answer: 'Segui a Jeová plenamente, sem reclamar nem amargar. Quem guarda a promessa viva no coração não envelhece no espírito.',
+        scriptures: ['Números 14:24', 'Josué 14:6-14']
+      },
+      {
+        question: 'Por que pediste a região montanhosa de Hebrom aos 85 anos?',
+        keywords: ['hebrom', '85 anos', 'montanha'],
+        answer: 'Porque nunca é tarde para abraçar um novo desafio quando sabemos que Deus está connosco. Pede o que honra a Jeová e avança com fé.',
+        scriptures: ['Josué 14:10-12']
+      }
+    ]
+  },
+  sansao: {
+    recomeco: [
+      {
+        question: 'Qual foi o teu maior erro apesar de toda a força que recebeste de Jeová?',
+        keywords: ['maior erro', 'dalila', 'segredo', 'forca'],
+        answer: 'Confiei demais na minha própria força física e baixei a guarda diante de influências que não amavam a Jeová. Aprendi tarde que a verdadeira força vem da lealdade, não dos músculos.',
+        scriptures: ['Juízes 16:4-20']
+      },
+      {
+        question: 'Como recuperaste a esperança mesmo cego e preso na masmorra?',
+        keywords: ['cego', 'preso', 'masmorra', 'oracao'],
+        answer: 'Ali no silêncio, humilhei-me e orei sinceramente: "Ó Soberano Senhor Jeová, lembra-te de mim, por favor!". Deus nunca fecha os ouvidos a quem se arrepende de coração.',
+        scriptures: ['Juízes 16:28-30', 'Hebreus 11:32']
+      },
+      {
+        question: 'Que aviso deixas a quem tem muitos talentos mas pouca vigilância?',
+        keywords: ['talentos', 'vigilancia', 'aviso'],
+        answer: 'Protege as tuas amizades e limites antes da queda. Dons recebidos de Deus devem ser guardados com humildade todos os dias.',
+        scriptures: ['Juízes 16:17-20']
+      }
+    ]
+  },
+  ezequias: {
+    oracao: [
+      {
+        question: 'O que fizeste ao receber a carta ameaçadora de Senaqueribe?',
+        keywords: ['carta', 'senaqueribe', 'assiria', 'ameaca'],
+        answer: 'Não respondi com desespero nem arrogância: subi à casa de Jeová, estendi a carta aberta diante dEle e orei pedindo que o Seu grande nome fosse glorificado.',
+        scriptures: ['2 Reis 19:14-19']
+      },
+      {
+        question: 'Como reagiste quando te anunciaram uma doença mortal?',
+        keywords: ['doenca', 'mortal', 'quinze anos', 'lagrimas'],
+        answer: 'Virei o rosto para a parede e orei com lágrimas sinceras lembrando a minha integridade diante de Deus. Jeová ouviu a minha súplica e concedeu mais quinze anos de vida.',
+        scriptures: ['2 Reis 20:1-6', 'Isaías 38:1-5']
+      },
+      {
+        question: 'Que lição aprendeste sobre não se orgulhar das próprias conquistas?',
+        keywords: ['orgulho', 'tesouros', 'babilonia'],
+        answer: 'Quando mostrei todos os tesouros aos mensageiros da Babilônia, esqueci-me de vigiar o coração. Mesmo após grandes livramentos, precisamos continuar humildes.',
+        scriptures: ['2 Reis 20:12-19', '2 Crônicas 32:25, 26']
+      }
+    ]
+  },
+  josias: {
+    coragem: [
+      {
+        question: 'Como começaste a buscar a Deus ainda tão jovem, aos dezesseis anos?',
+        keywords: ['jovem', 'dezesseis', 'buscar'],
+        answer: 'Mesmo crescendo num palácio marcado pelos erros do meu pai, escolhi não copiar o mal à minha volta. Decidi seguir a Jeová e limpar a nação da idolatria.',
+        scriptures: ['2 Crônicas 34:1-7']
+      },
+      {
+        question: 'O que sentiste quando encontraram o livro da Lei no templo?',
+        keywords: ['livro da lei', 'encontraram', 'rasguei'],
+        answer: 'Ao ouvir a leitura da Palavra de Deus, rasguei as minhas vestes em arrependimento sincero pelo quanto o povo se havia desviado. Ler a Bíblia com o coração aberto transforma tudo.',
+        scriptures: ['2 Reis 22:8-13', '2 Reis 23:1-3']
+      },
+      {
+        question: 'Que conselho dás a quem tenta quebrar ciclos ruins da própria família?',
+        keywords: ['ciclos ruins', 'familia', 'mudar'],
+        answer: 'O passado dos teus antepassados não define o teu futuro. Aprende diretamente da Palavra de Jeová e inicia hoje uma história de fidelidade.',
+        scriptures: ['2 Reis 23:25']
+      }
+    ]
+  },
+  miria: {
+    lideranca: [
+      {
+        question: 'Como guiaste o cântico de alegria depois da travessia do mar Vermelho?',
+        keywords: ['cantico', 'pandeiro', 'mar vermelho'],
+        answer: 'Peguei o pandeiro e convidei todas as mulheres a louvarem a Jeová porque Ele agiu com glória e poder. Celebrar as vitórias de Deus fortalece a memória do povo.',
+        scriptures: ['Êxodo 15:20, 21']
+      },
+      {
+        question: 'O que aprendeste com a coragem de proteger o teu irmão Moisés ainda criança?',
+        keywords: ['cesto', 'nilo', 'proteger', 'irmao'],
+        answer: 'Mesmo pequena, mantive-me atenta à beira do Nilo e agi com sabedoria no instante exato. Jeová usa corações zelosos em qualquer idade.',
+        scriptures: ['Êxodo 2:4-8']
+      },
+      {
+        question: 'Que lição dura tiraste do erro de criticar Moisés?',
+        keywords: ['criticar', 'lepra', 'inveja'],
+        answer: 'A inveja e a murmuração cegam o coração até de quem já serviu bem no passado. Aceitei a disciplina com humildade para voltar a andar em paz com o povo.',
+        scriptures: ['Números 12:1-15']
+      }
+    ]
+  },
+  jonatas: {
+    amizade: [
+      {
+        question: 'Por que apoiaste Davi mesmo sabendo que ele herdaria o trono em teu lugar?',
+        keywords: ['apoiaste', 'trono', 'davi', 'inveja'],
+        answer: 'Porque eu amava a vontade de Jeová acima da minha própria ambição. Uma amizade leal alegra-se com o propósito de Deus na vida do outro, sem espaço para inveja.',
+        scriptures: ['1 Samuel 18:1-4', '1 Samuel 23:16-18']
+      },
+      {
+        question: 'Como fortalecias Davi nos momentos em que ele fugia com medo?',
+        keywords: ['fortalecias', 'medo', 'horese'],
+        answer: 'Fui até ele no deserto para "fortalecer a sua mão em Deus", lembrando-o das promessas de Jeová. Amigos verdadeiros trazem Deus de volta ao centro da conversa.',
+        scriptures: ['1 Samuel 23:16-18']
+      },
+      {
+        question: 'O que te deu coragem para enfrentar a guarnição filisteia só com o teu escudeiro?',
+        keywords: ['filisteus', 'escudeiro', 'coragem'],
+        answer: 'Disse ao meu companheiro: "Nada pode impedir Jeová de salvar, quer por muitos quer por poucos". Coragem nasce quando olhamos para o poder do Criador.',
+        scriptures: ['1 Samuel 14:6']
+      }
+    ]
+  },
+  abigail: {
+    sabedoria: [
+      {
+        question: 'Como acalmaste a fúria de Davi e evitaste um derramamento de sangue?',
+        keywords: ['furia', 'davi', 'calma', 'sabedoria'],
+        answer: 'Agi depressa com generosidade, falei com respeito profundo e apelei à consciência de Davi diante de Jeová. Uma palavra mansa e sábia pode impedir tragédias inteiras.',
+        scriptures: ['1 Samuel 25:18-35']
+      },
+      {
+        question: 'Como lidaste com o temperamento difícil do teu marido Nabal?',
+        keywords: ['nabal', 'dificil', 'insensato'],
+        answer: 'Não alimentei a ira dele com orgulho, mas mantive serenidade e discernimento para proteger toda a casa. A prudência salva quando a impulsividade destrói.',
+        scriptures: ['1 Samuel 25:3, 25, 36']
+      },
+      {
+        question: 'Que conselho dás para resolver conflitos tensos antes que piorem?',
+        keywords: ['resolver conflitos', 'tensos', 'antes'],
+        answer: 'Ouve com humildade, reconhece o que precisa ser reparado e lembra a outra pessoa do bem maior que ela mesma quer honrar.',
+        scriptures: ['1 Samuel 25:28-31']
+      }
+    ]
+  },
+  barnabe: {
+    encorajamento: [
+      {
+        question: 'Por que te chamavam "Filho do Consolo"?',
+        keywords: ['filho do consolo', 'encoraj', 'nome'],
+        answer: 'Porque eu procurava sempre enxergar o potencial de Jeová nas pessoas e animá-las com gestos concretos de generosidade e presença.',
+        scriptures: ['Atos 4:36, 37', 'Atos 11:22-24']
+      },
+      {
+        question: 'Por que acolheste Saulo quando todos os outros tinham medo dele?',
+        keywords: ['saulo', 'paulo', 'acolheste', 'medo'],
+        answer: 'Eu ouvi a história real da conversão dele e estendi a mão. Às vezes basta uma pessoa corajosa acreditar em quem mudou de vida.',
+        scriptures: ['Atos 9:26, 27']
+      },
+      {
+        question: 'Por que deste uma segunda chance ao jovem Marcos?',
+        keywords: ['marcos', 'segunda chance', 'falhou'],
+        answer: 'Ele falhou na primeira viagem, mas não merecia ser descartado para sempre. Investi paciência nele — e anos depois até o próprio Paulo reconheceu o valor de Marcos!',
+        scriptures: ['Atos 15:36-39', '2 Timóteo 4:11']
+      }
+    ]
+  },
+  lazaro_betania: {
+    esperanca: [
+      {
+        question: 'O que sentiste ou viste nos quatro dias em que estiveste no túmulo?',
+        keywords: ['quatro dias', 'o que viste', 'tumulo', 'morte'],
+        answer: 'Não vi nem senti absolutamente nada — estava como num sono profundo e silencioso, exatamente como Jesus ensinou (João 11:11-14; Eclesiastes 9:5, 10). O primeiro som que ouvi foi a voz do meu amigo me chamando pelo nome.',
+        scriptures: ['João 11:11-14, 43, 44', 'Eclesiastes 9:5, 10']
+      },
+      {
+        question: 'Como foi a alegria de sair vivo diante de Marta e Maria?',
+        keywords: ['sair vivo', 'marta', 'maria', 'alegria'],
+        answer: 'Inesquecível! As lágrimas de luto das minhas irmãs viraram abraços de pura gratidão. A minha ressurreição foi uma prova viva do poder que Jesus terá sobre a morte no novo mundo.',
+        scriptures: ['João 11:44', 'João 5:28, 29']
+      },
+      {
+        question: 'Como reagiste quando passaram a te perseguir só por estares vivo?',
+        keywords: ['perseguir', 'conspiraram', 'testemunho'],
+        answer: 'A minha própria vida era um testemunho que ninguém conseguia negar. Quando experimentas o poder de Deus, continuas firme mesmo diante da oposição.',
+        scriptures: ['João 12:9-11']
+      }
+    ]
+  },
+  esdras: {
+    estudo: [
+      {
+        question: 'Como mantinhas disciplina diária para estudar e ensinar a Lei?',
+        keywords: ['disciplina', 'estudar', 'preparar coracao'],
+        answer: 'Eu preparei o meu coração para três passos claros: primeiro consultar a Lei de Jeová, depois praticá-la pessoalmente e só então ensiná-la a outros.',
+        scriptures: ['Esdras 7:10']
+      },
+      {
+        question: 'Por que recusaste pedir escolta militar ao rei na viagem para Jerusalém?',
+        keywords: ['escolta', 'militar', 'jejum', 'oracao'],
+        answer: 'Havíamos acabado de declarar ao rei que a mão de Jeová protege os que O buscam. Jejuamos, oramos e vimos Deus guardar cada família durante toda a jornada.',
+        scriptures: ['Esdras 8:21-23, 31']
+      },
+      {
+        question: 'Qual é o efeito de explicar claramente a Palavra de Deus ao povo?',
+        keywords: ['explicar', 'compreender', 'alegria'],
+        answer: 'Quando o povo ouve e realmente compreende o sentido das Escrituras, nasce alegria verdadeira e desejo de viver em harmonia com Jeová.',
+        scriptures: ['Neemias 8:1-12']
+      }
+    ]
+  },
+  habacuque: {
+    fe: [
+      {
+        question: 'É errado perguntar "Até quando, ó Jeová?" quando há tanta injustiça?',
+        keywords: ['ate quando', 'injustica', 'errado perguntar'],
+        answer: 'De modo algum! Eu próprio levei a minha angústia diretamente a Deus com sinceridade. Jeová não rejeita perguntas honestas — Ele responde no tempo devido e fortalece a tua confiança.',
+        scriptures: ['Habacuque 1:2-4', 'Habacuque 2:1-3']
+      },
+      {
+        question: 'O que significa "o justo viverá pela sua fidelidade"?',
+        keywords: ['justo vivera', 'fidelidade', 'visao'],
+        answer: 'Mesmo quando a promessa parece tardar aos nossos olhos, ela não se atrasará. Viver pela fidelidade é continuar firme no que é certo até ver a justiça de Jeová agir.',
+        scriptures: ['Habacuque 2:3, 4']
+      },
+      {
+        question: 'Como manter alegria em Jeová mesmo quando tudo falta ao redor?',
+        keywords: ['figueira', 'alegria', 'tudo falta'],
+        answer: 'Concluí o meu livro dizendo: mesmo que a figueira não floresça e os rebanhos sumam, ainda assim exultarei em Jeová. Quando a alegria se firma em Deus, nenhuma crise consegue roubá-la.',
+        scriptures: ['Habacuque 3:17-19']
+      }
+    ]
   }
 };
 

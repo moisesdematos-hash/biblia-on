@@ -14,6 +14,20 @@ const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 20;
 const ipHits = new Map<string, number[]>();
 
+// Cache em memória compartilhado entre usuários para perguntas idênticas (1 hora, até 100 itens)
+const CACHE_TTL_MS = 60 * 60 * 1000;
+const CACHE_MAX_ENTRIES = 100;
+const responseCache = new Map<string, { text: string; provider: string; model: string; ts: number }>();
+
+function buildCacheKey(messages: ChatMessage[], jsonMode: boolean): string | null {
+  // Apenas cacheia perguntas curtas/únicas (sem histórico longo de conversa pessoal)
+  if (messages.length > 2) return null;
+  const userMsg = messages.filter(m => m.role === 'user').map(m => m.content).join('|');
+  const norm = userMsg.toLowerCase().replace(/\s+/g, ' ').trim();
+  if (!norm || norm.length > 220) return null;
+  return `${jsonMode ? 'json' : 'text'}::${norm}`;
+}
+
 function getClientIp(req: any): string {
   const fwd = req.headers?.['x-forwarded-for'];
   if (typeof fwd === 'string' && fwd.length > 0) {
@@ -256,41 +270,56 @@ export default async function handler(req: any, res: any) {
     ? Math.max(64, Math.min(2048, Math.floor(body.maxTokens)))
     : 900;
   const jsonMode = body.responseFormat === 'json';
+  const cacheKey = buildCacheKey(messages, jsonMode);
+
+  if (cacheKey) {
+    const hit = responseCache.get(cacheKey);
+    if (hit && Date.now() - hit.ts < CACHE_TTL_MS) {
+      return res.status(200).json({
+        ok: true,
+        text: hit.text,
+        provider: hit.provider,
+        model: hit.model,
+        cached: true
+      });
+    }
+  }
+
+  const saveAndReturn = (provider: string, result: { text: string; model: string }) => {
+    if (cacheKey) {
+      responseCache.set(cacheKey, { text: result.text, provider, model: result.model, ts: Date.now() });
+      if (responseCache.size > CACHE_MAX_ENTRIES) {
+        const oldestKey = responseCache.keys().next().value;
+        if (oldestKey) responseCache.delete(oldestKey);
+      }
+    }
+    return res.status(200).json({
+      ok: true,
+      text: result.text,
+      provider,
+      model: result.model
+    });
+  };
 
   // Cascata automática: Groq → Gemini → OpenRouter (:free)
   if (groqKey.trim().length > 10) {
     const groqResult = await tryGroq(groqKey, messages, temperature, maxTokens, jsonMode);
     if (groqResult) {
-      return res.status(200).json({
-        ok: true,
-        text: groqResult.text,
-        provider: 'groq',
-        model: groqResult.model
-      });
+      return saveAndReturn('groq', groqResult);
     }
   }
 
   if (geminiKey.trim().length > 10) {
     const geminiResult = await tryGemini(geminiKey, messages, temperature, maxTokens, jsonMode);
     if (geminiResult) {
-      return res.status(200).json({
-        ok: true,
-        text: geminiResult.text,
-        provider: 'gemini',
-        model: geminiResult.model
-      });
+      return saveAndReturn('gemini', geminiResult);
     }
   }
 
   if (openRouterKey.trim().length > 10) {
     const orResult = await tryOpenRouter(openRouterKey, messages, temperature, maxTokens, jsonMode);
     if (orResult) {
-      return res.status(200).json({
-        ok: true,
-        text: orResult.text,
-        provider: 'openrouter',
-        model: orResult.model
-      });
+      return saveAndReturn('openrouter', orResult);
     }
   }
 

@@ -107,12 +107,50 @@ export async function queryBibliaKnowledge(
   const storedGemini = typeof window !== 'undefined' ? (localStorage.getItem('biblia_on_gemini_key') || localStorage.getItem('biblia_on_gemini_api_key')) : '';
   const geminiKey = (userApiKey && !userApiKey.startsWith('gsk_') ? userApiKey : '') || storedGemini || envGemini;
 
+  // 0. Verifica cache local de respostas da IA (instantâneo e economiza cota gratuita)
+  const cacheKey = `${level}::${q.replace(/\s+/g, ' ').slice(0, 140)}`;
+  if (typeof window !== 'undefined') {
+    try {
+      const rawCache = localStorage.getItem('biblia_on_ai_knowledge_cache_v1');
+      if (rawCache) {
+        const store = JSON.parse(rawCache) as Record<string, { resp: AIResponse; ts: number }>;
+        const hit = store[cacheKey];
+        if (hit && Date.now() - hit.ts < 14 * 24 * 60 * 60 * 1000) {
+          return hit.resp;
+        }
+      }
+    } catch {
+      // Ignora erro de leitura do cache
+    }
+  }
+
+  const saveKnowledgeCache = (resp: AIResponse): AIResponse => {
+    if (typeof window !== 'undefined' && resp.modeUsed === 'ia_ativa') {
+      try {
+        const rawCache = localStorage.getItem('biblia_on_ai_knowledge_cache_v1');
+        const store: Record<string, { resp: AIResponse; ts: number }> = rawCache ? JSON.parse(rawCache) : {};
+        store[cacheKey] = { resp, ts: Date.now() };
+        const keys = Object.keys(store);
+        if (keys.length > 80) {
+          keys
+            .sort((a, b) => (store[a]?.ts || 0) - (store[b]?.ts || 0))
+            .slice(0, keys.length - 80)
+            .forEach(k => delete store[k]);
+        }
+        localStorage.setItem('biblia_on_ai_knowledge_cache_v1', JSON.stringify(store));
+      } catch {
+        // Ignora quota cheia do navegador
+      }
+    }
+    return resp;
+  };
+
   // 1. TENTA RESPOSTA COM IA ONLINE
   if (typeof navigator !== 'undefined' && navigator.onLine) {
     // 1a. Proxy serverless seguro da Vercel (/api/ai) — protege as chaves no servidor
     try {
       const proxyResp = await fetchOnlineProxyKnowledge(qClean, level);
-      if (proxyResp) return proxyResp;
+      if (proxyResp) return saveKnowledgeCache(proxyResp);
     } catch {
       // Silencioso em dev local (vite dev sem serverless) — segue para fallback
     }
@@ -121,7 +159,7 @@ export async function queryBibliaKnowledge(
     if (groqKey && groqKey.trim().length > 10) {
       try {
         const groqResp = await fetchOnlineGroqKnowledge(qClean, level, groqKey);
-        if (groqResp) return groqResp;
+        if (groqResp) return saveKnowledgeCache(groqResp);
       } catch (err) {
         console.warn('Fallback do Groq para outras fontes:', err);
       }
@@ -130,7 +168,7 @@ export async function queryBibliaKnowledge(
     if (geminiKey && geminiKey.trim().length > 10) {
       try {
         const onlineResp = await fetchOnlineGeminiKnowledge(qClean, level, geminiKey);
-        if (onlineResp) return onlineResp;
+        if (onlineResp) return saveKnowledgeCache(onlineResp);
       } catch (err) {
         console.warn('Fallback automático para o motor de conhecimento offline resiliente:', err);
       }
