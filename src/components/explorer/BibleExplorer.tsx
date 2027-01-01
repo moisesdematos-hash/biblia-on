@@ -495,27 +495,46 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
             </div>
 
             {/* Barra de Pesquisa Global Sempre Visível nos 31.105 Versículos */}
-            <div className="mb-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-[#D4AF37]/50 p-3 space-y-3 shrink-0 shadow-sm">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (globalSearchResults.items.length === 1) {
+                  handleJumpToSearchResult(globalSearchResults.items[0]);
+                } else {
+                  globalSearchInputRef.current?.focus();
+                }
+              }}
+              className="mb-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-[#D4AF37]/50 p-3 space-y-3 shrink-0 shadow-sm"
+            >
               <div className="flex flex-col sm:flex-row gap-2">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-[#D4AF37] absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    ref={globalSearchInputRef}
-                    type="text"
-                    value={globalVerseQuery}
-                    onChange={(e) => setGlobalVerseQuery(e.target.value)}
-                    placeholder="Pesquisar em todos os 31.105 versículos (ex: Jeová, madeiro, ressurreição, Isaías 2:4)..."
-                    className="w-full pl-9 pr-16 py-2 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 focus:border-[#D4AF37] text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none"
-                  />
-                  {globalVerseQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setGlobalVerseQuery('')}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 hover:text-[#D4AF37] cursor-pointer"
-                    >
-                      Limpar
-                    </button>
-                  )}
+                <div className="relative flex-1 flex items-center gap-2">
+                  <div className="relative flex-1">
+                    <Search className="w-4 h-4 text-[#D4AF37] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      ref={globalSearchInputRef}
+                      type="text"
+                      value={globalVerseQuery}
+                      onChange={(e) => setGlobalVerseQuery(e.target.value)}
+                      placeholder="Pesquisar em todos os 31.105 versículos (ex: Jeová, madeiro, ressurreição, Isaías 2:4)..."
+                      className="w-full pl-9 pr-16 py-2 rounded-xl bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 focus:border-[#D4AF37] text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none"
+                    />
+                    {globalVerseQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setGlobalVerseQuery('')}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 hover:text-[#D4AF37] cursor-pointer"
+                      >
+                        Limpar
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="submit"
+                    className="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center space-x-1 shrink-0 cursor-pointer shadow-sm transition-colors"
+                    title="Pesquisar / Ir para o versículo (Enter)"
+                  >
+                    <span>↵ Enter</span>
+                  </button>
                 </div>
                 <div className="flex items-center space-x-1 bg-white dark:bg-[#0B192C] border border-slate-300 dark:border-slate-700 rounded-xl p-1 text-[11px] shrink-0">
                   {(['todos', 'antigo', 'novo'] as const).map((t) => (
@@ -568,7 +587,7 @@ export const BibleExplorer: React.FC<BibleExplorerProps> = ({
                   )}
                 </div>
               )}
-            </div>
+            </form>
 
             {/* Lista dos Capítulos para Escolha Rápida */}
             <div className="flex items-center space-x-1.5 overflow-x-auto pb-3 mb-4 shrink-0 scrollbar-thin">
