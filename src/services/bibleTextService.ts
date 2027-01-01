@@ -270,6 +270,28 @@ export interface GlobalVerseSearchResult {
 }
 
 /**
+ * Restaura o Nome Divino "Jeová" no texto-base (TNM) nas Escrituras Hebraicas
+ * onde o texto público substituiu o Tetragrama por "Senhor" / "SENHOR".
+ */
+export function restoreDivineNameForTNM(text: string, testament: 'antigo' | 'novo'): string {
+  if (!text || testament !== 'antigo') return text;
+  return text
+    .replace(/\bdo Senhor Deus\b/g, 'de Jeová Deus')
+    .replace(/\bao Senhor Deus\b/g, 'a Jeová Deus')
+    .replace(/\bno Senhor Deus\b/g, 'em Jeová Deus')
+    .replace(/\bpelo Senhor Deus\b/g, 'por Jeová Deus')
+    .replace(/\b[Oo] Senhor Deus\b/g, 'Jeová Deus')
+    .replace(/\bcujo nome é Senhor\b/g, 'cujo nome é Jeová')
+    .replace(/\bpara o Senhor\b/g, 'para Jeová')
+    .replace(/\bdo Senhor\b/g, 'de Jeová')
+    .replace(/\bao Senhor\b/g, 'a Jeová')
+    .replace(/\bno Senhor\b/g, 'em Jeová')
+    .replace(/\bpelo Senhor\b/g, 'por Jeová')
+    .replace(/\b[Oo] Senhor\b/g, 'Jeová')
+    .replace(/\bSENHOR\b/g, 'Jeová');
+}
+
+/**
  * Pesquisa global em todos os 31.105 versículos da Bíblia na tradução ativa.
  */
 export function searchAllVerses(
@@ -281,7 +303,7 @@ export function searchAllVerses(
   } = {}
 ): { totalMatches: number; items: GlobalVerseSearchResult[] } {
   const cleanQuery = query.trim();
-  if (!fullBibleCache || cleanQuery.length < 2) {
+  if (cleanQuery.length < 2) {
     return { totalMatches: 0, items: [] };
   }
 
@@ -301,36 +323,97 @@ export function searchAllVerses(
     .filter(t => t.length >= 2);
 
   const items: GlobalVerseSearchResult[] = [];
+  const seenRefs = new Set<string>();
   let totalMatches = 0;
+
+  const tryAddMatch = (
+    bookId: string,
+    bookName: string,
+    chapter: number,
+    verse: number,
+    text: string
+  ) => {
+    const ref = `${bookName} ${chapter}:${verse}`;
+    if (seenRefs.has(ref)) return;
+    seenRefs.add(ref);
+    totalMatches += 1;
+    if (items.length < limit) {
+      items.push({
+        bookId,
+        bookName,
+        chapter,
+        verse,
+        text,
+        translation,
+        reference: ref
+      });
+    }
+  };
 
   // Se for uma referência bíblica direta (ex: "João 3:16"), coloca no topo
   const directMatch = lookupVerseByReference(cleanQuery);
   if (directMatch) {
     const parts = directMatch.reference.match(/:(\d+)$/);
     const verseNum = parts ? parseInt(parts[1], 10) : 1;
+    const bookObj = BIBLE_BOOKS.find(b => b.id === directMatch.bookId);
+    const restoredDirect =
+      translation === 'TNM' && bookObj
+        ? restoreDivineNameForTNM(directMatch.text, bookObj.testament)
+        : directMatch.text;
     const baseVerse: BibleVerse = {
       id: `${directMatch.bookId}-${directMatch.chapter}-${verseNum}`,
       bookId: directMatch.bookId,
-      bookName: BIBLE_BOOKS.find(b => b.id === directMatch.bookId)?.name || '',
+      bookName: bookObj?.name || '',
       chapter: directMatch.chapter,
       verse: verseNum,
-      text: directMatch.text,
+      text: restoredDirect,
       translation: 'TNM'
     };
     const [translated] = applyTranslationToVerses([baseVerse], translation);
-    items.push({
-      bookId: directMatch.bookId,
-      bookName: translated.bookName,
-      chapter: directMatch.chapter,
-      verse: verseNum,
-      text: translated.text,
-      translation,
-      reference: directMatch.reference
-    });
-    totalMatches += 1;
+    tryAddMatch(directMatch.bookId, translated.bookName, directMatch.chapter, verseNum, translated.text);
   }
 
   if (tokens.length === 0) {
+    return { totalMatches, items };
+  }
+
+  // 1. Pesquisa prioritária nos versículos expandidos e amostras curadas
+  for (const [key, chData] of Object.entries(EXPANDED_CHAPTER_DATA)) {
+    const [bId, chStr] = key.split('_');
+    const book = BIBLE_BOOKS.find(b => b.id === bId);
+    if (!book || (testament !== 'todos' && book.testament !== testament)) continue;
+    const chapNum = parseInt(chStr, 10);
+    for (const ev of chData.verses) {
+      const [translated] = applyTranslationToVerses(
+        [{
+          id: `${bId}_${chapNum}_${ev.verse}`,
+          bookId: bId,
+          bookName: book.name,
+          chapter: chapNum,
+          verse: ev.verse,
+          text: ev.text,
+          translation: 'TNM'
+        }],
+        translation
+      );
+      const normText = norm(translated.text);
+      if (tokens.every(t => normText.includes(t))) {
+        tryAddMatch(bId, book.name, chapNum, ev.verse, translated.text);
+      }
+    }
+  }
+
+  for (const sv of SAMPLE_VERSES) {
+    const book = BIBLE_BOOKS.find(b => b.id === sv.bookId);
+    if (!book || (testament !== 'todos' && book.testament !== testament)) continue;
+    const [translated] = applyTranslationToVerses([sv], translation);
+    const normText = norm(translated.text);
+    if (tokens.every(t => normText.includes(t))) {
+      tryAddMatch(sv.bookId, sv.bookName, sv.chapter, sv.verse, translated.text);
+    }
+  }
+
+  if (!fullBibleCache) {
     return { totalMatches, items };
   }
 
@@ -346,7 +429,9 @@ export function searchAllVerses(
       const verses = chapters[cIdx];
       for (let vIdx = 0; vIdx < verses.length; vIdx++) {
         let text = customCache?.[book.id]?.[cIdx]?.[vIdx] || verses[vIdx];
-        if (translation !== 'TNM' && !customCache?.[book.id]?.[cIdx]?.[vIdx] && meta?.transform) {
+        if (translation === 'TNM') {
+          text = restoreDivineNameForTNM(text, book.testament);
+        } else if (!customCache?.[book.id]?.[cIdx]?.[vIdx] && meta?.transform) {
           text = meta.transform({
             id: `${book.id}-${cIdx + 1}-${vIdx + 1}`,
             bookId: book.id,
@@ -362,19 +447,7 @@ export function searchAllVerses(
         const matchesAll = tokens.every(t => normText.includes(t));
         if (!matchesAll) continue;
 
-        totalMatches += 1;
-        const ref = `${book.name} ${cIdx + 1}:${vIdx + 1}`;
-        if (items.length < limit && !items.some(i => i.reference === ref)) {
-          items.push({
-            bookId: book.id,
-            bookName: book.name,
-            chapter: cIdx + 1,
-            verse: vIdx + 1,
-            text,
-            translation,
-            reference: ref
-          });
-        }
+        tryAddMatch(book.id, book.name, cIdx + 1, vIdx + 1, text);
       }
     }
   }
@@ -450,7 +523,7 @@ export function getChapterVerses(book: BibleBook, chapter: number): BibleVerse[]
         bookName: book.name,
         chapter,
         verse: verseNum,
-        text: vText,
+        text: restoreDivineNameForTNM(vText, book.testament),
         translation: 'TNM'
       });
     });
