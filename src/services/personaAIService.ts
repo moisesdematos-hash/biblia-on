@@ -656,27 +656,27 @@ class PersonaAIService {
       s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
     const topicKeywords: { slug: string; keywords: string[] }[] = [
-      { slug: 'ansiedade', keywords: ['ansios', 'ansiedad', 'preocup', 'medo', 'panico', 'nervos', 'angusti', 'paz', 'dormir', 'estress', 'sobrecarreg', 'cansad'] },
-      { slug: 'perdao', keywords: ['perdo', 'magoa', 'rancor', 'culp', 'arrepend', 'ofend', 'traic', 'odio'] },
-      { slug: 'morte', keywords: ['morr', 'morte', 'luto', 'saudad', 'falec', 'ressurreic', 'tumulo', 'perdi meu', 'perdi minha', 'lazaro', 'inferno', 'alma'] },
-      { slug: 'reino', keywords: ['reino', 'novo mundo', 'paraiso', 'profeci', 'fim dos tempos', 'governo de deus'] },
-      { slug: 'familia', keywords: ['famili', 'casament', 'espos', 'marid', 'filho', 'filha', 'mae', 'pai e mae', 'divorci', 'lar'] },
-      { slug: 'fe', keywords: ['duvid', 'desanim', 'desist', 'fraco', 'fraca', 'fe ', 'minha fe', 'confiar', 'nao aguenta', 'tempestad'] },
-      { slug: 'dinheiro', keywords: ['dinheir', 'financ', 'divid', 'empreg', 'trabalh', 'desempreg', 'riquez', 'pobrez', 'salario', 'pao'] },
-      { slug: 'solidao', keywords: ['sozinh', 'solidao', 'abandon', 'rejeit', 'incompreend', 'ninguem me', 'amig'] },
-      { slug: 'amor', keywords: ['amar', 'inimig', 'proximo', 'caridad', 'compaix', 'bondad'] },
-      { slug: 'proposito', keywords: ['proposit', 'sentido da vida', 'por que estou', 'agradar a deus', 'servir', 'missao', 'vontade de deus'] },
-      { slug: 'oracao', keywords: ['orar', 'oracao', 'pai nosso', 'reza', 'falar com deus'] },
-      { slug: 'religiao_verdadeira', keywords: ['religiao verdadeira', 'qual religiao', 'igreja verdadeira', 'povo verdadeiro', 'ultimos dias'] },
+      { slug: 'ansiedade', keywords: ['ansios', 'ansiedad', 'preocup', 'medo', 'panico', 'nervos', 'angusti', 'paz', 'dormir', 'estress', 'sobrecarreg', 'cansad', 'sufoc', 'sem chao', 'trist', 'deprim', 'depress', 'desesper', 'sem saida', 'nao consigo dormir', 'coracao apertado'] },
+      { slug: 'perdao', keywords: ['perdo', 'magoa', 'rancor', 'culp', 'arrepend', 'ofend', 'traic', 'traid', 'odio', 'ressent', 'injustic com', 'me feriu', 'me machuc'] },
+      { slug: 'morte', keywords: ['morr', 'morte', 'luto', 'saudad', 'falec', 'ressurreic', 'tumulo', 'perdi meu', 'perdi minha', 'lazaro', 'inferno', 'alma', 'partiu', 'enterr', 'viuv'] },
+      { slug: 'reino', keywords: ['reino', 'novo mundo', 'paraiso', 'profeci', 'fim dos tempos', 'governo de deus', 'nova terra'] },
+      { slug: 'familia', keywords: ['famili', 'casament', 'espos', 'marid', 'filho', 'filha', 'mae', 'pai e mae', 'divorci', 'lar', 'briga em casa', 'discuss', 'sogr', 'irma', 'irmao'] },
+      { slug: 'fe', keywords: ['duvid', 'desanim', 'desist', 'fraco', 'fraca', 'fe ', 'minha fe', 'confiar', 'nao aguenta', 'tempestad', 'sem forc', 'vazio'] },
+      { slug: 'dinheiro', keywords: ['dinheir', 'financ', 'divid', 'empreg', 'trabalh', 'desempreg', 'riquez', 'pobrez', 'salario', 'pao', 'pagar conta', 'falenc', 'aperto'] },
+      { slug: 'solidao', keywords: ['sozinh', 'solidao', 'solitari', 'abandon', 'rejeit', 'incompreend', 'ninguem me', 'amig', 'isolad', 'exclu'] },
+      { slug: 'amor', keywords: ['amar', 'inimig', 'proximo', 'caridad', 'compaix', 'bondad', 'empati'] },
+      { slug: 'proposito', keywords: ['proposit', 'sentido da vida', 'por que estou', 'agradar a deus', 'servir', 'missao', 'vontade de deus', 'perdido na vida'] },
+      { slug: 'oracao', keywords: ['orar', 'oracao', 'pai nosso', 'reza', 'falar com deus', 'como orar', 'nao sei orar'] },
+      { slug: 'religiao_verdadeira', keywords: ['religiao verdadeira', 'qual religiao', 'igreja verdadeira', 'povo verdadeiro', 'ultimos dias', 'qual igreja'] },
       { slug: 'estaca', keywords: ['cruz', 'madeiro', 'estaca', 'crucific', 'getsemani'] },
       { slug: 'ceu', keywords: ['144', 'quem vai para o ceu', 'ir para o ceu', 'pequeno rebanho', 'outras ovelhas'] },
       { slug: 'mandamento', keywords: ['maior mandamento', 'mandamento', 'lei de deus'] },
       { slug: 'pai', keywords: ['trindad', 'jeova', 'teu pai', 'relacao com o pai', 'maior do que eu', 'unico deus'] },
-      { slug: 'convite', keywords: ['jugo', 'fardo', 'refrig', 'descans', 'vinde a mim'] },
-      { slug: 'sofrimento', keywords: ['sofriment', 'injustic', 'por que deus permite', 'tanta dor', 'maldad', 'dor no mundo'] },
-      { slug: 'doenca', keywords: ['doenc', 'doent', 'saud', 'cura', 'medic', 'hospital', 'cancer', 'deficienc', 'enferm'] },
-      { slug: 'pecado', keywords: ['pecad', 'tentac', 'vicio', 'fraquez', 'indign', 'tropec', 'recaid', 'errando'] },
-      { slug: 'esperanca', keywords: ['esperanc', 'futuro', 'guerr', 'crise', 'desesper', 'mundo pior', 'fim do mundo'] },
+      { slug: 'convite', keywords: ['jugo', 'fardo', 'refrig', 'descans', 'vinde a mim', 'alivio'] },
+      { slug: 'sofrimento', keywords: ['sofriment', 'injustic', 'por que deus permite', 'tanta dor', 'maldad', 'dor no mundo', 'por que comigo'] },
+      { slug: 'doenca', keywords: ['doenc', 'doent', 'saud', 'cura', 'medic', 'hospital', 'cancer', 'deficienc', 'enferm', 'tratament'] },
+      { slug: 'pecado', keywords: ['pecad', 'tentac', 'vicio', 'fraquez', 'indign', 'tropec', 'recaid', 'errando', 'mesmo erro'] },
+      { slug: 'esperanca', keywords: ['esperanc', 'futuro', 'guerr', 'crise', 'desesper', 'mundo pior', 'fim do mundo', 'noticias'] },
       { slug: 'humildade', keywords: ['humild', 'orgulh', 'arrogant', 'invej', 'compar', 'vaidad', 'soberb'] },
       { slug: 'batismo', keywords: ['batism', 'batiz', 'dedicac', 'seguir a jesus', 'seguir-te', 'discipulo'] },
       { slug: 'juizo', keywords: ['julg', 'critic', 'fofoc', 'hipocri', 'cisco', 'apontar o dedo', 'conden'] }
@@ -1086,7 +1086,21 @@ class PersonaAIService {
       }
     }
 
-    const activeTopicHint = themes[0] || 'a minha caminhada de fé';
+    // Identifica o último tema real mencionado na conversa (para que as 4 Q&As sempre acompanhem o assunto atual)
+    let activeTopicHint = findTheme(msgNorm) || '';
+    if (!activeTopicHint) {
+      for (let i = priorUserMessages.length - 1; i >= 0; i--) {
+        const prevTheme = findTheme(norm(priorUserMessages[i].text));
+        if (prevTheme) {
+          activeTopicHint = prevTheme;
+          break;
+        }
+      }
+    }
+    if (!activeTopicHint) {
+      activeTopicHint = themes[0] || 'a minha caminhada de fé';
+    }
+
     const genericQAs = buildGenericTopicQAs(persona, activeTopicHint);
     const genericHit = genericQAs.find(qa => {
       const qNorm = norm(qa.question);
@@ -1231,7 +1245,26 @@ class PersonaAIService {
         }
       }
       if (suggestions.length < 3) {
-        const topicLabel = (Array.isArray(persona.keyThemes) && persona.keyThemes[0]) || 'a minha caminhada de fé';
+        const findThemeInText = (text: string): string | null => {
+          const tNorm = normalize(text);
+          const list = Array.isArray(persona.keyThemes) ? persona.keyThemes : [];
+          for (const th of list) {
+            const words = normalize(th).split(/[\s,.;:()"/]+/).filter(w => w.length >= 4);
+            if (words.some(w => tNorm.includes(w))) return th;
+          }
+          return null;
+        };
+
+        let topicLabel = findThemeInText(userMessage);
+        if (!topicLabel) {
+          for (let i = history.length - 1; i >= 0; i--) {
+            if (history[i].sender === 'user') {
+              topicLabel = findThemeInText(history[i].text);
+              if (topicLabel) break;
+            }
+          }
+        }
+        topicLabel = topicLabel || (Array.isArray(persona.keyThemes) && persona.keyThemes[0]) || 'a minha caminhada de fé';
         for (const qa of buildGenericTopicQAs(persona, topicLabel)) {
           if (suggestions.length >= 3) break;
           addIfFresh(qa.question);

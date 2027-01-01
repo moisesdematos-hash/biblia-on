@@ -320,5 +320,317 @@ export const JESUS_TOPIC_QA_BANK: Record<string, TopicFollowUpQA[]> = {
       answer: 'São milhões de pessoas leais de todas as nações que, unidas ao "pequeno rebanho", formam um só rebanho sob um só pastor. Elas têm a esperança luminosa de viver para sempre na Terra transformada em Paraíso sob o cuidado de Jeová.',
       scriptures: ['João 10:16', 'Lucas 12:32', 'Apocalipse 7:9, 10']
     }
+  ],
+  dinheiro: [
+    {
+      question: 'Como não entrar em pânico quando faltam recursos para pagar as contas?',
+      keywords: ['pagar conta', 'faltam recursos', 'aperto', 'sem dinheiro'],
+      answer: 'Lembra-te de que o meu Pai celestial sabe exatamente de que coisas precisas antes mesmo de lhes pedir. Faz a tua parte com trabalho honesto e orçamento simples, evita dívidas desnecessárias e apresenta cada necessidade a Jeová com serenidade — Ele jamais abandona quem busca primeiro o Seu Reino.',
+      scriptures: ['Mateus 6:31-33', 'Lucas 12:22-31']
+    },
+    {
+      question: 'É errado querer melhorar de vida ou ter um bom emprego?',
+      keywords: ['melhorar de vida', 'bom emprego', 'errado ter dinheiro'],
+      answer: 'O problema não está no dinheiro honesto nem no desejo de sustentar bem a família. O perigo é quando as riquezas se tornam o senhor do coração. Mantém o trabalho como meio para viver e abençoar outros, não como motivo de orgulho ou escravidão.',
+      scriptures: ['Mateus 6:24', 'Lucas 16:10-13']
+    },
+    {
+      question: 'Como ser generoso mesmo quando tenho pouco?',
+      keywords: ['generos', 'tenho pouco', 'ajudar outros'],
+      answer: 'A viúva pobre no templo ensinou que generosidade não se mede pela quantia, mas pela sinceridade. Um prato de comida partilhado, uma palavra de ânimo ou tempo doado a quem precisa são tesouros reais diante de meu Pai.',
+      scriptures: ['Marcos 12:41-44', 'Lucas 6:38']
+    },
+    {
+      question: 'Como ensinar a família a viver com contentamento?',
+      keywords: ['ensinar', 'contentamento', 'consumism'],
+      answer: 'Mostra pelo próprio exemplo que alegria verdadeira não vem de comprar coisas novas, mas de estar junto, agradecer pelo pão de cada dia e cultivar paz em casa. A vida vale infinitamente mais do que os bens acumulados.',
+      scriptures: ['Lucas 12:15', 'Mateus 6:19-21']
+    }
+  ],
+  solidao: [
+    {
+      question: 'Por que às vezes me sinto sozinho mesmo rodeado de pessoas?',
+      keywords: ['rodeado', 'no meio de gente', 'vazio'],
+      answer: 'Porque companhia superficial não preenche o anseio profundo de ser compreendido e amado de verdade. Eu próprio caminhei entre multidões que só queriam milagres, e mesmo assim encontrava consolo real na comunhão íntima com meu Pai Jeová.',
+      scriptures: ['João 6:26', 'João 16:32']
+    },
+    {
+      question: 'Como construir amizades verdadeiras e leais?',
+      keywords: ['amizades', 'fazer amigos', 'leais'],
+      answer: 'Sê tu primeiro o amigo leal que desejas encontrar: ouve sem julgar, guarda confidências, alegra-te com as vitórias dos outros e aproxima-te de pessoas que amam a verdade e respeitam a Jeová.',
+      scriptures: ['João 15:13-15', 'Mateus 7:12']
+    },
+    {
+      question: 'E quando me sinto rejeitado até por quem deveria me apoiar?',
+      keywords: ['rejeitad', 'deveria apoiar', 'decepc'],
+      answer: 'Na minha própria cidade de Nazaré, aqueles que me viram crescer me rejeitaram e quiseram me lançar de um precipício. A rejeição humana dói, mas nunca define o teu valor aos olhos de meu Pai — Ele conhece e acolhe quem é rejeitado injustamente.',
+      scriptures: ['Lucas 4:24-30', 'Mateus 10:29-31']
+    },
+    {
+      question: 'O que fazer nos fins de semana ou noites em que a solidão aperta mais?',
+      keywords: ['fim de semana', 'noite sozinho', 'quando aperta'],
+      answer: 'Prepara um pequeno plano com propósito: lê um capítulo dos Evangelhos, conversa com Jeová como um amigo próximo, manda uma mensagem gentil para alguém que também pode estar solitário e sai ao ar livre para contemplar a criação.',
+      scriptures: ['Mateus 25:35-40', 'Marcos 1:35']
+    }
+  ],
+  amor: [
+    {
+      question: 'Como amar alguém que me trata com desprezo ou injustiça?',
+      keywords: ['desprezo', 'me trata mal', 'inimigo'],
+      answer: 'Amar os inimigos não é fingir afinidade nem aceitar maltratos. Significa recusar a vingança, responder com serenidade e orar para que Deus toque o coração daquela pessoa. Assim te tornas semelhante ao meu Pai, que faz o sol nascer sobre bons e maus.',
+      scriptures: ['Mateus 5:43-45', 'Lucas 6:27, 28']
+    },
+    {
+      question: 'O que é mais importante: falar palavras bonitas ou mostrar amor em ações?',
+      keywords: ['palavras', 'acoes', 'pratica'],
+      answer: 'Na parábola do bom samaritano, as ações falaram mais alto do que qualquer discurso religioso. O amor autêntico nota quem está caído à beira do caminho e estende a mão de verdade.',
+      scriptures: ['Lucas 10:30-37', 'João 13:34, 35']
+    },
+    {
+      question: 'Posso dizer "não" e ainda assim agir com amor?',
+      keywords: ['dizer nao', 'limites', 'ainda amar'],
+      answer: 'Sim! Até eu recusei pedidos que não estavam em harmonia com a vontade de meu Pai, e disse claramente quando algo precisava de correção. Amor maduro é bondoso, mas também honesto e firme no que é justo.',
+      scriptures: ['Mateus 5:37', 'Marcos 1:37, 38']
+    },
+    {
+      question: 'Como manter o amor vivo quando estou cansado demais?',
+      keywords: ['cansado de amar', 'esgotado', 'sem energia'],
+      answer: 'Ninguém consegue encher o copo dos outros com o próprio cântaro vazio. Retira-te como eu fazia para descansar, orar e renovar as forças junto ao Pai — então voltarás a servir com leveza e verdade.',
+      scriptures: ['Marcos 6:31', 'Mateus 11:28-30']
+    }
+  ],
+  proposito: [
+    {
+      question: 'Como descobrir o que Jeová realmente espera de mim nesta fase da vida?',
+      keywords: ['esta fase', 'o que jeova espera', 'descobrir'],
+      answer: 'Não precisas enxergar todos os próximos dez anos de uma vez. Começa sendo fiel no que já sabes hoje: ama a Deus, trata as pessoas com bondade e aprende as Escrituras com regularidade. À medida que caminhas, o Pai ilumina o próximo passo.',
+      scriptures: ['João 17:3', 'Lucas 16:10']
+    },
+    {
+      question: 'Sinto que minha vida comum não tem nada de especial — isso importa?',
+      keywords: ['vida comum', 'nada especial', 'pequeno'],
+      answer: 'Durante trinta anos vivi como um carpinteiro simples em Nazaré antes mesmo de iniciar o ministério público. Diante de Jeová, nenhum trabalho honesto nem cuidado silencioso com a família é pequeno.',
+      scriptures: ['Marcos 6:3', 'Mateus 25:21']
+    },
+    {
+      question: 'Qual é a diferença entre buscar sucesso humano e viver com propósito?',
+      keywords: ['sucesso', 'fama', 'carreira'],
+      answer: 'Sucesso humano mede o quanto acumulas e quantos te aplaudem; propósito divino mede o quanto amas, serves e honras ao Pai. O primeiro passa rápido; o segundo ecoa por toda a eternidade.',
+      scriptures: ['Mateus 16:26', 'Mateus 20:26-28']
+    },
+    {
+      question: 'E se eu sentir que perdi tempo demais no passado?',
+      keywords: ['perdi tempo', 'tarde demais', 'idade'],
+      answer: 'Na parábola dos trabalhadores da vinha, até os que chegaram na última hora receberam recompensa justa. Nunca é tarde para escolher o bem e caminhar com Jeová de coração sincero.',
+      scriptures: ['Mateus 20:1-16']
+    }
+  ],
+  mandamento: [
+    {
+      question: 'Por que amar a Deus vem antes de amar o próximo?',
+      keywords: ['antes', 'ordem', 'primeiro'],
+      answer: 'Porque o amor humano sozinho se cansa quando não é retribuído. Quando amas primeiro a Jeová — a fonte do amor leal — Ele enche o teu coração com paciência e bondade para amar até quem é difícil.',
+      scriptures: ['Marcos 12:29-31', 'Mateus 22:37-40']
+    },
+    {
+      question: 'Como saber se estou amando a Deus "de toda a mente"?',
+      keywords: ['toda a mente', 'entendimento', 'estudar'],
+      answer: 'Envolve encher os pensamentos com a verdade das Escrituras, questionar mentiras que ferem a tua consciência e alinhar decisões racionais com os princípios do Criador.',
+      scriptures: ['Mateus 22:37', 'João 17:17']
+    },
+    {
+      question: 'Respeitar os mandamentos tira a minha liberdade?',
+      keywords: ['tira liberdade', 'prisao', 'regras'],
+      answer: 'Pelo contrário: "Conhecereis a verdade, e a verdade vos libertará". Os mandamentos de meu Pai são como cercas de proteção junto a um penhasco — existem para te guardar da dor, nunca para te oprimir.',
+      scriptures: ['João 8:31, 32', 'Mateus 11:30']
+    },
+    {
+      question: 'Qual é o jeito mais simples de praticar a Regra de Ouro hoje?',
+      keywords: ['regra de ouro', 'praticar hoje'],
+      answer: 'Escolhe um gesto concreto que gostarias de receber — uma mensagem gentil, paciência no trânsito, justiça numa conversa — e toma a iniciativa de oferecê-lo primeiro.',
+      scriptures: ['Mateus 7:12', 'Lucas 6:31']
+    }
+  ],
+  estaca: [
+    {
+      question: 'Por que a Bíblia fala em "madeiro" ou "estaca de execução" e não em cruz?',
+      keywords: ['por que madeiro', 'cruz ou estaca', 'lei mosaica'],
+      answer: 'Nos dias em que vivi na terra, os apóstolos Pedro e Paulo repetiram várias vezes que fui pendurado num "madeiro" (Atos 5:30; Gálatas 3:13; 1 Pedro 2:24), em cumprimento direto de Deuteronômio 21:22, 23. A palavra grega original *stauros* indica um poste ou estaca ereta de execução.',
+      scriptures: ['Atos 5:30', 'Gálatas 3:13', '1 Pedro 2:24', 'Deuteronômio 21:22, 23']
+    },
+    {
+      question: 'Como o teu sacrifício paga o resgate pela humanidade?',
+      keywords: ['resgate', 'como funciona', 'preco'],
+      answer: 'Um homem perfeito (Adão) perdeu a vida perfeita para os seus descendentes. Eu vim como o "último Adão", igualmente perfeito, e entreguei voluntariamente a minha vida como preço correspondente para libertar todos os que exercem fé.',
+      scriptures: ['Mateus 20:28', 'João 3:16', '1 Coríntios 15:45']
+    },
+    {
+      question: 'Por que o Pai não poupou o teu sofrimento no Getsêmani?',
+      keywords: ['nao poupou', 'getsemani', 'calice'],
+      answer: 'Porque a salvação da humanidade e a vindicação do nome sagrado de Jeová dependiam de um homem perfeito permanecer leal até o fim. Eu aceitei aquele cálice por amor ao Pai e por amor a ti.',
+      scriptures: ['Mateus 26:39', 'João 10:17, 18']
+    },
+    {
+      question: 'Que atitude devo ter em gratidão ao teu sacrifício?',
+      keywords: ['gratidao', 'como agradecer', 'memorial'],
+      answer: 'Recorda o significado da minha morte com reverência e vive uma vida de amor, perdão e fidelidade ao meu Pai. Quem valoriza o resgate procura honrar o nome de Jeová cada dia.',
+      scriptures: ['Lucas 22:19', 'João 14:15']
+    }
+  ],
+  convite: [
+    {
+      question: 'O que significa exatamente "tomar sobre si o teu jugo"?',
+      keywords: ['o que significa jugo', 'meu jugo'],
+      answer: 'Um jugo une dois bois para puxarem juntos a mesma carga com menos esforço. Tomar o meu jugo significa caminhar lado a lado comigo, aceitando a direção suave de meu Pai em vez de puxar sozinho o peso das tradições humanas.',
+      scriptures: ['Mateus 11:29, 30']
+    },
+    {
+      question: 'Por que tantas pessoas sentem a fé como um fardo pesado hoje?',
+      keywords: ['fardo pesado', 'religiao pesada', 'cansativa'],
+      answer: 'Porque homens muitas vezes acrescentam regras rígidas e exigências sem misericórdia que Deus nunca pediu. O meu caminho não esmaga a alma cansada; ele restaura e dá paz verdadeira.',
+      scriptures: ['Mateus 23:4', 'Mateus 11:28']
+    },
+    {
+      question: 'Como saber quando estou tentando carregar tudo sozinho?',
+      keywords: ['carregar sozinho', 'controle'],
+      answer: 'Quando a irritação aumenta, o sono some e sentes que tudo vai ruir se soltares por um minuto. Essa é a hora exata de parar, orar e lembrar que o mundo está nas mãos de Jeová — não nos teus ombros.',
+      scriptures: ['Mateus 6:25-34']
+    },
+    {
+      question: 'Qual é o primeiro passo para encontrar descanso real hoje?',
+      keywords: ['primeiro passo', 'descanso hoje'],
+      answer: 'Aproximar-se de mim com sinceridade, abrir os Evangelhos por alguns minutos e entregar em oração aquilo que mais te pesa. Descanso verdadeiro começa na paz de quem sabe que é amado pelo Pai.',
+      scriptures: ['João 14:27', 'Mateus 11:28']
+    }
+  ],
+  doenca: [
+    {
+      question: 'Por que Deus não cura automaticamente todas as doenças hoje?',
+      keywords: ['nao cura hoje', 'milagre', 'automatic'],
+      answer: 'Os milagres de cura do primeiro século serviram como provas visíveis de que o Reino de Deus tem poder real sobre a enfermidade. A cura permanente e mundial virá no tempo designado sob o governo pleno desse Reino.',
+      scriptures: ['Lucas 4:40, 41', 'Isaías 33:24']
+    },
+    {
+      question: 'É certo procurar médicos e tratamentos humanos?',
+      keywords: ['medicos', 'remedios', 'tratamento'],
+      answer: 'Sim! Eu mesmo reconheci que "os que estão doentes precisam de médico". Cuidar do corpo com sabedoria e buscar ajuda médica confiável honra o dom da vida que Jeová te deu.',
+      scriptures: ['Mateus 9:12', 'Lucas 5:31']
+    },
+    {
+      question: 'Como manter o ânimo durante um tratamento longo?',
+      keywords: ['tratamento longo', 'animo', 'cansaço fisico'],
+      answer: 'Vive um dia de cada vez, celebra cada pequena melhora, aceita ajuda de familiares e amigos sem vergonha e alimenta a mente com a certeza de que a fraqueza atual não é para sempre.',
+      scriptures: ['Mateus 6:34', 'Apocalipse 21:4']
+    },
+    {
+      question: 'Como consolar um ente querido que está muito doente?',
+      keywords: ['consolar', 'ente querido', 'acompanhante'],
+      answer: 'Muitas vezes a melhor ajuda é a presença calma: segura a mão, ouve sem pressa, oferece ajuda prática nas tarefas da casa e ora com ternura ao lado da pessoa.',
+      scriptures: ['Mateus 25:36', 'Marcos 1:41']
+    }
+  ],
+  esperanca: [
+    {
+      question: 'Como ter esperança se as notícias do mundo só pioram?',
+      keywords: ['noticias', 'so pioram', 'pessimism'],
+      answer: 'As notícias contam os sintomas do mundo atual; as Escrituras contam o desfecho garantido por Jeová. Não te desconectes da realidade, mas nunca entregues o governo da tua paz ao medo.',
+      scriptures: ['Lucas 21:28', 'João 16:33']
+    },
+    {
+      question: 'Como será um dia comum na Terra restaurada?',
+      keywords: ['dia comum', 'terra restaurada', 'novo mundo'],
+      answer: 'Pensa em casas cheias de paz, famílias reunidas sem medo da morte, terra fértil sem fome, saúde perfeita e amizade sincera com o Criador e com o próximo.',
+      scriptures: ['Mateus 5:5', 'Salmo 37:11, 29', 'Apocalipse 21:3, 4']
+    },
+    {
+      question: 'Essa esperança realmente ajuda a suportar os problemas de hoje?',
+      keywords: ['ajuda hoje', 'pratica'],
+      answer: 'Sim — assim como a luz do farol guia a barca no meio da neblina. Saber que a dor tem fim dá forças para perseverar com mansidão e bondade.',
+      scriptures: ['João 14:1-3', 'Mateus 12:21']
+    },
+    {
+      question: 'Como compartilhar esperança com alguém sem parecer insistente?',
+      keywords: ['compartilhar', 'sem insistir', 'falar com outros'],
+      answer: 'Ouve primeiro a dor da pessoa com respeito. Depois partilha brevemente uma promessa bíblica que te dá paz, deixando o teu próprio exemplo calmo confirmar as tuas palavras.',
+      scriptures: ['Mateus 5:16', 'Mateus 10:12, 13']
+    }
+  ],
+  humildade: [
+    {
+      question: 'Humildade significa aceitar ser pisado pelos outros?',
+      keywords: ['ser pisado', 'submissao cega', 'fraqueza'],
+      answer: 'De modo algum! Eu era manso e humilde de coração, mas também tive firmeza absoluta para defender a verdade e expulsar a injustiça do templo. Humildade é força sob controle, não fraqueza.',
+      scriptures: ['Mateus 11:29', 'João 2:14-17']
+    },
+    {
+      question: 'Como parar de me comparar com o sucesso dos outros?',
+      keywords: ['parar de comparar', 'inveja', 'redes'],
+      answer: 'Cada pessoa recebe talentos diferentes na parábola dos talentos — e o mestre elogiou igualmente quem trabalhou bem com cinco e quem trabalhou bem com dois. Foca na tua própria fidelidade.',
+      scriptures: ['Mateus 25:14-23']
+    },
+    {
+      question: 'Por que o orgulho atrapalha tanto a amizade com Deus?',
+      keywords: ['orgulho atrapalha', 'soberba'],
+      answer: 'Porque o coração orgulhoso acredita que não precisa aprender nem pedir perdão. Já o coração humilde abre a porta para a misericórdia, a sabedoria e o crescimento real.',
+      scriptures: ['Lucas 18:10-14', 'Mateus 18:3, 4']
+    },
+    {
+      question: 'Que exercício simples cultiva humildade toda semana?',
+      keywords: ['exercicio', 'cultivar'],
+      answer: 'Faz um ato de bondade sem contar para ninguém, reconhece abertamente um erro quando acontecer e pergunta a alguém de confiança onde podes melhorar.',
+      scriptures: ['Mateus 6:1-4', 'Mateus 23:12']
+    }
+  ],
+  batismo: [
+    {
+      question: 'Preciso ser perfeito para me dedicar a Deus e me batizar?',
+      keywords: ['ser perfeito', 'ainda erro'],
+      answer: 'Nenhum dos meus doze apóstolos era perfeito quando me seguiu. Deus pede coração sincero, arrependimento verdadeiro e disposição de aprender — a maturidade cresce ao longo da caminhada.',
+      scriptures: ['Mateus 28:19, 20', 'Lucas 5:32']
+    },
+    {
+      question: 'Por que foste batizado se nunca pecaste?',
+      keywords: ['por que foste', 'nunca pecaste'],
+      answer: 'Fui batizado no Jordão para me apresentar publicamente pronto para cumprir toda a vontade do meu Pai Jeová e deixar um exemplo claro para todos os meus seguidores.',
+      scriptures: ['Mateus 3:13-17']
+    },
+    {
+      question: 'O que muda no dia a dia depois de assumir esse compromisso?',
+      keywords: ['o que muda', 'dia a dia depois'],
+      answer: 'As tuas prioridades ganham clareza: o egoísmo dá lugar ao serviço, o medo dá lugar à confiança em Jeová e as tuas decisões diárias passam a refletir lealdade ao Pai.',
+      scriptures: ['Mateus 16:24', 'João 14:21']
+    },
+    {
+      question: 'Como me preparar com calma para essa decisão?',
+      keywords: ['preparar', 'com calma'],
+      answer: 'Estuda os Evangelhos regularmente, ora a Jeová com sinceridade todos os dias e analisa com calma o que significa amar a Deus e ao próximo acima de tudo.',
+      scriptures: ['Lucas 14:28', 'João 17:3']
+    }
+  ],
+  juizo: [
+    {
+      question: 'Não julgar significa nunca poder apontar algo errado?',
+      keywords: ['nunca apontar', 'corrigir'],
+      answer: 'Eu ensinei a remover primeiro a trave do próprio olho — não para ignorar o erro, mas para ajudar o irmão com brandura e humildade, em vez de condená-lo com superioridade.',
+      scriptures: ['Mateus 7:1-5', 'João 7:24']
+    },
+    {
+      question: 'Como lidar quando sou alvo de fofoca ou julgamento injusto?',
+      keywords: ['alvo de fofoca', 'julgado injustamente'],
+      answer: 'Não entres no jogo da retaliação. Disseram mentiras até sobre mim, chamando-me de glutão e beberrão. Mantém a consciência limpa e deixa a tua conduta íntegra responder por si mesma.',
+      scriptures: ['Mateus 11:19', 'Mateus 5:11, 12']
+    },
+    {
+      question: 'Por que temos tanta facilidade de criticar os defeitos dos outros?',
+      keywords: ['facilidade', 'defeitos'],
+      answer: 'Porque olhar o erro alheio desvia a atenção dos nossos próprios ajustes. Quando praticamos misericórdia, reconhecemos o quanto nós mesmos precisamos da paciência de Jeová.',
+      scriptures: ['Lucas 6:36-38', 'Mateus 5:7']
+    },
+    {
+      question: 'Como transformar uma conversa de crítica em algo construtivo?',
+      keywords: ['construtiv', 'mudar a conversa'],
+      answer: 'Muda a pergunta de "o que essa pessoa fez de errado?" para "como posso orar por ela ou ajudá-la a melhorar?". O bem sempre vence o mal pela sabedoria.',
+      scriptures: ['Mateus 18:15', 'Lucas 6:31']
+    }
   ]
 };
