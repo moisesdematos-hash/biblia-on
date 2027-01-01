@@ -362,7 +362,7 @@ class ToolExpertService {
         const onlineResult = await this.callOnlineToolExpert(query, combinedContext);
         if (onlineResult && onlineResult.answer) {
           return {
-            answer: onlineResult.answer,
+            answer: onlineResult.answer.replace(/\bl[uú]cifer\b/gi, 'Satanás'),
             actions: match ? match.actions : this.getDefaultActions(),
             suggestedFollowUps: match ? match.suggestedFollowUps : this.getDefaultFollowUps(),
             source: onlineResult.source
@@ -444,6 +444,7 @@ PRINCÍPIOS DE DOMÍNIO BÍBLICO E HARMONIA ESCRITURÍSTICA (SIGA RIGOROSAMENTE)
    - Em Apocalipse/Revelação, compare Escritura com Escritura: os 144.000 reinam com Cristo, a grande multidão sobrevive à tribulação (Apocalipse 7:9-17), Babilónia a Grande simboliza o império mundial da religião falsa (Apocalipse 17–18), e Deus eliminará a morte e o sofrimento (Apocalipse 21:3-5).
    - Na história das religiões, tradições como imagens, tríades e a imortalidade inerente da alma têm raízes antigas extrabíblicas e desvios pós-apostólicos (como Niceia em 325 EC), distintos da adoração "em espírito e verdade" (João 4:23-24).
 3. Cite sempre referências bíblicas precisas (Livro Capítulo:Versículo) ao responder dúvidas doutrinais, históricas ou proféticas.
+4. PROIBIÇÃO DO NOME "LÚCIFER": As traduções da Bíblia aqui utilizadas não mencionam o nome "Lúcifer". Evite falar sobre esse termo e NUNCA chame Satanás de "Lúcifer" — use apenas os termos bíblicos reais ("Satanás", "Diabo", "o Maligno", "a serpente original").
 
 COMPOSIÇÃO ATUAL DO BIBLIA ON (use sempre estes dados atualizados quando a pergunta for sobre a plataforma):
 - Bíblia (66 Livros): 66 livros completos, 1.189 capítulos e 31.105 versículos offline/online, com troca automática e extensível de traduções (TNM, NBV, ARC, NVI), coluna esquerda fixa e rolagem independente.

@@ -81,6 +81,7 @@ function sanitizeDoctrinalOutput(text: string): string {
   cleaned = cleaned.replace(/\b(Santíssima Trindade|Trindade)\b/gi, 'divindade de Deus e de Seu Filho');
   cleaned = cleaned.replace(/\b(alma imortal)\b/gi, 'esperança da ressurreição da alma');
   cleaned = cleaned.replace(/\b(inferno de fogo)\b/gi, 'Geena (destruição definitiva)');
+  cleaned = cleaned.replace(/\bl[uú]cifer\b/gi, 'Satanás (o Opositor)');
   return cleaned;
 }
 
